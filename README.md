@@ -10,6 +10,7 @@ Electric4Load Studio is a Khmer/English electrical load, cable sizing, and break
 - Khmer, bilingual, and English interfaces
 - Practice exercises
 - About profile with a downloadable professional background PDF
+- Cloudflare Web Analytics with a browser-level opt-out
 - No account required
 
 ## Demo period

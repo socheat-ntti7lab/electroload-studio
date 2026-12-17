@@ -1263,12 +1263,41 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 lg:px-8 mt-10">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>
-        <strong class="text-slate-700">Electric4Load Studio</strong> — កម្មវិធីអប់រំផ្នែកវិស្វកម្មអគ្គិសនី (IEC 60364 / 220V-380V)
-      </div>
-      <div class="font-mono text-[11px]">
-        Ib ≤ In ≤ Iz' &nbsp;|&nbsp; 1Ø: 220V/230V &nbsp;|&nbsp; 3Ø: 380V/400V
+    <div class="max-w-7xl mx-auto">
+      <section class="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+        aria-labelledby="analytics-notice-title">
+        <div>
+          <h2 id="analytics-notice-title" class="text-xs font-bold text-slate-700" data-i18n="analytics_notice_title">Privacy &amp; Analytics</h2>
+          <p class="mt-1 text-[11px] text-slate-600 leading-relaxed" data-i18n="analytics_notice_desc">
+            Cloudflare Web Analytics measures aggregate visits and daily visitor trends. It does not require sign-in. You can turn it off for this browser at any time.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="https://dash.cloudflare.com/d0783c59b8401caa1c240f66c58a956e/web-analytics"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold transition">
+            <i class="fa-solid fa-chart-line"></i>
+            <span data-i18n="analytics_dashboard">Owner Analytics</span>
+          </a>
+          <button type="button" id="analytics-opt-out" onclick="setCloudflareAnalyticsOptOut(true)"
+            class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
+            <i class="fa-solid fa-eye-slash"></i>
+            <span data-i18n="analytics_opt_out">Turn off analytics</span>
+          </button>
+          <button type="button" id="analytics-opt-in" onclick="setCloudflareAnalyticsOptOut(false)"
+            class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition">
+            <i class="fa-solid fa-eye"></i>
+            <span data-i18n="analytics_opt_in">Turn on analytics</span>
+          </button>
+        </div>
+      </section>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div>
+          <strong class="text-slate-700">Electric4Load Studio</strong> — កម្មវិធីអប់រំផ្នែកវិស្វកម្មអគ្គិសនី (IEC 60364 / 220V-380V)
+        </div>
+        <div class="font-mono text-[11px]">
+          Ib ≤ In ≤ Iz' &nbsp;|&nbsp; 1Ø: 220V/230V &nbsp;|&nbsp; 3Ø: 380V/400V
+        </div>
       </div>
     </div>
   </footer>
@@ -1391,6 +1420,26 @@
       about_pdf_preview: {
         km: 'មើល PDF',
         en: 'PDF Preview'
+      },
+      analytics_notice_title: {
+        km: 'ឯកជនភាព និងការវិភាគអ្នកចូលប្រើ',
+        en: 'Privacy & Analytics'
+      },
+      analytics_notice_desc: {
+        km: 'Cloudflare Web Analytics បង្ហាញស្ថិតិអ្នកចូលប្រើប្រចាំថ្ងៃជាការប៉ាន់ស្មាន មិនមែនចំនួនឧបករណ៍ពិតប្រាកដទេ។ អ្នកអាចបិទការវិភាគសម្រាប់កម្មវិធីរុករកនេះបានគ្រប់ពេល។',
+        en: 'Cloudflare Web Analytics estimates daily unique visitors; it cannot guarantee an exact device count. You can turn it off for this browser at any time.'
+      },
+      analytics_dashboard: {
+        km: 'ផ្ទាំងស្ថិតិម្ចាស់កម្មវិធី',
+        en: 'Owner Analytics'
+      },
+      analytics_opt_out: {
+        km: 'បិទការវិភាគ',
+        en: 'Turn off analytics'
+      },
+      analytics_opt_in: {
+        km: 'បើកការវិភាគ',
+        en: 'Turn on analytics'
       },
       sys_config_title: {
         km: 'ការកំណត់ប្រព័ន្ធផ្គត់ផ្គង់អគ្គិសនី',
@@ -1672,6 +1721,56 @@
           btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
         }
       });
+    }
+
+    const CLOUDFLARE_ANALYTICS_TOKEN = '2364e8abea354e3d93911c114734de42';
+    const ANALYTICS_OPT_OUT_KEY = 'electroload-cloudflare-analytics-opt-out-v1';
+
+    function renderAnalyticsPreference(optedOut) {
+      const optOutButton = document.getElementById('analytics-opt-out');
+      const optInButton = document.getElementById('analytics-opt-in');
+      optOutButton.classList.toggle('hidden', optedOut);
+      optOutButton.classList.toggle('inline-flex', !optedOut);
+      optInButton.classList.toggle('hidden', !optedOut);
+      optInButton.classList.toggle('inline-flex', optedOut);
+    }
+
+    function loadCloudflareAnalytics() {
+      if (document.getElementById('cloudflare-web-analytics')) return;
+
+      const beacon = document.createElement('script');
+      beacon.id = 'cloudflare-web-analytics';
+      beacon.type = 'module';
+      beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      beacon.dataset.cfBeacon = JSON.stringify({ token: CLOUDFLARE_ANALYTICS_TOKEN });
+      document.head.appendChild(beacon);
+    }
+
+    function initializeCloudflareAnalytics() {
+      try {
+        const optedOut = localStorage.getItem(ANALYTICS_OPT_OUT_KEY) === 'true';
+        renderAnalyticsPreference(optedOut);
+        if (!optedOut) loadCloudflareAnalytics();
+      } catch (error) {
+        console.error('Unable to read the analytics preference:', error);
+        renderAnalyticsPreference(true);
+      }
+    }
+
+    function setCloudflareAnalyticsOptOut(optedOut) {
+      try {
+        if (optedOut) {
+          localStorage.setItem(ANALYTICS_OPT_OUT_KEY, 'true');
+          document.getElementById('cloudflare-web-analytics')?.remove();
+        } else {
+          localStorage.removeItem(ANALYTICS_OPT_OUT_KEY);
+          loadCloudflareAnalytics();
+        }
+        renderAnalyticsPreference(optedOut);
+      } catch (error) {
+        console.error('Unable to save the analytics preference:', error);
+        showToast('Unable to save your analytics preference in this browser.', 'error');
+      }
     }
 
     // Safe Mathematical Expression Evaluator (No eval)
@@ -3172,6 +3271,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       if (!initializeDemoPeriod()) return;
+      initializeCloudflareAnalytics();
 
       // Tab 1 Init
       loadItems = JSON.parse(JSON.stringify(DEFAULT_EXAMPLE_LOADS));
