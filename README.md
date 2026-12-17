@@ -11,6 +11,7 @@ Electric4Load Studio is a Khmer/English electrical load, cable sizing, and break
 - Practice exercises
 - About profile with a downloadable professional background PDF
 - Cloudflare Web Analytics with a browser-level opt-out
+- Public all-time visit counter backed by Cloudflare D1
 - No account required
 
 ## Demo period
@@ -26,6 +27,17 @@ Open `index.html` in a browser.
 ## GitHub Pages
 
 The repository can be published directly with GitHub Pages by selecting `index.html` as the site root.
+
+## Public visit counter setup
+
+The footer counter needs a Cloudflare Worker and D1 database; GitHub Pages cannot store shared counts itself.
+
+1. Create a D1 database named `electroload-public-counter`.
+2. Run [`cloudflare/schema.sql`](cloudflare/schema.sql) against that database.
+3. Deploy [`cloudflare/worker.js`](cloudflare/worker.js) using [`cloudflare/wrangler.toml`](cloudflare/wrangler.toml), replacing `database_id` with the database ID and binding the database as `DB`.
+4. Set `PUBLIC_VISIT_COUNTER_API` in `index.html` to the deployed Worker URL (for example, `https://electroload-public-counter.<account-subdomain>.workers.dev`), then publish the site again.
+
+The public counter records one visit per browser tab session; reloads in that session do not add another. The Worker stores only an aggregate total. Visitors can disable both the counter and Cloudflare Web Analytics using the footer control.
 
 ## License
 

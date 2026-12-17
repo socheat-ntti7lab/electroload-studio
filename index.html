@@ -1269,7 +1269,7 @@
         <div>
           <h2 id="analytics-notice-title" class="text-xs font-bold text-slate-700" data-i18n="analytics_notice_title">Privacy &amp; Analytics</h2>
           <p class="mt-1 text-[11px] text-slate-600 leading-relaxed" data-i18n="analytics_notice_desc">
-            Cloudflare Web Analytics measures aggregate visits and daily visitor trends. It does not require sign-in. You can turn it off for this browser at any time.
+            Cloudflare Web Analytics measures visitor trends. The public counter records visits per browser session. You can turn analytics off for this browser at any time.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1294,6 +1294,12 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <div>
           <strong class="text-slate-700">Electric4Load Studio</strong> — កម្មវិធីអប់រំផ្នែកវិស្វកម្មអគ្គិសនី (IEC 60364 / 220V-380V)
+        </div>
+        <div id="public-visit-counter" class="hidden items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3 py-1.5 text-blue-800"
+          aria-live="polite">
+          <i class="fa-solid fa-users" aria-hidden="true"></i>
+          <span data-i18n="public_visits_label">All-time visits</span>
+          <strong id="public-visit-count" class="font-mono">—</strong>
         </div>
         <div class="font-mono text-[11px]">
           Ib ≤ In ≤ Iz' &nbsp;|&nbsp; 1Ø: 220V/230V &nbsp;|&nbsp; 3Ø: 380V/400V
@@ -1426,12 +1432,16 @@
         en: 'Privacy & Analytics'
       },
       analytics_notice_desc: {
-        km: 'Cloudflare Web Analytics បង្ហាញស្ថិតិអ្នកចូលប្រើប្រចាំថ្ងៃជាការប៉ាន់ស្មាន មិនមែនចំនួនឧបករណ៍ពិតប្រាកដទេ។ អ្នកអាចបិទការវិភាគសម្រាប់កម្មវិធីរុករកនេះបានគ្រប់ពេល។',
-        en: 'Cloudflare Web Analytics estimates daily unique visitors; it cannot guarantee an exact device count. You can turn it off for this browser at any time.'
+        km: 'Cloudflare Web Analytics វិភាគនិន្នាការអ្នកចូលប្រើ។ នៅពេលភ្ជាប់ប្រព័ន្ធបញ្ជរ វានឹងរាប់មួយដងក្នុងមួយសម័យផ្ទាំងកម្មវិធីរុករក។ អ្នកអាចបិទការវិភាគសម្រាប់កម្មវិធីរុករកនេះបានគ្រប់ពេល។',
+        en: 'Cloudflare Web Analytics measures visitor trends. Once connected, the public counter records one visit per browser tab session. You can turn analytics off for this browser at any time.'
       },
       analytics_dashboard: {
         km: 'ផ្ទាំងស្ថិតិម្ចាស់កម្មវិធី',
         en: 'Owner Analytics'
+      },
+      public_visits_label: {
+        km: 'ចំនួនចូលប្រើសរុប',
+        en: 'All-time visits'
       },
       analytics_opt_out: {
         km: 'បិទការវិភាគ',
@@ -1725,6 +1735,9 @@
 
     const CLOUDFLARE_ANALYTICS_TOKEN = '2364e8abea354e3d93911c114734de42';
     const ANALYTICS_OPT_OUT_KEY = 'electroload-cloudflare-analytics-opt-out-v1';
+    // Set this to the deployed Worker URL; leave blank until the backend is configured.
+    const PUBLIC_VISIT_COUNTER_API = '';
+    const PUBLIC_VISIT_SESSION_KEY = 'electroload-public-visit-counted-v1';
 
     function renderAnalyticsPreference(optedOut) {
       const optOutButton = document.getElementById('analytics-opt-out');
@@ -1746,11 +1759,57 @@
       document.head.appendChild(beacon);
     }
 
+    async function updatePublicVisitCounter() {
+      if (!PUBLIC_VISIT_COUNTER_API) return;
+
+      const counterEl = document.getElementById('public-visit-counter');
+      const countEl = document.getElementById('public-visit-count');
+      let alreadyCounted;
+      try {
+        alreadyCounted = sessionStorage.getItem(PUBLIC_VISIT_SESSION_KEY) === 'true';
+      } catch (error) {
+        console.error('Unable to read the public visit counter session:', error);
+        return;
+      }
+
+      const apiBase = PUBLIC_VISIT_COUNTER_API.replace(/\/+$/, '');
+      try {
+        const response = await fetch(`${apiBase}/${alreadyCounted ? 'stats' : 'visit'}`, {
+          method: alreadyCounted ? 'GET' : 'POST',
+          cache: 'no-store'
+        });
+        if (!response.ok) {
+          throw new Error(`Public visit counter returned HTTP ${response.status}.`);
+        }
+
+        const result = await response.json();
+        if (!Number.isSafeInteger(result.totalVisits) || result.totalVisits < 0) {
+          throw new Error('Public visit counter returned an invalid total.');
+        }
+
+        countEl.textContent = result.totalVisits.toLocaleString();
+        counterEl.classList.remove('hidden');
+        counterEl.classList.add('inline-flex');
+        if (!alreadyCounted) {
+          try {
+            sessionStorage.setItem(PUBLIC_VISIT_SESSION_KEY, 'true');
+          } catch (error) {
+            console.error('Unable to save the public visit counter session:', error);
+          }
+        }
+      } catch (error) {
+        console.error('Unable to update the public visit counter:', error);
+      }
+    }
+
     function initializeCloudflareAnalytics() {
       try {
         const optedOut = localStorage.getItem(ANALYTICS_OPT_OUT_KEY) === 'true';
         renderAnalyticsPreference(optedOut);
-        if (!optedOut) loadCloudflareAnalytics();
+        if (!optedOut) {
+          loadCloudflareAnalytics();
+          updatePublicVisitCounter();
+        }
       } catch (error) {
         console.error('Unable to read the analytics preference:', error);
         renderAnalyticsPreference(true);
@@ -1765,6 +1824,7 @@
         } else {
           localStorage.removeItem(ANALYTICS_OPT_OUT_KEY);
           loadCloudflareAnalytics();
+          updatePublicVisitCounter();
         }
         renderAnalyticsPreference(optedOut);
       } catch (error) {
