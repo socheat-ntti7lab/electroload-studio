@@ -1231,39 +1231,29 @@
               <i class="fa-solid fa-file-pdf text-rose-600"></i>
               <span data-i18n="about_pdf_title">Professional Background PDF</span>
             </h3>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="about_pdf_desc">Attach or preview a PDF background document from this device.</p>
-
-            <label for="about-pdf-upload"
-              class="mt-4 flex items-center justify-center gap-2 w-full cursor-pointer rounded-xl border-2 border-dashed border-slate-300 hover:border-blue-400 hover:bg-blue-50 px-4 py-5 text-sm font-bold text-slate-700 transition">
-              <i class="fa-solid fa-upload text-blue-600"></i>
-              <span data-i18n="about_pdf_upload">Choose PDF File</span>
-            </label>
-            <input type="file" id="about-pdf-upload" accept="application/pdf,.pdf" onchange="handleAboutPdfUpload(this)"
-              class="hidden" />
-
-            <div id="about-pdf-status" class="mt-3 hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <div class="flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <p class="text-[11px] font-bold text-slate-500" data-i18n="about_pdf_selected">Selected file</p>
-                  <p id="about-pdf-name" class="text-xs font-mono font-bold text-slate-800 truncate"></p>
-                </div>
-                <a id="about-pdf-download" href="#" download
-                  class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-                  <i class="fa-solid fa-download"></i>
-                  <span data-i18n="about_pdf_download">Download</span>
-                </a>
-              </div>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="about_pdf_desc">View or download my professional background PDF.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="assets/sous-socheat-professional-background.pdf" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span data-i18n="about_pdf_open">Open PDF</span>
+              </a>
+              <a href="assets/sous-socheat-professional-background.pdf" download="Sous-Socheat-Professional-Background.pdf"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-download"></i>
+                <span data-i18n="about_pdf_download">Download PDF</span>
+              </a>
             </div>
-
-            <p id="about-pdf-error" class="hidden mt-3 text-xs font-bold text-rose-600"></p>
           </div>
 
-          <div id="about-pdf-preview" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="bg-slate-900 px-4 py-3 text-white text-xs font-bold flex items-center gap-2">
               <i class="fa-solid fa-eye text-cyan-400"></i>
               <span data-i18n="about_pdf_preview">PDF Preview</span>
             </div>
-            <iframe id="about-pdf-frame" title="Professional background PDF preview" class="w-full h-[620px] bg-slate-100"></iframe>
+            <iframe src="assets/sous-socheat-professional-background.pdf#view=FitH" loading="lazy"
+              title="SOUS SOCHEAT professional background PDF"
+              class="w-full h-[620px] bg-slate-100"></iframe>
           </div>
         </aside>
       </div>
@@ -1387,20 +1377,16 @@
         en: 'Professional Background PDF'
       },
       about_pdf_desc: {
-        km: 'ភ្ជាប់ ឬមើលឯកសារ PDF ពីឧបករណ៍នេះ។',
-        en: 'Attach or preview a PDF background document from this device.'
-      },
-      about_pdf_upload: {
-        km: 'ជ្រើសរើសឯកសារ PDF',
-        en: 'Choose PDF File'
-      },
-      about_pdf_selected: {
-        km: 'ឯកសារដែលបានជ្រើស',
-        en: 'Selected file'
+        km: 'មើល ឬទាញយកឯកសារ PDF ប្រវត្តិវិជ្ជាជីវៈរបស់ខ្ញុំ។',
+        en: 'View or download my professional background PDF.'
       },
       about_pdf_download: {
-        km: 'ទាញយក',
-        en: 'Download'
+        km: 'ទាញយក PDF',
+        en: 'Download PDF'
+      },
+      about_pdf_open: {
+        km: 'បើក PDF',
+        en: 'Open PDF'
       },
       about_pdf_preview: {
         km: 'មើល PDF',
@@ -1686,45 +1672,6 @@
           btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
         }
       });
-    }
-
-    let aboutPdfObjectUrl = null;
-
-    function handleAboutPdfUpload(input) {
-      const file = input.files && input.files[0];
-      const status = document.getElementById('about-pdf-status');
-      const preview = document.getElementById('about-pdf-preview');
-      const error = document.getElementById('about-pdf-error');
-      error.classList.add('hidden');
-
-      if (!file) return;
-      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-        status.classList.add('hidden');
-        preview.classList.add('hidden');
-        error.textContent = 'Please select a PDF file.';
-        error.classList.remove('hidden');
-        input.value = '';
-        return;
-      }
-      if (file.size > 20 * 1024 * 1024) {
-        status.classList.add('hidden');
-        preview.classList.add('hidden');
-        error.textContent = 'The PDF must be 20 MB or smaller.';
-        error.classList.remove('hidden');
-        input.value = '';
-        return;
-      }
-
-      if (aboutPdfObjectUrl) URL.revokeObjectURL(aboutPdfObjectUrl);
-      aboutPdfObjectUrl = URL.createObjectURL(file);
-
-      document.getElementById('about-pdf-name').textContent = file.name;
-      document.getElementById('about-pdf-download').href = aboutPdfObjectUrl;
-      document.getElementById('about-pdf-download').download = file.name;
-      document.getElementById('about-pdf-frame').src = aboutPdfObjectUrl;
-      status.classList.remove('hidden');
-      preview.classList.remove('hidden');
-      showToast('PDF background attached successfully.', 'success');
     }
 
     // Safe Mathematical Expression Evaluator (No eval)
