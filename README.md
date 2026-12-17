@@ -1,6 +1,6 @@
 # ElectroLoad Studio
 
-ElectroLoad Studio is a free, open-source Khmer/English electrical load, cable sizing, and breaker sizing calculator.
+ElectroLoad Studio is a Khmer/English electrical load, cable sizing, and breaker sizing calculator, offered as a 30-day demo on each browser.
 
 ## Features
 
@@ -9,7 +9,13 @@ ElectroLoad Studio is a free, open-source Khmer/English electrical load, cable s
 - Voltage-drop checks
 - Khmer, bilingual, and English interfaces
 - Practice exercises
-- No account, subscription, or paywall
+- No account required
+
+## Demo period
+
+The 30-day period starts the first time the app is opened in a browser and is stored in that browser's local storage. The app displays the remaining days and blocks access after the period expires. Clearing browser data or using another browser/device can reset the timer, so this demo limit is not suitable for enforcing paid access.
+
+The source is MIT-licensed. People who obtain a copy may use and redistribute that copy under the license terms, including after the hosted demo period ends.
 
 ## Run locally
 

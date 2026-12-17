@@ -60,6 +60,7 @@
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+  <div id="app-shell">
 
   <!-- Toast / Message Box Notification -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -78,8 +79,8 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <h1 class="text-base sm:text-xl font-bold tracking-tight text-white">ElectroLoad <span class="text-cyan-400">Studio</span></h1>
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">IEC / កម្ពុជា</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  <i class="fa-solid fa-circle-check mr-1"></i> Free
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <i class="fa-solid fa-hourglass-half mr-1"></i> <span id="demo-status">30-day demo</span>
                 </span>
               </div>
               <p class="text-xs text-slate-300" data-i18n="app_subtitle">កម្មវិធីគណនាបន្ទុកអគ្គិសនី ទំហំខ្សែ និងឌីសុងទ័រ</p>
@@ -1059,6 +1060,19 @@
       </div>
     </div>
   </footer>
+  </div>
+
+  <div id="demo-expired" class="hidden fixed inset-0 z-[100] bg-slate-950/95 p-4 flex items-center justify-center"
+    role="alert" aria-live="assertive">
+    <section class="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 p-7 text-center text-white shadow-2xl">
+      <i class="fa-solid fa-hourglass-end text-4xl text-amber-400" aria-hidden="true"></i>
+      <h2 id="demo-expired-title" tabindex="-1" class="mt-4 text-2xl font-bold">Your 30-day demo has ended</h2>
+      <p class="mt-3 text-sm text-slate-300">
+        The demo period for this browser has ended. Please contact the app provider for access.
+      </p>
+      <p id="demo-expired-message" class="mt-3 text-sm text-amber-200"></p>
+    </section>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- APPLICATION JAVASCRIPT LOGIC                                          -->
@@ -2602,7 +2616,60 @@
     // -------------------------------------------------------------------------
     // 9. INITIALIZATION ON WINDOW LOAD
     // -------------------------------------------------------------------------
+    const DEMO_STORAGE_KEY = 'electroload-demo-started-at-v1';
+    const DEMO_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    function showDemoBlockedNotice(message) {
+      document.getElementById('app-shell').hidden = true;
+      document.getElementById('demo-expired-message').textContent = message;
+      document.getElementById('demo-expired').classList.remove('hidden');
+      document.getElementById('demo-expired-title').focus();
+    }
+
+    function initializeDemoPeriod() {
+      try {
+        const storedStart = localStorage.getItem(DEMO_STORAGE_KEY);
+        const startedAt = storedStart === null ? Date.now() : Number(storedStart);
+
+        if (!Number.isSafeInteger(startedAt) || startedAt <= 0) {
+          throw new Error('The saved demo start time is invalid.');
+        }
+        if (storedStart === null) {
+          localStorage.setItem(DEMO_STORAGE_KEY, String(startedAt));
+        }
+
+        let statusInterval;
+        const updateDemoStatus = () => {
+          const remainingMs = DEMO_DURATION_MS - (Date.now() - startedAt);
+          if (remainingMs <= 0) {
+            showDemoBlockedNotice('Your 30-day demo has expired on this browser.');
+            window.clearInterval(statusInterval);
+            return false;
+          }
+
+          const daysRemaining = Math.ceil(remainingMs / DAY_MS);
+          const dayLabel = daysRemaining === 1 ? 'day' : 'days';
+          document.getElementById('demo-status').textContent =
+            `30-day demo · ${daysRemaining} ${dayLabel} left`;
+          return true;
+        };
+
+        if (!updateDemoStatus()) {
+          return false;
+        }
+        statusInterval = window.setInterval(updateDemoStatus, 60_000);
+        return true;
+      } catch (error) {
+        console.error('Unable to start the 30-day demo:', error);
+        showDemoBlockedNotice('Browser storage is unavailable or the saved demo time is invalid. Contact the app provider.');
+        return false;
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      if (!initializeDemoPeriod()) return;
+
       // Tab 1 Init
       loadItems = JSON.parse(JSON.stringify(DEFAULT_EXAMPLE_LOADS));
       renderLoadTable();
