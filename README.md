@@ -1,6 +1,6 @@
-# ElectroLoad Studio
+# Electric4Load Studio
 
-ElectroLoad Studio is a Khmer/English electrical load, cable sizing, and breaker sizing calculator, offered as a 30-day demo on each browser.
+Electric4Load Studio is a Khmer/English electrical load, cable sizing, and breaker sizing calculator, offered as a 30-day demo on each browser.
 
 ## Features
 
