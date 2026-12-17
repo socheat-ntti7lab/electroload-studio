@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ស្វាគមន៍មកកាន់ NTTI_Studio — កម្មវិធីគណនាបន្ទុកអគ្គិសនី ទំហំខ្សែ និងឌីសុងទ័រ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kantumruy Pro (Khmer), Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+              925: '#0b1120',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white shadow-lg border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 py-3.5">
+        <!-- Top Row: Brand & Language Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+              <i class="fa-solid fa-bolt text-white text-lg"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-xl font-bold tracking-tight text-white">ElectroLoad <span class="text-cyan-400">Studio</span></h1>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">IEC / កម្ពុជា</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <i class="fa-solid fa-circle-check mr-1"></i> Free
+                </span>
+              </div>
+              <p class="text-xs text-slate-300" data-i18n="app_subtitle">កម្មវិធីគណនាបន្ទុកអគ្គិសនី ទំហំខ្សែ និងឌីសុងទ័រ</p>
+            </div>
+          </div>
+
+          <!-- Language Switcher Toggle -->
+          <div class="flex items-center bg-slate-850 p-1 rounded-xl border border-slate-700/80">
+            <button type="button" onclick="setLanguage('km')" id="lang-btn-km"
+              class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-blue-600 text-white shadow-sm">
+              ភាសាខ្មែរ (KM)
+            </button>
+            <button type="button" onclick="setLanguage('bi')" id="lang-btn-bi"
+              class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+              ខ្មែរ + English
+            </button>
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en"
+              class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+              English (EN)
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary 4-Module Navigation Tabs -->
+        <nav class="flex bg-slate-850 p-1 rounded-xl border border-slate-700/80 overflow-x-auto gap-1" aria-label="Tabs">
+          <button onclick="switchTab('calculator')" id="tab-btn-calculator"
+            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-blue-600 text-white shadow-sm">
+            <i class="fa-solid fa-table-list"></i>
+            <span data-i18n="tab_1">១. គណនាបន្ទុក និងចរន្តប្រើប្រាស់</span>
+          </button>
+          <button onclick="switchTab('sizing')" id="tab-btn-sizing"
+            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-code-branch"></i>
+            <span data-i18n="tab_2">២. វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ</span>
+          </button>
+          <button onclick="switchTab('practice')" id="tab-btn-practice"
+            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span data-i18n="tab_3">៣. លំហាត់អនុវត្តសម្រាប់សិស្ស</span>
+          </button>
+          <button onclick="switchTab('lab')" id="tab-btn-lab"
+            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-flask"></i>
+            <span data-i18n="tab_4">៤. បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: គណនាបន្ទុក និងចរន្តប្រើប្រាស់ (LOAD and CURRENT CALCULATOR)  -->
+    <!-- ===================================================================== -->
+    <section id="view-calculator" class="space-y-6">
+
+      <!-- System Configuration & Cable/Breaker Parameters -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-blue-600"></i>
+              <span data-i18n="sys_config_title">ការកំណត់ប្រព័ន្ធផ្គត់ផ្គង់អគ្គិសនី (System Configuration)</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="sys_config_desc">ជ្រើសរើសប្រព័ន្ធហ្វា តង់ស្យុង (ស្តង់ដារកម្ពុជា 220V/380V) និងមេគុណបន្ទុកប្រើប្រាស់ ១២៥%</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Phase Selector -->
+            <div class="bg-slate-100 p-1 rounded-xl border border-slate-200 flex items-center">
+              <button type="button" onclick="setCalcPhase(1)" id="calc-phase-1"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-sm">
+                <span data-i18n="phase_1">១ ហ្វា (1Ø)</span>
+              </button>
+              <button type="button" onclick="setCalcPhase(3)" id="calc-phase-3"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900">
+                <span data-i18n="phase_3">៣ ហ្វា (3Ø)</span>
+              </button>
+            </div>
+
+            <!-- Voltage Input & Presets -->
+            <div class="flex flex-wrap items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+              <label for="calc-voltage" class="text-xs font-semibold text-slate-700" data-i18n="voltage_label">តង់ស្យុង (V):</label>
+              <input type="number" id="calc-voltage" value="220" min="12" max="35000" step="1"
+                oninput="recalculatePanel()"
+                class="w-20 font-mono text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="setCalcVoltage(220, 1)" class="px-2 py-1 text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded-md hover:bg-blue-100 transition">220V</button>
+                <button type="button" onclick="setCalcVoltage(230, 1)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">230V</button>
+                <button type="button" onclick="setCalcVoltage(380, 3)" class="px-2 py-1 text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded-md hover:bg-blue-100 transition">380V</button>
+                <button type="button" onclick="setCalcVoltage(400, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">400V</button>
+                <button type="button" onclick="setCalcVoltage(120, 1)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">120V</button>
+                <button type="button" onclick="setCalcVoltage(240, 1)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">240V</button>
+                <button type="button" onclick="setCalcVoltage(480, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">480V</button>
+              </div>
+            </div>
+
+            <!-- 125% Continuous Rule Toggle -->
+            <label class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer select-none">
+              <input type="checkbox" id="calc-continuous-rule" checked onchange="recalculatePanel()"
+                class="w-4 h-4 text-amber-600 rounded border-amber-300 focus:ring-amber-500" />
+              <span class="text-xs font-semibold text-amber-900" data-i18n="cont_rule_label">មេគុណបន្ទុកប្រើប្រាស់ ១២៥%</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Cable & Breaker Sizing Parameters Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <!-- Conductor Material -->
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <label for="calc-material" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="conductor_mat">សារធាតុខ្សែចម្លង (Conductor)</label>
+            <select id="calc-material" onchange="recalculatePanel()"
+              class="w-full text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Cu" data-i18n="mat_cu">ទង់ដែង (Copper - Cu)</option>
+              <option value="Al" data-i18n="mat_al">អាលុយមីញ៉ូម (Aluminum - Al)</option>
+            </select>
+          </div>
+
+          <!-- Installation Method -->
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <label for="calc-install" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="install_method">វិធីសាស្ត្រតម្លើង (Installation)</label>
+            <select id="calc-install" onchange="recalculatePanel()"
+              class="w-full text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="conduit" data-i18n="inst_conduit">ក្នុងទុយោ / បង្កប់ជញ្ជាំង (Conduit)</option>
+              <option value="tray" data-i18n="inst_tray">លើប្រអប់ខ្សែ / ខ្យល់ចេញចូល (Free Air)</option>
+            </select>
+          </div>
+
+          <!-- Cable Length -->
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <label for="calc-length" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="cable_length">ប្រវែងខ្សែសរុប (Length - m)</label>
+            <div class="relative">
+              <input type="number" id="calc-length" value="25" min="1" max="2000" step="1" oninput="recalculatePanel()"
+                class="w-full font-mono text-sm font-bold bg-white border border-slate-300 rounded-lg px-3 py-1.5 pr-10 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span class="absolute right-3 top-2 text-xs font-mono font-bold text-slate-400">m</span>
+            </div>
+          </div>
+
+          <!-- Max Allowable Voltage Drop -->
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <label for="calc-max-vdrop" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="max_vdrop_label">ទម្លាក់តង់ស្យុងអតិបរមា (Max ΔV%)</label>
+            <select id="calc-max-vdrop" onchange="recalculatePanel()"
+              class="w-full font-mono text-xs font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="3">3.0% (សៀគ្វីបំភ្លឺ / Lighting IEC)</option>
+              <option value="5">5.0% (បន្ទុកទូទៅ / Power Feeder IEC)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Card Real-Time Engineering Summary & Sizing Dashboard -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- 1. Total Connected Load -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500" data-i18n="card_conn">បន្ទុកតភ្ជាប់សរុប</span>
+            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-plug"></i>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-1.5">
+            <span id="sum-conn-kw" class="text-2xl font-extrabold font-mono text-slate-900">0.00</span>
+            <span class="text-xs font-bold text-slate-500">kW</span>
+          </div>
+          <div class="mt-1 text-xs font-mono text-slate-500">
+            <span id="sum-conn-kva" class="font-semibold text-slate-700">0.00 kVA</span>
+          </div>
+        </div>
+
+        <!-- 2. Total Demand Load -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500" data-i18n="card_dem">បន្ទុកប្រើប្រាស់ជាក់ស្តែង</span>
+            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-chart-line"></i>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-1.5">
+            <span id="sum-dem-kva" class="text-2xl font-extrabold font-mono text-indigo-600">0.00</span>
+            <span class="text-xs font-bold text-indigo-500">kVA</span>
+          </div>
+          <div class="mt-1 text-xs font-mono text-slate-500">
+            <span id="sum-dem-kw" class="font-semibold text-slate-700">0.00 kW</span> | PF: <span id="sum-pf" class="font-bold">1.00</span>
+          </div>
+        </div>
+
+        <!-- 3. Design Current Ib -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500" data-i18n="card_ib">ចរន្តគណនា (Ib)</span>
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-bolt-lightning"></i>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-1.5">
+            <span id="sum-current" class="text-2xl font-extrabold font-mono text-amber-600">0.0</span>
+            <span class="text-xs font-bold text-amber-600">A</span>
+          </div>
+          <div id="sum-formula-hint" class="mt-1 text-[11px] font-mono text-slate-500 truncate">
+            Ib = VA / V
+          </div>
+        </div>
+
+        <!-- 4. Recommended Circuit Breaker In -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md border border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-300" data-i18n="card_breaker">ឌីសុងទ័រមេ (In)</span>
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-shield-halved"></i>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-1.5">
+            <span id="sum-breaker" class="text-2xl font-extrabold font-mono text-emerald-400">16 A</span>
+            <span id="sum-breaker-type" class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">MCB</span>
+          </div>
+          <div id="sum-poles" class="mt-1 text-xs text-slate-300">
+            2P / 1P+N (IEC 60898)
+          </div>
+        </div>
+
+        <!-- 5. Recommended Cable Size mm² -->
+        <div class="bg-gradient-to-br from-blue-950 to-slate-900 text-white rounded-2xl p-4 shadow-md border border-blue-800/60">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-cyan-300" data-i18n="card_cable">ទំហំខ្សែភ្លើងសមស្រប</span>
+            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-bezier-curve"></i>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-1.5">
+            <span id="sum-cable-size" class="text-2xl font-extrabold font-mono text-white">2.5 mm²</span>
+            <span id="sum-cable-iz" class="text-[11px] font-mono text-emerald-300">(Iz: 24A)</span>
+          </div>
+          <div class="mt-1 text-[11px] font-mono text-slate-300 flex items-center justify-between gap-1">
+            <span id="sum-cable-cores">2×2.5mm² + E</span>
+            <span id="sum-vdrop-badge" class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">ΔV: 1.2%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Load Breakdown Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs font-bold text-slate-700" data-i18n="cat_dist_title">ការបែងចែកបន្ទុកប្រើប្រាស់តាមប្រភេទឧបករណ៍ (kVA)</h3>
+          <div id="category-legend" class="flex flex-wrap gap-3 text-xs"></div>
+        </div>
+        <div id="category-bar" class="w-full h-4 bg-slate-100 rounded-full overflow-hidden flex shadow-inner">
+          <div class="bg-slate-300 h-full w-full"></div>
+        </div>
+      </div>
+
+      <!-- Load Schedule Table Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col gap-3 bg-slate-50/60">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900" data-i18n="schedule_title">តារាងបញ្ជីបន្ទុកអគ្គិសនីក្នុងទូភ្លើង (Panelboard Load Schedule)</h3>
+              <p class="text-xs text-slate-500" data-i18n="schedule_desc">បញ្ចូល ឬកែប្រែទិន្នន័យខាងក្រោម ដើម្បីគណនាចរន្ត ឌីសុងទ័រ និងទំហំខ្សែដោយស្វ័យប្រវត្តិ។</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="addLoadRow()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+                <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_load">បន្ថែមបន្ទុក</span>
+              </button>
+              <button type="button" onclick="loadExampleLoads()"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition">
+                <i class="fa-solid fa-rotate-left"></i> <span data-i18n="btn_load_example">ទិន្នន័យគំរូ</span>
+              </button>
+              <button type="button" onclick="clearAllLoads()"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-rose-600 border border-slate-300 hover:border-rose-200 transition">
+                <i class="fa-solid fa-trash-can"></i> <span data-i18n="btn_clear_all">សម្អាតទាំងអស់</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Add Appliance Presets -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[11px] font-bold text-slate-500 mr-1" data-i18n="quick_add_label">បន្ថែមរហ័ស៖</span>
+            <button type="button" onclick="addQuickPreset('led')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">+ អំពូល LED 18W</button>
+            <button type="button" onclick="addQuickPreset('ac')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition">+ ម៉ាស៊ីនត្រជាក់ 1.5HP</button>
+            <button type="button" onclick="addQuickPreset('socket')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">+ ព្រីភ្លើងទូទៅ 180VA</button>
+            <button type="button" onclick="addQuickPreset('pump')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition">+ ម៉ូទ័របូមទឹក 1.5kW</button>
+            <button type="button" onclick="addQuickPreset('heater')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition">+ ម៉ាស៊ីនទឹកក្តៅ 3.5kW</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[1000px]">
+            <thead>
+              <tr class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                <th class="py-3 px-3 w-10 text-center">#</th>
+                <th class="py-3 px-3" data-i18n="col_name">ឈ្មោះបន្ទុក / សៀគ្វី</th>
+                <th class="py-3 px-3 w-40" data-i18n="col_cat">ប្រភេទ</th>
+                <th class="py-3 px-3 w-28" data-i18n="col_unit">ខ្នាត</th>
+                <th class="py-3 px-3 w-28" data-i18n="col_val">តម្លៃ</th>
+                <th class="py-3 px-3 w-20" data-i18n="col_qty">ចំនួន</th>
+                <th class="py-3 px-3 w-24">PF</th>
+                <th class="py-3 px-3 w-20 text-center" data-i18n="col_cont">ជាប់ (125%)</th>
+                <th class="py-3 px-3 w-24" data-i18n="col_dem">មេគុណ %</th>
+                <th class="py-3 px-3 w-28 text-right">Demand kVA</th>
+                <th class="py-3 px-3 w-24 text-center" data-i18n="col_act">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="load-schedule-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Dynamic rows rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ (Cable and Circuit Breaker Calculation Methode)    -->
+    <!-- ===================================================================== -->
+    <section id="view-sizing" class="hidden space-y-6">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Input Parameters (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-blue-600"></i>
+              <span data-i18n="sizing_input_title">ប៉ារ៉ាម៉ែត្រគណនាខ្សែ និងឌីសុងទ័រ</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="sizing_input_desc">អនុវត្តតាមស្តង់ដារ IEC 60364: Ib ≤ In ≤ Iz'</p>
+          </div>
+
+          <!-- Input Mode: kW vs Amps -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sizing_mode_label">ប្រភេទទិន្នន័យបញ្ចូល</label>
+              <select id="sz-input-mode" onchange="toggleSizingInputMode(); runStandaloneSizing();"
+                class="w-full text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800">
+                <option value="kw" data-i18n="sz_opt_kw">អានុភាព (Power - kW)</option>
+                <option value="amp" data-i18n="sz_opt_amp">ចរន្ត (Current - Amps)</option>
+              </select>
+            </div>
+            <div>
+              <label id="sz-val-label" class="block text-xs font-bold text-slate-700 mb-1">អានុភាពបន្ទុក (kW)</label>
+              <input type="number" id="sz-val" value="15" min="0.1" step="0.1" oninput="runStandaloneSizing()"
+                class="w-full font-mono text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Phase & Voltage -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_phase_label">ប្រព័ន្ធហ្វា (Phase)</label>
+              <select id="sz-phase" onchange="onSizingPhaseChange()"
+                class="w-full text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800">
+                <option value="1">១ ហ្វា (1-Phase - 1Ø)</option>
+                <option value="3" selected>៣ ហ្វា (3-Phase - 3Ø)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_volt_label">តង់ស្យុង (Voltage - V)</label>
+              <input type="number" id="sz-voltage" value="380" min="12" max="35000" oninput="runStandaloneSizing()"
+                class="w-full font-mono text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- PF & Length -->
+          <div class="grid grid-cols-2 gap-3">
+            <div id="sz-pf-wrapper">
+              <label class="block text-xs font-bold text-slate-700 mb-1">មេគុណអានុភាព (PF / cosφ)</label>
+              <input type="number" id="sz-pf" value="0.85" min="0.1" max="1" step="0.01" oninput="runStandaloneSizing()"
+                class="w-full font-mono text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_len_label">ប្រវែងខ្សែ (Length - m)</label>
+              <input type="number" id="sz-length" value="45" min="1" max="2000" step="1" oninput="runStandaloneSizing()"
+                class="w-full font-mono text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Conductor Material & Installation Method -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="conductor_mat">ប្រភេទខ្សែ (Conductor)</label>
+              <select id="sz-material" onchange="runStandaloneSizing()"
+                class="w-full text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800">
+                <option value="Cu">ទង់ដែង (Copper - Cu)</option>
+                <option value="Al">អាលុយមីញ៉ូម (Aluminum - Al)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="install_method">វិធីសាស្ត្រដំឡើង</label>
+              <select id="sz-install" onchange="runStandaloneSizing()"
+                class="w-full text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800">
+                <option value="conduit">ក្នុងទុយោ / ជញ្ជាំង (Conduit)</option>
+                <option value="tray">លើប្រអប់ខ្សែ / ខ្យល់ចេញចូល (Tray)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Derating Factors Kt & Kg -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_kt_label">មេគុណសីតុណ្ហភាព (Kt)</label>
+              <select id="sz-kt" onchange="runStandaloneSizing()"
+                class="w-full font-mono text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-slate-800">
+                <option value="1.00">30°C → Kt = 1.00</option>
+                <option value="0.94" selected>35°C (កម្ពុជា) → Kt = 0.94</option>
+                <option value="0.87">40°C → Kt = 0.87</option>
+                <option value="0.79">45°C → Kt = 0.79</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_kg_label">មេគុណខ្សែរួមគ្នា (Kg)</label>
+              <select id="sz-kg" onchange="runStandaloneSizing()"
+                class="w-full font-mono text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-slate-800">
+                <option value="1.00" selected>1 សៀគ្វី → Kg = 1.00</option>
+                <option value="0.80">2 សៀគ្វី → Kg = 0.80</option>
+                <option value="0.70">3 សៀគ្វី → Kg = 0.70</option>
+                <option value="0.65">4 សៀគ្វី → Kg = 0.65</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Max Voltage Drop & Continuous Rule -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-slate-700">Max ΔV%:</label>
+              <select id="sz-max-vdrop" onchange="runStandaloneSizing()"
+                class="font-mono text-xs font-bold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800">
+                <option value="3">3.0%</option>
+                <option value="5" selected>5.0%</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl cursor-pointer">
+              <input type="checkbox" id="sz-cont" onchange="runStandaloneSizing()" class="w-4 h-4 text-amber-600 rounded" />
+              <span class="text-xs font-semibold text-amber-900">មេគុណបន្ទុកប្រើប្រាស់ ១២៥%</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Column: IEC Coordination Verification & Step-by-Step Breakdown (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- IEC Coordination Rule Banner: Ib <= In <= Iz' -->
+          <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">IEC 60364 Protection Coordination</span>
+                <h3 class="text-base font-bold text-white mt-0.5" data-i18n="iec_rule_title">លក្ខខណ្ឌផ្ទៀងផ្ទាត់សុវត្ថិភាព៖ Ib ≤ In ≤ Iz'</h3>
+              </div>
+              <div id="sz-overall-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <i class="fa-solid fa-circle-check mr-1"></i> PASS / ត្រឹមត្រូវតាមស្តង់ដារ
+              </div>
+            </div>
+
+            <!-- 3-Step Visual Chain -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-slate-850 p-3.5 rounded-xl border border-slate-700/80">
+                <div class="text-xs text-slate-400">១. ចរន្តប្រើប្រាស់ (Ib)</div>
+                <div id="sz-res-ib" class="text-xl font-extrabold font-mono text-amber-400 mt-1">26.81 A</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Design Current</div>
+              </div>
+
+              <div class="bg-slate-850 p-3.5 rounded-xl border border-slate-700/80">
+                <div class="text-xs text-slate-400">២. ឌីសុងទ័រ (In)</div>
+                <div id="sz-res-in" class="text-xl font-extrabold font-mono text-emerald-400 mt-1">32 A (3P)</div>
+                <div id="sz-res-in-type" class="text-[11px] text-slate-400 mt-0.5">MCB / MCCB Rating</div>
+              </div>
+
+              <div class="bg-slate-850 p-3.5 rounded-xl border border-slate-700/80">
+                <div class="text-xs text-slate-400">៣. ខ្សែភ្លើង & ចរន្ត Iz'</div>
+                <div id="sz-res-cable" class="text-xl font-extrabold font-mono text-cyan-300 mt-1">6 mm²</div>
+                <div id="sz-res-iz" class="text-[11px] font-mono text-emerald-300 mt-0.5">Iz' = 33.8 A (Iz=36A)</div>
+              </div>
+            </div>
+
+            <!-- Voltage Drop Verification Bar -->
+            <div class="bg-slate-850 p-3.5 rounded-xl border border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-200" data-i18n="vdrop_check_label">ការផ្ទៀងផ្ទាត់ទម្លាក់តង់ស្យុង (Voltage Drop Check):</div>
+                <div id="sz-res-vdrop-detail" class="text-xs font-mono text-slate-400 mt-0.5">
+                  ΔV = 4.21 V (1.11%) ≤ 5.0% Max Limit
+                </div>
+              </div>
+              <span id="sz-vdrop-pass-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 self-start sm:self-center">
+                <i class="fa-solid fa-check"></i> ΔV PASS
+              </span>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Calculation Explanation Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-list-ol text-blue-600"></i>
+              <span data-i18n="sz_steps_title">ដំណើរការគណនាលម្អិតតាមជំហាន (Step-by-Step Calculation)</span>
+            </h3>
+            <div id="sz-steps-container" class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Interactive IEC Cable Reference Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900" data-i18n="iec_table_title">តារាងស្តង់ដារទំហំខ្សែភ្លើង IEC 60364 (XLPE/PVC 70°C-90°C)</h3>
+            <p class="text-xs text-slate-500" data-i18n="iec_table_desc">ជួរពណ៌ខៀវបង្ហាញពីទំហំខ្សែដែលត្រូវបានជ្រើសរើសសម្រាប់លក្ខខណ្ឌខាងលើ។</p>
+          </div>
+          <span class="text-xs font-mono font-semibold text-slate-600 bg-white px-3 py-1 rounded-lg border border-slate-200">
+            ρ(Cu) = 0.0225 Ω·mm²/m | ρ(Al) = 0.036 Ω·mm²/m
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-slate-100 text-[11px] font-bold text-slate-600 border-b border-slate-200">
+                <th class="py-2.5 px-4">ទំហំខ្សែ (mm²)</th>
+                <th class="py-2.5 px-4 text-right">Cu ក្នុងទុយោ Iz (A)</th>
+                <th class="py-2.5 px-4 text-right">Cu លើប្រអប់ខ្សែ Iz (A)</th>
+                <th class="py-2.5 px-4 text-right">Al ក្នុងទុយោ Iz (A)</th>
+                <th class="py-2.5 px-4 text-right">Al លើប្រអប់ខ្សែ Iz (A)</th>
+                <th class="py-2.5 px-4 text-center">ស្ថានភាព (Status)</th>
+              </tr>
+            </thead>
+            <tbody id="iec-reference-tbody" class="divide-y divide-slate-100 text-xs font-mono">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: លំហាត់អនុវត្តសម្រាប់សិស្ស (STUDENT PRACTICE ARENA)             -->
+    <!-- ===================================================================== -->
+    <section id="view-practice" class="hidden space-y-6">
+
+      <!-- Practice Topic Selector & Score Header -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600 mr-1" data-i18n="prac_topic_label">ប្រធានបទលំហាត់៖</span>
+            <div class="flex flex-wrap bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+              <button type="button" onclick="setPracticeDifficulty('beginner')" id="diff-beginner"
+                class="diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm">
+                ១. កម្រិតដំបូង (1Ø)
+              </button>
+              <button type="button" onclick="setPracticeDifficulty('intermediate')" id="diff-intermediate"
+                class="diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                ២. កម្រិតមធ្យម (PF & 125%)
+              </button>
+              <button type="button" onclick="setPracticeDifficulty('advanced')" id="diff-advanced"
+                class="diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                ៣. កម្រិតខ្ពស់ (3Ø)
+              </button>
+              <button type="button" onclick="setPracticeDifficulty('sizing')" id="diff-sizing"
+                class="diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                ៤. ឌីសុងទ័រ និងទំហំខ្សែ
+              </button>
+            </div>
+            <button type="button" onclick="generatePracticeProblem()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition">
+              <i class="fa-solid fa-shuffle"></i> <span data-i18n="btn_new_prob">បង្កើតលំហាត់ថ្មី</span>
+            </button>
+          </div>
+
+          <!-- Score & Streak Badges -->
+          <div class="flex items-center gap-3">
+            <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-4">
+              <div class="text-center">
+                <div class="text-[10px] text-slate-400" data-i18n="score_label">ពិន្ទុ</div>
+                <div id="practice-score" class="text-sm font-extrabold font-mono text-emerald-400">0 / 0</div>
+              </div>
+              <div class="h-6 w-px bg-slate-700"></div>
+              <div class="text-center">
+                <div class="text-[10px] text-slate-400" data-i18n="streak_label">ជាប់គ្នា</div>
+                <div class="text-sm font-extrabold font-mono text-amber-400 flex items-center gap-1">
+                  <i class="fa-solid fa-fire text-xs"></i> <span id="practice-streak">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem Scenario & Student Submission Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Problem Statement (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+          <div class="bg-slate-900 text-white p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="prob-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                កម្រិតដំបូង
+              </span>
+              <span id="prob-id" class="text-xs font-mono text-slate-400">លំហាត់ #101</span>
+            </div>
+            <h3 id="prob-title" class="text-lg font-bold text-white">ការគណនាបន្ទុកសៀគ្វី ១ ហ្វា</h3>
+            <p id="prob-description" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+
+            <!-- System Specs Pill Bar -->
+            <div class="mt-4 grid grid-cols-3 gap-2 bg-slate-850 p-3 rounded-xl border border-slate-700/80 text-center">
+              <div>
+                <div class="text-[10px] text-slate-400" id="prob-spec1-lbl">ប្រព័ន្ធហ្វា</div>
+                <div id="prob-spec1-val" class="text-sm font-bold font-mono text-amber-400 mt-0.5">១ ហ្វា (1Ø)</div>
+              </div>
+              <div class="border-x border-slate-700">
+                <div class="text-[10px] text-slate-400" id="prob-spec2-lbl">តង់ស្យុង</div>
+                <div id="prob-spec2-val" class="text-sm font-bold font-mono text-white mt-0.5">220 V</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-400" id="prob-spec3-lbl">លក្ខខណ្ឌ</div>
+                <div id="prob-spec3-val" class="text-sm font-bold font-mono text-cyan-300 mt-0.5">100%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Equipment Table OR Sizing Scenario Box -->
+          <div class="p-4 sm:p-5 flex-1 overflow-x-auto">
+            <div id="prob-load-table-wrapper">
+              <h4 class="text-xs font-bold text-slate-600 mb-3" data-i18n="prob_equip_title">តារាងបរិក្ខារអគ្គិសនីដែលបានតភ្ជាប់៖</h4>
+              <table class="w-full text-left border-collapse min-w-[500px]">
+                <thead>
+                  <tr class="bg-slate-100 text-[11px] font-bold text-slate-600 border-b border-slate-200">
+                    <th class="py-2.5 px-3">ឈ្មោះបរិក្ខារ</th>
+                    <th class="py-2.5 px-3 text-center">ចំនួន</th>
+                    <th class="py-2.5 px-3 text-right">តម្លៃ</th>
+                    <th class="py-2.5 px-3 text-center">PF</th>
+                    <th class="py-2.5 px-3 text-center">ជាប់ (125%)</th>
+                    <th class="py-2.5 px-3 text-right">មេគុណ %</th>
+                  </tr>
+                </thead>
+                <tbody id="prob-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm font-mono">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Sizing Topic Details Card -->
+            <div id="prob-sizing-details-wrapper" class="hidden space-y-3">
+              <h4 class="text-xs font-bold text-slate-600">ទិន្នន័យបច្ចេកទេសសម្រាប់ជ្រើសរើសខ្សែ និងឌីសុងទ័រ៖</h4>
+              <div id="prob-sizing-specs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs"></div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600">
+                <strong class="text-slate-800">តារាងជំនួយ Iz ទង់ដែងក្នុងទុយោ (Cu Conduit):</strong>
+                <div class="font-mono text-[11px] mt-1 text-slate-700">
+                  1.5mm²=17.5A | 2.5mm²=24A | 4mm²=32A | 6mm²=41A | 10mm²=57A | 16mm²=76A | 25mm²=101A | 35mm²=125A | 50mm²=151A | 70mm²=192A
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Student Answer Form (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-blue-600"></i>
+              <span data-i18n="your_ans_title">បញ្ចូលចម្លើយរបស់អ្នក</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="your_ans_desc">ចម្លើយលេខទសភាគអនុញ្ញាតឱ្យល្អៀង ±2%។</p>
+
+            <!-- Form A: Load Calculation Answers -->
+            <form id="practice-form-load" onsubmit="event.preventDefault(); checkPracticeAnswers();" class="mt-4 space-y-4">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="ans-conn-kw" class="text-xs font-bold text-slate-700">១. បន្ទុកតភ្ជាប់សរុប (Connected Load - kW)</label>
+                  <span id="status-conn-kw" class="text-xs font-bold"></span>
+                </div>
+                <div class="relative">
+                  <input type="number" step="any" id="ans-conn-kw" required placeholder="ឧទាហរណ៍: 12.50"
+                    class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+                  <span class="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400">kW</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="ans-dem-kva" class="text-xs font-bold text-slate-700">២. បន្ទុកប្រើប្រាស់ជាក់ស្តែង (Demand Load - kVA)</label>
+                  <span id="status-dem-kva" class="text-xs font-bold"></span>
+                </div>
+                <div class="relative">
+                  <input type="number" step="any" id="ans-dem-kva" required placeholder="ឧទាហរណ៍: 14.25"
+                    class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+                  <span class="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400">kVA</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="ans-current" class="text-xs font-bold text-slate-700">៣. ចរន្តសរុប (Total Current - Amps)</label>
+                  <span id="status-current" class="text-xs font-bold"></span>
+                </div>
+                <div class="relative">
+                  <input type="number" step="any" id="ans-current" required placeholder="ឧទាហរណ៍: 59.38"
+                    class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+                  <span class="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400">A</span>
+                </div>
+              </div>
+
+              <div class="pt-2 flex gap-2">
+                <button type="submit"
+                  class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-check-double"></i> <span data-i18n="btn_check_ans">ពិនិត្យចម្លើយ</span>
+                </button>
+                <button type="button" onclick="revealWorkedSolution()"
+                  class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-3 px-3.5 rounded-xl transition">
+                  <span data-i18n="btn_show_sol">បង្ហាញដំណោះស្រាយ</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Form B: Cable & Breaker Sizing Answers -->
+            <form id="practice-form-sizing" onsubmit="event.preventDefault(); checkSizingPracticeAnswers();" class="hidden mt-4 space-y-4">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="ans-sz-ib" class="text-xs font-bold text-slate-700">១. ចរន្តគណនា (Design Current Ib - A)</label>
+                  <span id="status-sz-ib" class="text-xs font-bold"></span>
+                </div>
+                <div class="relative">
+                  <input type="number" step="any" id="ans-sz-ib" required placeholder="ឧទាហរណ៍: 26.81"
+                    class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <span class="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400">A</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="ans-sz-breaker" class="text-xs font-bold text-slate-700">២. ជ្រើសរើសឌីសុងទ័រស្តង់ដារ (Breaker In - A)</label>
+                  <span id="status-sz-breaker" class="text-xs font-bold"></span>
+                </div>
+                <select id="ans-sz-breaker" class="w-full font-mono text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="ans-sz-cable" class="text-xs font-bold text-slate-700">៣. ជ្រើសរើសទំហំខ្សែភ្លើង (Cable Size - mm²)</label>
+                  <span id="status-sz-cable" class="text-xs font-bold"></span>
+                </div>
+                <select id="ans-sz-cable" class="w-full font-mono text-sm font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+
+              <div class="pt-2 flex gap-2">
+                <button type="submit"
+                  class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-check-double"></i> <span data-i18n="btn_check_ans">ពិនិត្យចម្លើយ</span>
+                </button>
+                <button type="button" onclick="revealWorkedSolution()"
+                  class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-3 px-3.5 rounded-xl transition">
+                  <span data-i18n="btn_show_sol">បង្ហាញដំណោះស្រាយ</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Quick Reference Formula Card -->
+          <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 text-xs text-blue-950 space-y-1.5">
+            <div class="font-bold flex items-center gap-1.5 text-blue-800">
+              <i class="fa-solid fa-book-open"></i> រូបមន្តសង្ខេបសម្រាប់ជំនួយ (Formula Reference)
+            </div>
+            <p class="font-mono text-[11px]">• ១ ហ្វា: <strong>Ib = P / (V × PF)</strong> &nbsp;|&nbsp; ៣ ហ្វា: <strong>Ib = P / (√3 × V × PF)</strong></p>
+            <p class="font-mono text-[11px]">• លក្ខខណ្ឌខ្សែ & ឌីសុងទ័រ: <strong>Ib ≤ In ≤ Iz'</strong> (ដែល <strong>Iz' = Iz × Kt × Kg</strong>)</p>
+            <p class="font-mono text-[11px]">• ទម្លាក់តង់ស្យុង: <strong>ΔV(1Ø) = 2×ρ×L×Ib / S</strong> | <strong>ΔV(3Ø) = √3×ρ×L×Ib / S</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Worked Solution Panel -->
+      <div id="worked-solution-card" class="hidden bg-white rounded-2xl shadow-md border-2 border-emerald-500/40 overflow-hidden">
+        <div class="bg-emerald-950 text-white px-5 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard-user text-emerald-400"></i>
+            <h3 class="text-sm font-bold">ដំណោះស្រាយលម្អិតតាមជំហាន (Step-by-Step Worked Solution)</h3>
+          </div>
+          <span class="text-xs font-mono text-emerald-300">Tutor Guide</span>
+        </div>
+        <div id="worked-solution-content" class="p-5 space-y-4 text-sm text-slate-700">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន (CUSTOM FORMULA LAB)              -->
+    <!-- ===================================================================== -->
+    <section id="view-lab" class="hidden space-y-6">
+
+      <!-- Lab Header & Preset Templates -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-flask text-amber-500"></i>
+              <span data-i18n="lab_title">បន្ទប់បង្កើតរូបមន្ត និងគណនាផ្ទាល់ខ្លួន (Custom Formula Lab)</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="lab_desc">បង្កើតអថេរ សរសេររូបមន្តគណិតវិទ្យាផ្ទាល់ខ្លួន រក្សាទុក ឬធ្វើតេស្តសិស្ស។</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="lab-preset-select" class="text-xs font-bold text-slate-600" data-i18n="lab_template_lbl">រូបមន្តគំរូ៖</label>
+            <select id="lab-preset-select" onchange="loadLabPreset(this.value)"
+              class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="vdrop_1p">១. ទម្លាក់តង់ស្យុង ១ ហ្វា (1Ø Voltage Drop %)</option>
+              <option value="vdrop_3p">២. ទម្លាក់តង់ស្យុង ៣ ហ្វា (3Ø Voltage Drop %)</option>
+              <option value="derated_iz">៣. ការគណនាចរន្តអនុញ្ញាតខ្សែ Iz' (Derated Ampacity)</option>
+              <option value="motor_flc">៤. ចរន្តពេញបន្ទុកម៉ូទ័រ ៣ ហ្វា (3Ø Motor FLC)</option>
+              <option value="xfmr_kva">៥. ការគណនាទំហំត្រង់ស្វូ (Transformer kVA Sizing)</option>
+            </select>
+
+            <button type="button" onclick="saveCustomLabFormula()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">
+              <i class="fa-solid fa-bookmark"></i> <span data-i18n="btn_save_formula">រក្សាទុករូបមន្ត</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Saved User Formulas Bar -->
+        <div id="saved-formulas-bar" class="hidden mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold text-slate-500">រូបមន្តដែលបានរក្សាទុក៖</span>
+          <div id="saved-formulas-list" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Lab Main Workspace Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Side: Formula Definition & Variables (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-600 mb-1">ឈ្មោះរូបមន្ត (Title)</label>
+                <input type="text" id="lab-title" value="ទម្លាក់តង់ស្យុង ១ ហ្វា (1Ø Voltage Drop %)"
+                  class="w-full text-sm font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">ខ្នាតលទ្ធផល (Unit)</label>
+                <input type="text" id="lab-unit" value="%" oninput="evaluateCustomFormula()"
+                  class="w-full font-mono text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">កំណត់ចំណាំ / ការពន្យល់ (Notes)</label>
+              <input type="text" id="lab-desc" value=""
+                class="w-full text-xs text-slate-700 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <!-- Variables Table -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-bold text-slate-700">អថេរប្រើប្រាស់ (Input Variables)</label>
+                <button type="button" onclick="addLabVariable()"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition">
+                  <i class="fa-solid fa-plus"></i> បន្ថែមអថេរ
+                </button>
+              </div>
+
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse min-w-[480px]">
+                  <thead>
+                    <tr class="bg-slate-100 text-[11px] font-bold text-slate-600 border-b border-slate-200">
+                      <th class="py-2 px-3 w-24">និមិត្តសញ្ញា</th>
+                      <th class="py-2 px-3">ឈ្មោះប៉ារ៉ាម៉ែត្រ</th>
+                      <th class="py-2 px-3 w-28">តម្លៃ</th>
+                      <th class="py-2 px-3 w-24">ខ្នាត</th>
+                      <th class="py-2 px-3 w-12 text-center"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="lab-variables-body" class="divide-y divide-slate-100 text-sm">
+                    <!-- Dynamic variable rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Mathematical Formula Input -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="lab-formula" class="text-xs font-bold text-slate-700">កន្សោមរូបមន្តគណិតវិទ្យា (Formula Expression)</label>
+                <span class="text-[11px] font-mono text-slate-400">+ - * / ^ sqrt() sin() cos() pi max() min()</span>
+              </div>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 font-mono text-sm font-bold text-blue-600">Result =</span>
+                <input type="text" id="lab-formula" value="" oninput="evaluateCustomFormula()"
+                  class="w-full font-mono text-sm font-bold text-slate-900 bg-slate-900/5 border-2 border-slate-300 rounded-xl pl-24 pr-4 py-2.5 focus:outline-none focus:border-blue-600 focus:bg-white transition" />
+              </div>
+              <div id="lab-error-msg" class="hidden mt-1.5 text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-exclamation"></i> <span>Invalid syntax</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Live Output & Student Test Mode (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-slate-900 text-white rounded-2xl shadow-lg border border-slate-800 p-5 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-bold text-cyan-400">ម៉ាស៊ីនគណនាស្វ័យប្រវត្តិ</span>
+                <h3 class="text-base font-bold text-white mt-0.5">លទ្ធផលគណនា (Evaluated Result)</h3>
+              </div>
+
+              <!-- Student Test Mode Toggle -->
+              <label class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl cursor-pointer select-none">
+                <input type="checkbox" id="lab-student-mode" onchange="toggleLabStudentMode()"
+                  class="w-4 h-4 text-amber-500 rounded focus:ring-amber-500" />
+                <span class="text-xs font-bold text-amber-300">របៀបធ្វើតេស្តសិស្ស</span>
+              </label>
+            </div>
+
+            <!-- Normal Mode Output Display -->
+            <div id="lab-normal-output" class="bg-slate-850 rounded-2xl p-5 border border-slate-700/80 text-center">
+              <div class="text-xs text-slate-400">លទ្ធផលដែលគណនាបាន</div>
+              <div class="mt-2 flex items-baseline justify-center gap-2">
+                <span id="lab-result-value" class="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-400">0.000</span>
+                <span id="lab-result-unit" class="text-sm font-bold text-slate-300">%</span>
+              </div>
+              <div id="lab-substituted-preview" class="mt-3 pt-3 border-t border-slate-800 text-xs font-mono text-slate-400 break-all">
+                Substituted: ...
+              </div>
+            </div>
+
+            <!-- Student Test Mode Interactive Quiz Box -->
+            <div id="lab-student-quiz" class="hidden bg-slate-850 rounded-2xl p-5 border border-amber-500/40 space-y-4">
+              <div class="flex items-center gap-2 text-amber-400 text-xs font-bold">
+                <i class="fa-solid fa-user-graduate"></i> របៀបធ្វើតេស្តសិស្សកំពុងដំណើរការ
+              </div>
+              <p class="text-xs text-slate-300">
+                លទ្ធផលត្រូវបានលាក់បណ្ដោះអាសន្ន។ សូមសិស្សគណនាដោយដៃតាមរូបមន្តខាងឆ្វេង រួចបញ្ចូលចម្លើយដើម្បីផ្ទៀងផ្ទាត់៖
+              </p>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">បញ្ចូលចម្លើយរបស់អ្នក (<span id="lab-quiz-unit">%</span>):</label>
+                <div class="flex gap-2">
+                  <input type="number" step="any" id="lab-student-input" placeholder="បញ្ចូលលេខ..."
+                    class="flex-1 font-mono text-sm bg-slate-900 text-white border border-slate-600 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-400" />
+                  <button type="button" onclick="checkLabStudentAnswer()"
+                    class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                    ផ្ទៀងផ្ទាត់
+                  </button>
+                </div>
+              </div>
+              <div id="lab-student-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+            </div>
+
+            <!-- Variable Quick Cheat-Sheet -->
+            <div class="bg-slate-850/60 rounded-xl p-4 border border-slate-800 text-xs text-slate-400 space-y-1.5">
+              <div class="font-bold text-slate-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-lightbulb text-amber-400"></i> គន្លឹះប្រើប្រាស់សម្រាប់គ្រូ និងសិស្ស
+              </div>
+              <p>• និមិត្តសញ្ញាអថេរប្រកាន់អក្សរធំ-តូច (ឧ. <code class="text-cyan-300">V</code> ខុសពី <code class="text-cyan-300">v</code>)។</p>
+              <p>• ប្រើ <code class="text-cyan-300">sqrt(3)</code> សម្រាប់ប្រព័ន្ធ ៣ ហ្វា (≈ 1.732)។</p>
+              <p>• ចុច <strong>រក្សាទុករូបមន្ត</strong> ដើម្បីទុកប្រើប្រាស់ពេលក្រោយក្នុងកម្មវិធីរុករកនេះ។</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">ElectroLoad Studio</strong> — កម្មវិធីអប់រំផ្នែកវិស្វកម្មអគ្គិសនី (IEC 60364 / 220V-380V)
+      </div>
+      <div class="font-mono text-[11px]">
+        Ib ≤ In ≤ Iz' &nbsp;|&nbsp; 1Ø: 220V/230V &nbsp;|&nbsp; 3Ø: 380V/400V
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. IEC ENGINEERING STANDARDS DATA (BREAKERS & METRIC CABLES)
+    // -------------------------------------------------------------------------
+    const IEC_BREAKERS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 630];
+
+    // Standard IEC 60364 Metric Cable Cross-Sections (mm²) & Base Ampacity Iz (A)
+    // Resistivity at operating temp (~70°C): Cu = 0.0225 Ω·mm²/m, Al = 0.036 Ω·mm²/m
+    const IEC_CABLES = [
+      { size: 1.5, cu_conduit: 17.5, cu_tray: 22,  al_conduit: 13.5, al_tray: 17 },
+      { size: 2.5, cu_conduit: 24,   cu_tray: 30,  al_conduit: 18.5, al_tray: 23 },
+      { size: 4,   cu_conduit: 32,   cu_tray: 40,  al_conduit: 25,   al_tray: 31 },
+      { size: 6,   cu_conduit: 41,   cu_tray: 51,  al_conduit: 32,   al_tray: 39 },
+      { size: 10,  cu_conduit: 57,   cu_tray: 70,  al_conduit: 44,   al_tray: 54 },
+      { size: 16,  cu_conduit: 76,   cu_tray: 94,  al_conduit: 59,   al_tray: 73 },
+      { size: 25,  cu_conduit: 101,  cu_tray: 119, al_conduit: 78,   al_tray: 93 },
+      { size: 35,  cu_conduit: 125,  cu_tray: 148, al_conduit: 96,   al_tray: 115 },
+      { size: 50,  cu_conduit: 151,  cu_tray: 180, al_conduit: 117,  al_tray: 140 },
+      { size: 70,  cu_conduit: 192,  cu_tray: 232, al_conduit: 150,  al_tray: 180 },
+      { size: 95,  cu_conduit: 232,  cu_tray: 282, al_conduit: 183,  al_tray: 220 },
+      { size: 120, cu_conduit: 269,  cu_tray: 328, al_conduit: 212,  al_tray: 256 },
+      { size: 150, cu_conduit: 309,  cu_tray: 379, al_conduit: 245,  al_tray: 296 },
+      { size: 185, cu_conduit: 353,  cu_tray: 434, al_conduit: 280,  al_tray: 340 },
+      { size: 240, cu_conduit: 415,  cu_tray: 514, al_conduit: 330,  al_tray: 403 }
+    ];
+
+    const RHO_CU = 0.0225; // Ω·mm²/m
+    const RHO_AL = 0.0360; // Ω·mm²/m
+
+    const CATEGORY_META = {
+      'Lighting':          { color: 'bg-amber-400',   km: 'ភ្លើងបំភ្លឺ', en: 'Lighting' },
+      'Socket':            { color: 'bg-emerald-500', km: 'ព្រីភ្លើង',   en: 'Sockets' },
+      'HVAC':              { color: 'bg-sky-500',     km: 'ម៉ាស៊ីនត្រជាក់', en: 'HVAC' },
+      'Motor':             { color: 'bg-indigo-600',  km: 'ម៉ូទ័រ',      en: 'Motors' },
+      'Other':             { color: 'bg-rose-500',    km: 'ផ្សេងៗ',      en: 'Other' }
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. BILINGUAL / KHMER / ENGLISH LOCALIZATION ENGINE
+    // -------------------------------------------------------------------------
+    let currentLang = 'km'; // 'km' | 'bi' | 'en'
+
+    const I18N = {
+      app_subtitle: {
+        km: 'កម្មវិធីគណនាបន្ទុកប្រើប្រាស់ ទំហំខ្សែ និងឌីសុងទ័រប្រើប្រាស់',
+        en: 'Electrical Load, Cable & Circuit Breaker Sizing Studio'
+      },
+      tab_1: {
+        km: '១. គណនាបន្ទុក និងចរន្តប្រើប្រាស់',
+        en: '1. Load and Current Calc'
+      },
+      tab_2: {
+        km: '២. វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ',
+        en: '2. Cable & Breaker Sizing Method'
+      },
+      tab_3: {
+        km: '៣. លំហាត់អនុវត្តសម្រាប់សិស្ស',
+        en: '3. Student Practice Arena'
+      },
+      tab_4: {
+        km: '៤. បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន',
+        en: '4. Custom Formula Lab'
+      },
+      sys_config_title: {
+        km: 'ការកំណត់ប្រព័ន្ធផ្គត់ផ្គង់អគ្គិសនី',
+        en: 'System Supply Configuration'
+      },
+      sys_config_desc: {
+        km: 'ជ្រើសរើសប្រព័ន្ធហ្វា តង់ស្យុង (ស្តង់ដារកម្ពុជា 220V/380V) និងមេគុណបន្ទុកជាប់ ១២៥%',
+        en: 'Configure supply phase, voltage (220V/380V IEC), and 125% continuous load rule'
+      },
+      phase_1: { km: '១ ហ្វា (1Ø)', en: '1-Phase (1Ø)' },
+      phase_3: { km: '៣ ហ្វា (3Ø)', en: '3-Phase (3Ø)' },
+      voltage_label: { km: 'តង់ស្យុង (V):', en: 'Voltage (V):' },
+      cont_rule_label: { km: 'មេគុណបន្ទុកជាប់ ១២៥%', en: '125% Continuous Rule' },
+      conductor_mat: { km: 'សារធាតុខ្សែភ្លើង', en: 'Conductor Material' },
+      install_method: { km: 'វិធីសាស្ត្រតម្លើង', en: 'Installation Method' },
+      cable_length: { km: 'ប្រវែងខ្សែសរុប (m)', en: 'Cable Run Length (m)' },
+      max_vdrop_label: { km: 'ទម្លាក់តង់ស្យុងអតិបរមា', en: 'Max Voltage Drop %' },
+      card_conn: { km: 'បន្ទុកតភ្ជាប់សរុប', en: 'Total Connected Load' },
+      card_dem: { km: 'បន្ទុកប្រើប្រាស់ជាក់ស្តែង', en: 'Total Demand Load' },
+      card_ib: { km: 'ចរន្តគណនា (Ib)', en: 'Design Current (Ib)' },
+      card_breaker: { km: 'ឌីសុងទ័រសមស្រប (In)', en: 'Recommended Breaker (In)' },
+      card_cable: { km: 'ទំហំខ្សែភ្លើងសមស្រប', en: 'Recommended Cable Size' },
+      cat_dist_title: { km: 'ការបែងចែកបន្ទុកប្រើប្រាស់តាមប្រភេទឧបករណ៍ (kVA)', en: 'Demand Load Breakdown by Category (kVA)' },
+      schedule_title: { km: 'តារាងបញ្ជីបន្ទុកអគ្គិសនីក្នុងទូភ្លើង', en: 'Panelboard Load Schedule' },
+      schedule_desc: { km: 'បញ្ចូល ឬកែប្រែទិន្នន័យខាងក្រោម ដើម្បីគណនាចរន្ត ឌីសុងទ័រ និងទំហំខ្សែដោយស្វ័យប្រវត្តិ។', en: 'Edit any cell directly to automatically compute Ib, breaker In, and cable mm².' },
+      btn_add_load: { km: 'បន្ថែមបន្ទុក', en: 'Add Load' },
+      btn_load_example: { km: 'ទិន្នន័យគំរូ', en: 'Load Example' },
+      btn_clear_all: { km: 'សម្អាតទាំងអស់', en: 'Clear All' },
+      quick_add_label: { km: 'បន្ថែមរហ័ស៖', en: 'Quick Add:' },
+      col_name: { km: 'ឈ្មោះបន្ទុក / សៀគ្វី', en: 'Load Description' },
+      col_cat: { km: 'ប្រភេទ', en: 'Category' },
+      col_unit: { km: 'ខ្នាត', en: 'Unit' },
+      col_val: { km: 'តម្លៃ', en: 'Rating' },
+      col_qty: { km: 'ចំនួន', en: 'Qty' },
+      col_cont: { km: 'ជាប់ (125%)', en: 'Cont.' },
+      col_dem: { km: 'មេគុណ %', en: 'Demand %' },
+      col_act: { km: 'សកម្មភាព', en: 'Actions' },
+      sizing_input_title: { km: 'ប៉ារ៉ាម៉ែត្រគណនាខ្សែ និងឌីសុងទ័រ', en: 'Cable & Breaker Sizing Inputs' },
+      sizing_input_desc: { km: 'អនុវត្តតាមស្តង់ដារ IEC 60364: Ib ≤ In ≤ Iz\'', en: 'IEC 60364 Coordination Rule: Ib ≤ In ≤ Iz\'' },
+      iec_rule_title: { km: 'លក្ខខណ្ឌផ្ទៀងផ្ទាត់សុវត្ថិភាព៖ Ib ≤ In ≤ Iz\'', en: 'Safety Coordination Check: Ib ≤ In ≤ Iz\'' },
+      vdrop_check_label: { km: 'ការផ្ទៀងផ្ទាត់ទម្លាក់តង់ស្យុង៖', en: 'Voltage Drop Verification:' },
+      sz_steps_title: { km: 'ដំណើរការគណនាលម្អិតតាមជំហាន', en: 'Step-by-Step Calculation Walkthrough' },
+      iec_table_title: { km: 'តារាងស្តង់ដារទំហំខ្សែភ្លើង IEC 60364 (XLPE/PVC)', en: 'IEC 60364 Metric Cable Ampacity Table' },
+      iec_table_desc: { km: 'ជួរពណ៌ខៀវបង្ហាញពីទំហំខ្សែដែលត្រូវបានជ្រើសរើសសម្រាប់លក្ខខណ្ឌខាងលើ។', en: 'Highlighted row indicates the selected standard metric cable.' },
+      prac_topic_label: { km: 'ប្រធានបទលំហាត់៖', en: 'Practice Topic:' },
+      btn_new_prob: { km: 'បង្កើតលំហាត់ថ្មី', en: 'New Problem' },
+      score_label: { km: 'ពិន្ទុ', en: 'Score' },
+      streak_label: { km: 'ជាប់គ្នា', en: 'Streak' },
+      prob_equip_title: { km: 'តារាងបរិក្ខារអគ្គិសនីដែលបានតភ្ជាប់៖', en: 'Connected Equipment Schedule:' },
+      your_ans_title: { km: 'បញ្ចូលចម្លើយរបស់អ្នក', en: 'Enter Your Answers' },
+      your_ans_desc: { km: 'ចម្លើយលេខទសភាគអនុញ្ញាតឱ្យល្អៀង ±2%។', en: 'Decimal answers within ±2% tolerance are accepted.' },
+      btn_check_ans: { km: 'ពិនិត្យចម្លើយ', en: 'Check Answer' },
+      btn_show_sol: { km: 'បង្ហាញដំណោះស្រាយ', en: 'Show Solution' },
+      lab_title: { km: 'បន្ទប់បង្កើតរូបមន្ត និងគណនាផ្ទាល់ខ្លួន', en: 'Custom Formula & Calculation Lab' },
+      lab_desc: { km: 'បង្កើតអថេរ សរសេររូបមន្តគណិតវិទ្យាផ្ទាល់ខ្លួន រក្សាទុក ឬធ្វើតេស្តសិស្ស។', en: 'Define variables, write custom math expressions, save templates, or test students.' },
+      lab_template_lbl: { km: 'រូបមន្តគំរូ៖', en: 'Template:' },
+      btn_save_formula: { km: 'រក្សាទុករូបមន្ត', en: 'Save Formula' }
+    };
+
+    function t(key) {
+      const entry = I18N[key];
+      if (!entry) return key;
+      if (currentLang === 'km') return entry.km;
+      if (currentLang === 'en') return entry.en;
+      return `${entry.km} (${entry.en})`;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['km', 'bi', 'en'].forEach(l => {
+        const btn = document.getElementById(`lang-btn-${l}`);
+        if (l === lang) {
+          btn.className = 'lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-blue-600 text-white shadow-sm';
+        } else {
+          btn.className = 'lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white';
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      renderLoadTable();
+      recalculatePanel();
+      runStandaloneSizing();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. SHARED CABLE & CIRCUIT BREAKER SIZING ENGINE (IEC 60364)
+    // -------------------------------------------------------------------------
+    /**
+     * Selects standard IEC circuit breaker In and cable cross-section (mm²)
+     * satisfying both thermal ampacity (Iz' >= In >= Ib) and voltage drop (ΔV% <= maxVDropPct).
+     */
+    function calculateBreakerAndCable({
+      ib,
+      phase,
+      voltage,
+      lengthMeters,
+      material,
+      installMethod,
+      kt = 1.0,
+      kg = 1.0,
+      maxVDropPct = 3.0,
+      applyContRule = false
+    }) {
+      // Required breaker rating (apply 1.25x if continuous rule active and not already in Ib)
+      const targetCurrent = applyContRule ? ib * 1.25 : ib;
+      const inBreaker = IEC_BREAKERS.find(rating => rating >= targetCurrent) || IEC_BREAKERS[IEC_BREAKERS.length - 1];
+
+      const breakerType = inBreaker <= 63 ? 'MCB' : 'MCCB';
+      const polesText = phase === 3 ? '3P / 4P' : '2P / 1P+N';
+
+      const deratingFactor = kt * kg;
+      const reqBaseIz = inBreaker / Math.max(0.1, deratingFactor);
+
+      const ampKey = `${material.toLowerCase()}_${installMethod}`; // e.g. 'cu_conduit'
+      const rho = material === 'Al' ? RHO_AL : RHO_CU;
+      const vdropMult = phase === 3 ? Math.sqrt(3) : 2;
+
+      let chosenCable = IEC_CABLES[IEC_CABLES.length - 1];
+      let chosenBaseIz = chosenCable[ampKey];
+      let chosenDeratedIz = chosenBaseIz * deratingFactor;
+      let actualVDropVolts = 0;
+      let actualVDropPct = 0;
+      let sizedByVDrop = false;
+
+      for (const cable of IEC_CABLES) {
+        const baseIz = cable[ampKey];
+        const deratedIz = baseIz * deratingFactor;
+        const vDropV = (vdropMult * rho * lengthMeters * ib) / cable.size;
+        const vDropPct = (vDropV / Math.max(1, voltage)) * 100;
+
+        if (deratedIz >= inBreaker) {
+          if (vDropPct <= maxVDropPct) {
+            chosenCable = cable;
+            chosenBaseIz = baseIz;
+            chosenDeratedIz = deratedIz;
+            actualVDropVolts = vDropV;
+            actualVDropPct = vDropPct;
+            break;
+          } else {
+            // Ampacity passed, but need larger cross-section for voltage drop
+            sizedByVDrop = true;
+            chosenCable = cable;
+            chosenBaseIz = baseIz;
+            chosenDeratedIz = deratedIz;
+            actualVDropVolts = vDropV;
+            actualVDropPct = vDropPct;
+          }
+        }
+      }
+
+      // Recompute final metrics for chosen cable (in case loop reached max 240mm²)
+      chosenBaseIz = chosenCable[ampKey];
+      chosenDeratedIz = chosenBaseIz * deratingFactor;
+      actualVDropVolts = (vdropMult * rho * lengthMeters * ib) / chosenCable.size;
+      actualVDropPct = (actualVDropVolts / Math.max(1, voltage)) * 100;
+
+      const coreFormat = phase === 3
+        ? `4×${chosenCable.size}mm² + E`
+        : `2×${chosenCable.size}mm² + E`;
+
+      const ampacityPass = (ib <= inBreaker) && (inBreaker <= chosenDeratedIz);
+      const vdropPass = actualVDropPct <= maxVDropPct;
+
+      return {
+        ib,
+        inBreaker,
+        breakerType,
+        polesText,
+        reqBaseIz,
+        cableSize: chosenCable.size,
+        baseIz: chosenBaseIz,
+        deratedIz: chosenDeratedIz,
+        coreFormat,
+        actualVDropVolts,
+        actualVDropPct,
+        sizedByVDrop,
+        ampacityPass,
+        vdropPass,
+        overallPass: ampacityPass && vdropPass
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. UTILITIES & NAVIGATION
+    // -------------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
+        warning: 'bg-amber-900 text-amber-50 border-amber-700',
+        error: 'bg-rose-900 text-rose-50 border-rose-700'
+      };
+      const icons = {
+        info: 'fa-circle-info text-cyan-400',
+        success: 'fa-circle-check text-emerald-400',
+        warning: 'fa-triangle-exclamation text-amber-400',
+        error: 'fa-circle-exclamation text-rose-400'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['calculator', 'sizing', 'practice', 'lab'];
+      tabs.forEach(tName => {
+        const view = document.getElementById(`view-${tName}`);
+        const btn = document.getElementById(`tab-btn-${tName}`);
+        if (tName === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+          btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+          btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+        }
+      });
+    }
+
+    // Safe Mathematical Expression Evaluator (No eval)
+    function safeEvaluateMath(expression, scope = {}) {
+      if (!expression || !expression.trim()) {
+        throw new Error('រូបមន្តមិនអាចទទេបានទេ (Empty formula).');
+      }
+      let sanitized = expression.replace(/\^/g, '**');
+      if (!/^[a-zA-Z0-9_+\-*/().\s,*]+$/.test(sanitized)) {
+        throw new Error('មានតួអក្សរមិនត្រឹមត្រូវក្នុងរូបមន្ត។');
+      }
+
+      const mathScope = {
+        sqrt: Math.sqrt,
+        sin: Math.sin,
+        cos: Math.cos,
+        tan: Math.tan,
+        abs: Math.abs,
+        log: Math.log10,
+        ln: Math.log,
+        pow: Math.pow,
+        min: Math.min,
+        max: Math.max,
+        ceil: Math.ceil,
+        floor: Math.floor,
+        round: Math.round,
+        pi: Math.PI,
+        PI: Math.PI,
+        e: Math.E,
+        ...scope
+      };
+
+      const forbidden = ['window', 'document', 'eval', 'Function', 'return', 'alert', 'fetch', 'localStorage'];
+      for (const word of forbidden) {
+        if (new RegExp(`\\b${word}\\b`).test(sanitized)) {
+          throw new Error(`ពាក្យ "${word}" មិនត្រូវបានអនុញ្ញាត។`);
+        }
+      }
+
+      const fn = new Function(...Object.keys(mathScope), `"use strict"; return (${sanitized});`);
+      const result = fn(...Object.values(mathScope));
+
+      if (typeof result !== 'number' || !Number.isFinite(result)) {
+        throw new Error('លទ្ធផលមិនត្រឹមត្រូវ (ពិនិត្យការចែកនឹងសូន្យ)។');
+      }
+      return result;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. TAB 1: LOAD, CABLE & BREAKER CALCULATOR LOGIC
+    // -------------------------------------------------------------------------
+    let calcPhase = 1; // 1 or 3
+    let loadItems = [];
+
+    const DEFAULT_EXAMPLE_LOADS = [
+      { id: 1, name: 'អំពូលភ្លើង LED ការិយាល័យ', category: 'Lighting', unit: 'W', value: 18, qty: 24, pf: 0.95, continuous: true, demand: 100 },
+      { id: 2, name: 'ម៉ាស៊ីនត្រជាក់ 2HP (Split AC)', category: 'HVAC', unit: 'W', value: 1500, qty: 2, pf: 0.85, continuous: true, demand: 100 },
+      { id: 3, name: 'ព្រីភ្លើងទូទៅ (General Sockets)', category: 'Socket', unit: 'VA', value: 180, qty: 15, pf: 0.90, continuous: false, demand: 75 },
+      { id: 4, name: 'ម៉ូទ័របូមទឹក (Water Pump)', category: 'Motor', unit: 'W', value: 1100, qty: 1, pf: 0.82, continuous: false, demand: 100 }
+    ];
+
+    function setCalcPhase(phase) {
+      calcPhase = phase;
+      const btn1 = document.getElementById('calc-phase-1');
+      const btn3 = document.getElementById('calc-phase-3');
+      if (phase === 1) {
+        btn1.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-sm';
+        btn3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+      } else {
+        btn3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-sm';
+        btn1.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+      }
+      recalculatePanel();
+    }
+
+    function setCalcVoltage(volts, suggestedPhase) {
+      document.getElementById('calc-voltage').value = volts;
+      if (suggestedPhase) {
+        setCalcPhase(suggestedPhase);
+      } else {
+        recalculatePanel();
+      }
+    }
+
+    function loadExampleLoads() {
+      loadItems = JSON.parse(JSON.stringify(DEFAULT_EXAMPLE_LOADS));
+      renderLoadTable();
+      recalculatePanel();
+      showToast('បានផ្ទុកទិន្នន័យគំរូរួចរាល់។', 'info');
+    }
+
+    function clearAllLoads() {
+      loadItems = [];
+      renderLoadTable();
+      recalculatePanel();
+      showToast('បានសម្អាតបញ្ជីបន្ទុកទាំងអស់។', 'warning');
+    }
+
+    function addQuickPreset(type) {
+      const nextId = loadItems.length > 0 ? Math.max(...loadItems.map(i => i.id)) + 1 : 1;
+      const presets = {
+        led:    { name: 'អំពូលភ្លើង LED 18W', category: 'Lighting', unit: 'W', value: 18, qty: 10, pf: 0.95, continuous: true, demand: 100 },
+        ac:     { name: 'ម៉ាស៊ីនត្រជាក់ 1.5HP', category: 'HVAC', unit: 'W', value: 1120, qty: 1, pf: 0.85, continuous: true, demand: 100 },
+        socket: { name: 'ព្រីភ្លើងទូទៅ 180VA', category: 'Socket', unit: 'VA', value: 180, qty: 8, pf: 0.90, continuous: false, demand: 75 },
+        pump:   { name: 'ម៉ូទ័របូមទឹក 1.5kW', category: 'Motor', unit: 'W', value: 1500, qty: 1, pf: 0.82, continuous: false, demand: 100 },
+        heater: { name: 'ម៉ាស៊ីនទឹកក្តៅ 3.5kW', category: 'Other', unit: 'W', value: 3500, qty: 1, pf: 1.00, continuous: false, demand: 100 }
+      };
+      loadItems.push({ id: nextId, ...presets[type] });
+      renderLoadTable();
+      recalculatePanel();
+    }
+
+    function addLoadRow() {
+      const nextId = loadItems.length > 0 ? Math.max(...loadItems.map(i => i.id)) + 1 : 1;
+      loadItems.push({
+        id: nextId,
+        name: `សៀគ្វីថ្មី #${nextId}`,
+        category: 'Socket',
+        unit: 'W',
+        value: 1000,
+        qty: 1,
+        pf: 0.90,
+        continuous: false,
+        demand: 100
+      });
+      renderLoadTable();
+      recalculatePanel();
+    }
+
+    function duplicateLoadRow(index) {
+      const source = loadItems[index];
+      const nextId = Math.max(...loadItems.map(i => i.id)) + 1;
+      loadItems.splice(index + 1, 0, { ...source, id: nextId, name: `${source.name} (ចម្លង)` });
+      renderLoadTable();
+      recalculatePanel();
+    }
+
+    function deleteLoadRow(index) {
+      loadItems.splice(index, 1);
+      renderLoadTable();
+      recalculatePanel();
+    }
+
+    function updateLoadField(index, field, rawValue) {
+      const item = loadItems[index];
+      if (!item) return;
+
+      if (field === 'name' || field === 'category' || field === 'unit') {
+        item[field] = rawValue;
+      } else if (field === 'continuous') {
+        item[field] = Boolean(rawValue);
+      } else {
+        let num = parseFloat(rawValue);
+        if (isNaN(num)) num = 0;
+        if (field === 'pf') num = Math.min(1.0, Math.max(0.1, num));
+        if (field === 'qty') num = Math.max(1, Math.round(num));
+        if (field === 'demand') num = Math.max(0, Math.min(200, num));
+        if (field === 'value') num = Math.max(0, num);
+        item[field] = num;
+      }
+      recalculatePanel();
+    }
+
+    function computeRowMetrics(item, voltage, phase, applyContRule) {
+      const safeV = Math.max(1, voltage);
+      const safePF = Math.min(1, Math.max(0.1, item.pf));
+      const mult = phase === 3 ? Math.sqrt(3) : 1;
+
+      let unitVA = 0;
+      let unitW = 0;
+
+      if (item.unit === 'W') {
+        unitW = item.value;
+        unitVA = item.value / safePF;
+      } else if (item.unit === 'VA') {
+        unitVA = item.value;
+        unitW = item.value * safePF;
+      } else if (item.unit === 'A') {
+        unitVA = mult * safeV * item.value;
+        unitW = unitVA * safePF;
+      }
+
+      const connectedVA = unitVA * item.qty;
+      const connectedW = unitW * item.qty;
+
+      const contFactor = (applyContRule && item.continuous) ? 1.25 : 1.0;
+      const demandFactor = (item.demand / 100) * contFactor;
+
+      const demandVA = connectedVA * demandFactor;
+      const demandW = connectedW * demandFactor;
+
+      return { connectedVA, connectedW, demandVA, demandW };
+    }
+
+    function renderLoadTable() {
+      const tbody = document.getElementById('load-schedule-body');
+      tbody.innerHTML = '';
+
+      if (loadItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" class="py-10 text-center text-slate-400 text-sm">
+              <i class="fa-solid fa-plug-circle-plus text-2xl mb-2 block text-slate-300"></i>
+              មិនទាន់មានបន្ទុកអគ្គិសនីនៅឡើយទេ។ សូមចុច <strong>"បន្ថែមបន្ទុក"</strong> ដើម្បីចាប់ផ្តើម។
+            </td>
+          </tr>`;
+        return;
+      }
+
+      loadItems.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/90 transition-colors';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 text-center font-mono text-xs text-slate-400 font-bold">${idx + 1}</td>
+          <td class="py-2.5 px-3">
+            <input type="text" value="${item.name.replace(/"/g, '&quot;')}"
+              onchange="updateLoadField(${idx}, 'name', this.value)"
+              class="w-full text-xs sm:text-sm font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded-lg px-2 py-1 focus:outline-none" />
+          </td>
+          <td class="py-2.5 px-3">
+            <select onchange="updateLoadField(${idx}, 'category', this.value)"
+              class="w-full text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              ${Object.entries(CATEGORY_META).map(([catKey, meta]) => {
+                const label = currentLang === 'en' ? meta.en : (currentLang === 'bi' ? `${meta.km} (${meta.en})` : meta.km);
+                return `<option value="${catKey}" ${item.category === catKey ? 'selected' : ''}>${label}</option>`;
+              }).join('')}
+            </select>
+          </td>
+          <td class="py-2.5 px-3">
+            <select onchange="updateLoadField(${idx}, 'unit', this.value)"
+              class="w-full font-mono text-xs font-bold bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="W" ${item.unit === 'W' ? 'selected' : ''}>Watts (W)</option>
+              <option value="VA" ${item.unit === 'VA' ? 'selected' : ''}>VA</option>
+              <option value="A" ${item.unit === 'A' ? 'selected' : ''}>Amps (A)</option>
+            </select>
+          </td>
+          <td class="py-2.5 px-3">
+            <input type="number" step="any" min="0" value="${item.value}"
+              oninput="updateLoadField(${idx}, 'value', this.value)"
+              class="w-full font-mono text-xs sm:text-sm font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </td>
+          <td class="py-2.5 px-3">
+            <input type="number" min="1" step="1" value="${item.qty}"
+              oninput="updateLoadField(${idx}, 'qty', this.value)"
+              class="w-full font-mono text-xs sm:text-sm text-center font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg px-1.5 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </td>
+          <td class="py-2.5 px-3">
+            <input type="number" min="0.10" max="1.00" step="0.01" value="${item.pf}"
+              oninput="updateLoadField(${idx}, 'pf', this.value)"
+              class="w-full font-mono text-xs sm:text-sm text-center font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg px-1.5 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </td>
+          <td class="py-2.5 px-3 text-center">
+            <input type="checkbox" ${item.continuous ? 'checked' : ''}
+              onchange="updateLoadField(${idx}, 'continuous', this.checked)"
+              class="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500 cursor-pointer" />
+          </td>
+          <td class="py-2.5 px-3">
+            <div class="relative">
+              <input type="number" min="0" max="200" step="1" value="${item.demand}"
+                oninput="updateLoadField(${idx}, 'demand', this.value)"
+                class="w-full font-mono text-xs sm:text-sm text-right font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg pr-5 pl-1.5 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span class="absolute right-1.5 top-1.5 text-[11px] text-slate-400 font-mono">%</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-bold text-indigo-700" id="row-dem-kva-${idx}">
+            0.00
+          </td>
+          <td class="py-2.5 px-3 text-center">
+            <div class="inline-flex items-center gap-1">
+              <button type="button" onclick="duplicateLoadRow(${idx})" title="ចម្លងជួរ"
+                class="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">
+                <i class="fa-regular fa-copy text-xs"></i>
+              </button>
+              <button type="button" onclick="deleteLoadRow(${idx})" title="លុបជួរ"
+                class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
+                <i class="fa-solid fa-xmark text-xs"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function recalculatePanel() {
+      const voltage = Math.max(1, parseFloat(document.getElementById('calc-voltage').value) || 220);
+      const applyContRule = document.getElementById('calc-continuous-rule').checked;
+      const material = document.getElementById('calc-material').value;
+      const installMethod = document.getElementById('calc-install').value;
+      const lengthMeters = Math.max(1, parseFloat(document.getElementById('calc-length').value) || 25);
+      const maxVDropPct = parseFloat(document.getElementById('calc-max-vdrop').value) || 3;
+
+      let totalConnW = 0;
+      let totalConnVA = 0;
+      let totalDemW = 0;
+      let totalDemVA = 0;
+
+      const catTotals = { Lighting: 0, Socket: 0, HVAC: 0, Motor: 0, Other: 0 };
+
+      loadItems.forEach((item, idx) => {
+        const m = computeRowMetrics(item, voltage, calcPhase, applyContRule);
+        totalConnW += m.connectedW;
+        totalConnVA += m.connectedVA;
+        totalDemW += m.demandW;
+        totalDemVA += m.demandVA;
+
+        if (catTotals[item.category] !== undefined) {
+          catTotals[item.category] += m.demandVA;
+        }
+
+        const cell = document.getElementById(`row-dem-kva-${idx}`);
+        if (cell) cell.textContent = (m.demandVA / 1000).toFixed(2);
+      });
+
+      const connKW = totalConnW / 1000;
+      const connKVA = totalConnVA / 1000;
+      const demKW = totalDemW / 1000;
+      const demKVA = totalDemVA / 1000;
+
+      const currentAmps = calcPhase === 3
+        ? totalDemVA / (Math.sqrt(3) * voltage)
+        : totalDemVA / voltage;
+
+      const overallPF = totalDemVA > 0 ? (totalDemW / totalDemVA) : 1.0;
+
+      // Run IEC Breaker & Cable Sizing (applyContRule already included in totalDemVA)
+      const sizing = calculateBreakerAndCable({
+        ib: currentAmps,
+        phase: calcPhase,
+        voltage,
+        lengthMeters,
+        material,
+        installMethod,
+        kt: 1.0,
+        kg: 1.0,
+        maxVDropPct,
+        applyContRule: false
+      });
+
+      // Update 5 Summary Cards
+      document.getElementById('sum-conn-kw').textContent = connKW.toFixed(2);
+      document.getElementById('sum-conn-kva').textContent = `${connKVA.toFixed(2)} kVA`;
+      document.getElementById('sum-dem-kva').textContent = demKVA.toFixed(2);
+      document.getElementById('sum-dem-kw').textContent = `${demKW.toFixed(2)} kW`;
+      document.getElementById('sum-pf').textContent = overallPF.toFixed(2);
+
+      document.getElementById('sum-current').textContent = currentAmps.toFixed(1);
+      document.getElementById('sum-formula-hint').textContent = calcPhase === 3
+        ? `Ib = ${Math.round(totalDemVA)} / (√3×${voltage}V)`
+        : `Ib = ${Math.round(totalDemVA)} / ${voltage}V`;
+
+      document.getElementById('sum-breaker').textContent = `${sizing.inBreaker} A`;
+      document.getElementById('sum-breaker-type').textContent = sizing.breakerType;
+      document.getElementById('sum-poles').textContent = `${sizing.polesText} (IEC)`;
+
+      document.getElementById('sum-cable-size').textContent = `${sizing.cableSize} mm²`;
+      document.getElementById('sum-cable-iz').textContent = `(Iz: ${sizing.baseIz}A)`;
+      document.getElementById('sum-cable-cores').textContent = `${sizing.coreFormat} (${material})`;
+
+      const vdropBadge = document.getElementById('sum-vdrop-badge');
+      vdropBadge.textContent = `ΔV: ${sizing.actualVDropPct.toFixed(2)}%`;
+      vdropBadge.className = sizing.vdropPass
+        ? 'px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold'
+        : 'px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 font-bold';
+
+      // Update Category Horizontal Stacked Bar
+      const barEl = document.getElementById('category-bar');
+      const legendEl = document.getElementById('category-legend');
+      barEl.innerHTML = '';
+      legendEl.innerHTML = '';
+
+      if (totalDemVA <= 0) {
+        barEl.innerHTML = `<div class="bg-slate-200 h-full w-full"></div>`;
+      } else {
+        Object.entries(catTotals).forEach(([catKey, va]) => {
+          const pct = (va / totalDemVA) * 100;
+          const meta = CATEGORY_META[catKey];
+          const label = currentLang === 'en' ? meta.en : meta.km;
+          if (pct > 0) {
+            const seg = document.createElement('div');
+            seg.className = `${meta.color} h-full transition-all duration-300`;
+            seg.style.width = `${pct.toFixed(2)}%`;
+            seg.title = `${label}: ${(va / 1000).toFixed(2)} kVA (${pct.toFixed(1)}%)`;
+            barEl.appendChild(seg);
+          }
+          const leg = document.createElement('div');
+          leg.className = 'flex items-center gap-1.5 text-slate-600 font-medium';
+          leg.innerHTML = `
+            <span class="w-2.5 h-2.5 rounded-full ${meta.color}"></span>
+            <span>${label}: <strong class="font-mono text-slate-800">${(va / 1000).toFixed(2)}</strong> kVA</span>
+          `;
+          legendEl.appendChild(leg);
+        });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. TAB 2: DEDICATED CABLE & BREAKER SIZING WORKBENCH
+    // -------------------------------------------------------------------------
+    function toggleSizingInputMode() {
+      const mode = document.getElementById('sz-input-mode').value;
+      const lbl = document.getElementById('sz-val-label');
+      const pfWrap = document.getElementById('sz-pf-wrapper');
+      if (mode === 'kw') {
+        lbl.textContent = 'អានុភាពបន្ទុក (kW)';
+        pfWrap.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        lbl.textContent = 'ចរន្តបន្ទុក (Current - A)';
+        pfWrap.classList.add('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function onSizingPhaseChange() {
+      const phase = parseInt(document.getElementById('sz-phase').value, 10);
+      document.getElementById('sz-voltage').value = phase === 3 ? 380 : 220;
+      runStandaloneSizing();
+    }
+
+    function runStandaloneSizing() {
+      const mode = document.getElementById('sz-input-mode').value;
+      const rawVal = Math.max(0.01, parseFloat(document.getElementById('sz-val').value) || 10);
+      const phase = parseInt(document.getElementById('sz-phase').value, 10);
+      const voltage = Math.max(12, parseFloat(document.getElementById('sz-voltage').value) || 380);
+      const pf = Math.min(1, Math.max(0.1, parseFloat(document.getElementById('sz-pf').value) || 0.85));
+      const lengthMeters = Math.max(1, parseFloat(document.getElementById('sz-length').value) || 45);
+      const material = document.getElementById('sz-material').value;
+      const installMethod = document.getElementById('sz-install').value;
+      const kt = parseFloat(document.getElementById('sz-kt').value) || 1.0;
+      const kg = parseFloat(document.getElementById('sz-kg').value) || 1.0;
+      const maxVDropPct = parseFloat(document.getElementById('sz-max-vdrop').value) || 5.0;
+      const applyContRule = document.getElementById('sz-cont').checked;
+
+      let ib = 0;
+      if (mode === 'kw') {
+        const watts = rawVal * 1000;
+        ib = phase === 3
+          ? watts / (Math.sqrt(3) * voltage * pf)
+          : watts / (voltage * pf);
+      } else {
+        ib = rawVal;
+      }
+
+      const res = calculateBreakerAndCable({
+        ib,
+        phase,
+        voltage,
+        lengthMeters,
+        material,
+        installMethod,
+        kt,
+        kg,
+        maxVDropPct,
+        applyContRule
+      });
+
+      // Update UI Cards
+      document.getElementById('sz-res-ib').textContent = `${res.ib.toFixed(2)} A`;
+      document.getElementById('sz-res-in').textContent = `${res.inBreaker} A (${res.polesText})`;
+      document.getElementById('sz-res-in-type').textContent = `${res.breakerType} IEC Standard`;
+      document.getElementById('sz-res-cable').textContent = `${res.cableSize} mm² (${material})`;
+      document.getElementById('sz-res-iz').textContent = `Iz' = ${res.deratedIz.toFixed(1)}A (Iz=${res.baseIz}A)`;
+
+      document.getElementById('sz-res-vdrop-detail').textContent =
+        `ΔV = ${res.actualVDropVolts.toFixed(2)} V (${res.actualVDropPct.toFixed(2)}%) ≤ ${maxVDropPct.toFixed(1)}% Max Limit`;
+
+      const vBadge = document.getElementById('sz-vdrop-pass-badge');
+      if (res.vdropPass) {
+        vBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        vBadge.innerHTML = `<i class="fa-solid fa-check"></i> ΔV PASS (${res.actualVDropPct.toFixed(2)}%)`;
+      } else {
+        vBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        vBadge.innerHTML = `<i class="fa-solid fa-xmark"></i> ΔV FAIL (${res.actualVDropPct.toFixed(2)}%)`;
+      }
+
+      const overallBadge = document.getElementById('sz-overall-badge');
+      if (res.overallPass) {
+        overallBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        overallBadge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> PASS / ត្រឹមត្រូវតាមស្តង់ដារ IEC`;
+      } else {
+        overallBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        overallBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> លើសកម្រិតកំណត់ (Exceeds 240mm²)`;
+      }
+
+      // Render Step-by-Step Walkthrough
+      const ibFormula = mode === 'kw'
+        ? (phase === 3
+            ? `Ib = (${rawVal} × 1000) / (√3 × ${voltage} × ${pf}) = <strong>${res.ib.toFixed(2)} A</strong>`
+            : `Ib = (${rawVal} × 1000) / (${voltage} × ${pf}) = <strong>${res.ib.toFixed(2)} A</strong>`)
+        : `Ib = <strong>${res.ib.toFixed(2)} A</strong> (បញ្ចូលដោយផ្ទាល់)`;
+
+      const brkFormula = applyContRule
+        ? `Ib × 1.25 = ${res.ib.toFixed(2)} × 1.25 = ${(res.ib * 1.25).toFixed(2)} A → ជ្រើសរើសឌីសុងទ័រស្តង់ដារ <strong>In = ${res.inBreaker} A</strong>`
+        : `ជ្រើសរើសឌីសុងទ័រស្តង់ដារ In ≥ Ib (${res.ib.toFixed(2)} A) → <strong>In = ${res.inBreaker} A</strong>`;
+
+      const rhoVal = material === 'Al' ? RHO_AL : RHO_CU;
+      const multStr = phase === 3 ? '√3' : '2';
+
+      document.getElementById('sz-steps-container').innerHTML = `
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-xs">
+          <div class="font-sans font-bold text-slate-800 mb-0.5">ជំហានទី ១៖ គណនាចរន្តប្រើប្រាស់ (Design Current Ib)</div>
+          <div class="text-slate-600">${ibFormula}</div>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-xs">
+          <div class="font-sans font-bold text-slate-800 mb-0.5">ជំហានទី ២៖ ជ្រើសរើសទំហំឌីសុងទ័រ (Circuit Breaker In)</div>
+          <div class="text-slate-600">${brkFormula}</div>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-xs">
+          <div class="font-sans font-bold text-slate-800 mb-0.5">ជំហានទី ៣៖ គណនាចរន្តអប្បបរមាក្នុងតារាងខ្សែ (Required Iz)</div>
+          <div class="text-slate-600">
+            Iz_req = In / (Kt × Kg) = ${res.inBreaker} / (${kt.toFixed(2)} × ${kg.toFixed(2)}) = <strong>${res.reqBaseIz.toFixed(2)} A</strong><br/>
+            ជ្រើសរើសខ្សែ <strong>${res.cableSize} mm²</strong> (Iz = ${res.baseIz} A → Iz' = ${res.deratedIz.toFixed(1)} A ≥ ${res.inBreaker} A)
+            ${res.sizedByVDrop ? '<span class="text-amber-700 font-bold block mt-0.5">* បានបង្កើនទំហំខ្សែដើម្បីការពារទម្លាក់តង់ស្យុង (Voltage Drop)!</span>' : ''}
+          </div>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-xs">
+          <div class="font-sans font-bold text-slate-800 mb-0.5">ជំហានទី ៤៖ ផ្ទៀងផ្ទាត់ទម្លាក់តង់ស្យុង (Voltage Drop ΔV%)</div>
+          <div class="text-slate-600">
+            ΔV = (${multStr} × ${rhoVal} × ${lengthMeters}m × ${res.ib.toFixed(2)}A) / ${res.cableSize}mm² = <strong>${res.actualVDropVolts.toFixed(2)} V</strong><br/>
+            ΔV% = (${res.actualVDropVolts.toFixed(2)} / ${voltage}) × 100 = <strong>${res.actualVDropPct.toFixed(2)}%</strong> (កម្រិតអនុញ្ញាត ≤ ${maxVDropPct}%)
+          </div>
+        </div>
+      `;
+
+      // Render IEC Reference Table highlighting selected cable
+      const refBody = document.getElementById('iec-reference-tbody');
+      refBody.innerHTML = IEC_CABLES.map(c => {
+        const isSelected = c.size === res.cableSize;
+        return `
+          <tr class="${isSelected ? 'bg-blue-50/90 font-bold text-blue-900' : 'hover:bg-slate-50 text-slate-700'}">
+            <td class="py-2 px-4">${c.size} mm²</td>
+            <td class="py-2 px-4 text-right">${c.cu_conduit} A</td>
+            <td class="py-2 px-4 text-right">${c.cu_tray} A</td>
+            <td class="py-2 px-4 text-right">${c.al_conduit} A</td>
+            <td class="py-2 px-4 text-right">${c.al_tray} A</td>
+            <td class="py-2 px-4 text-center font-sans">
+              ${isSelected
+                ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white">បានជ្រើសរើស (Selected)</span>'
+                : '<span class="text-slate-400">—</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. TAB 3: STUDENT PRACTICE ARENA (4 MODES INCLUDING CABLE & BREAKER)
+    // -------------------------------------------------------------------------
+    let practiceDifficulty = 'beginner';
+    let currentProblem = null;
+    let practiceStats = { correct: 0, attempted: 0, streak: 0 };
+    let problemGraded = false;
+
+    function initPracticeSelectOptions() {
+      const brkSel = document.getElementById('ans-sz-breaker');
+      brkSel.innerHTML = IEC_BREAKERS.map(b => `<option value="${b}">${b} A</option>`).join('');
+      brkSel.value = '32';
+
+      const cblSel = document.getElementById('ans-sz-cable');
+      cblSel.innerHTML = IEC_CABLES.map(c => `<option value="${c.size}">${c.size} mm²</option>`).join('');
+      cblSel.value = '6';
+    }
+
+    function setPracticeDifficulty(diff) {
+      practiceDifficulty = diff;
+      ['beginner', 'intermediate', 'advanced', 'sizing'].forEach(d => {
+        const btn = document.getElementById(`diff-${d}`);
+        if (d === diff) {
+          btn.className = 'diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm';
+        } else {
+          btn.className = 'diff-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+      generatePracticeProblem();
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generatePracticeProblem() {
+      problemGraded = false;
+      document.getElementById('worked-solution-card').classList.add('hidden');
+      document.getElementById('practice-form-load').reset();
+      document.getElementById('practice-form-sizing').reset();
+
+      ['conn-kw', 'dem-kva', 'current', 'sz-ib', 'sz-breaker', 'sz-cable'].forEach(k => {
+        const st = document.getElementById(`status-${k}`);
+        if (st) st.innerHTML = '';
+        const inp = document.getElementById(`ans-${k}`);
+        if (inp) inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+      });
+
+      const probNum = randInt(100, 999);
+
+      if (practiceDifficulty === 'sizing') {
+        // Show Sizing UI, Hide Load Schedule UI
+        document.getElementById('prob-load-table-wrapper').classList.add('hidden');
+        document.getElementById('prob-sizing-details-wrapper').classList.remove('hidden');
+        document.getElementById('practice-form-load').classList.add('hidden');
+        document.getElementById('practice-form-sizing').classList.remove('hidden');
+
+        const phase = [1, 3][randInt(0, 1)];
+        const voltage = phase === 3 ? 380 : 220;
+        const kw = phase === 3 ? randInt(8, 28) : randInt(3, 10);
+        const pf = [0.85, 0.90][randInt(0, 1)];
+        const lengthMeters = [25, 40, 60, 80][randInt(0, 3)];
+        const kt = [1.0, 0.94, 0.87][randInt(0, 2)];
+        const kg = [1.0, 0.80][randInt(0, 1)];
+        const maxVDropPct = 5.0;
+
+        const ib = phase === 3
+          ? (kw * 1000) / (Math.sqrt(3) * voltage * pf)
+          : (kw * 1000) / (voltage * pf);
+
+        const sol = calculateBreakerAndCable({
+          ib,
+          phase,
+          voltage,
+          lengthMeters,
+          material: 'Cu',
+          installMethod: 'conduit',
+          kt,
+          kg,
+          maxVDropPct,
+          applyContRule: false
+        });
+
+        currentProblem = {
+          type: 'sizing',
+          id: probNum,
+          phase,
+          voltage,
+          kw,
+          pf,
+          lengthMeters,
+          kt,
+          kg,
+          maxVDropPct,
+          sol
+        };
+
+        document.getElementById('prob-badge').textContent = 'ឌីសុងទ័រ និងទំហំខ្សែ (IEC 60364)';
+        document.getElementById('prob-id').textContent = `លំហាត់ #${probNum}`;
+        document.getElementById('prob-title').textContent = 'ជ្រើសរើសឌីសុងទ័រ (In) និងទំហំខ្សែទង់ដែង (mm²)';
+        document.getElementById('prob-description').textContent =
+          'គណនាចរន្តប្រើប្រាស់ Ib រួចជ្រើសរើសឌីសុងទ័រស្តង់ដារ In និងទំហំខ្សែទង់ដែងក្នុងទុយោ (Cu Conduit) ដែលផ្ទៀងផ្ទាត់លក្ខខណ្ឌ Ib ≤ In ≤ Iz\' និង ΔV% ≤ 5.0%។';
+
+        document.getElementById('prob-spec1-lbl').textContent = 'ប្រព័ន្ធហ្វា';
+        document.getElementById('prob-spec1-val').textContent = phase === 3 ? '៣ ហ្វា (3Ø)' : '១ ហ្វា (1Ø)';
+        document.getElementById('prob-spec2-lbl').textContent = 'តង់ស្យុង';
+        document.getElementById('prob-spec2-val').textContent = `${voltage} V`;
+        document.getElementById('prob-spec3-lbl').textContent = 'Max ΔV%';
+        document.getElementById('prob-spec3-val').textContent = `≤ ${maxVDropPct}%`;
+
+        document.getElementById('prob-sizing-specs-grid').innerHTML = `
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-slate-500">អានុភាព (Power)</div>
+            <div class="font-mono font-bold text-slate-900 text-sm mt-0.5">${kw} kW (PF=${pf})</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-slate-500">ប្រវែងខ្សែ (Length)</div>
+            <div class="font-mono font-bold text-slate-900 text-sm mt-0.5">${lengthMeters} m (Cu Conduit)</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-slate-500">មេគុណកែតម្រូវ</div>
+            <div class="font-mono font-bold text-blue-700 text-sm mt-0.5">Kt=${kt.toFixed(2)}, Kg=${kg.toFixed(2)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      // Otherwise Load Calculation Modes (beginner, intermediate, advanced)
+      document.getElementById('prob-load-table-wrapper').classList.remove('hidden');
+      document.getElementById('prob-sizing-details-wrapper').classList.add('hidden');
+      document.getElementById('practice-form-load').classList.remove('hidden');
+      document.getElementById('practice-form-sizing').classList.add('hidden');
+
+      let phase = 1;
+      let voltage = 220;
+      let applyContRule = true;
+      let title = '';
+      let desc = '';
+      let badgeText = '';
+      let loads = [];
+
+      if (practiceDifficulty === 'beginner') {
+        phase = 1;
+        voltage = [220, 230][randInt(0, 1)];
+        applyContRule = false;
+        badgeText = 'កម្រិតដំបូង • ប្រព័ន្ធ ១ ហ្វា';
+        title = 'ការគណនាបន្ទុកអគ្គិសនី ១ ហ្វា កម្រិតដំបូង';
+        desc = 'បរិក្ខារទាំងអស់មានមេគុណអានុភាព PF = 1.00 មេគុណប្រើប្រាស់ 100% និងមិនគិតមេគុណជាប់ ១២៥% ទេ។';
+        loads = [
+          { name: 'អំពូលភ្លើងបំភ្លឺ (Lighting)', qty: randInt(5, 12), unit: 'W', value: 100, pf: 1.0, continuous: false, demand: 100 },
+          { name: 'ឈ្នាប់ចរន្តទូទៅ (Sockets)', qty: randInt(4, 10), unit: 'W', value: 180, pf: 1.0, continuous: false, demand: 100 },
+          { name: 'ម៉ាស៊ីនទឹកក្តៅ (Water Heater)', qty: 1, unit: 'W', value: randInt(20, 40) * 100, pf: 1.0, continuous: false, demand: 100 }
+        ];
+      } else if (practiceDifficulty === 'intermediate') {
+        phase = 1;
+        voltage = [220, 230][randInt(0, 1)];
+        applyContRule = true;
+        badgeText = 'កម្រិតមធ្យម • PF, Demand & 125%';
+        title = 'ការគណនាបន្ទុកអគារពាណិជ្ជកម្មខ្នាតតូច (១ ហ្វា)';
+        desc = 'គិតបញ្ចូលមេគុណអានុភាព (VA = W / PF) មេគុណប្រើប្រាស់ (Demand %) និងមេគុណបន្ថែម ១២៥% សម្រាប់បន្ទុកជាប់ (Continuous)។';
+        loads = [
+          { name: 'អំពូល LED ក្នុងហាង', qty: randInt(15, 25), unit: 'W', value: 40, pf: 0.95, continuous: true, demand: 100 },
+          { name: 'ម៉ាស៊ីនត្រជាក់ 2HP', qty: randInt(1, 2), unit: 'VA', value: 1800, pf: 0.85, continuous: true, demand: 100 },
+          { name: 'ព្រីភ្លើងការិយាល័យ', qty: randInt(8, 16), unit: 'VA', value: 180, pf: 0.90, continuous: false, demand: 75 }
+        ];
+      } else {
+        phase = 3;
+        voltage = [380, 400][randInt(0, 1)];
+        applyContRule = true;
+        badgeText = 'កម្រិតខ្ពស់ • ប្រព័ន្ធ ៣ ហ្វា (√3)';
+        title = 'ការគណនាបន្ទុកប្រព័ន្ធ ៣ ហ្វា មានតុល្យភាព (Balanced 3Ø)';
+        desc = 'ប្រើរូបមន្ត ៣ ហ្វា៖ I = VA_demand / (√3 × V) និងសម្រាប់បន្ទុកគិតជា Amp៖ VA = √3 × V × I។';
+        loads = [
+          { name: 'អំពូលភ្លើងរោងចក្រ (High-Bay)', qty: randInt(20, 35), unit: 'W', value: 150, pf: 0.95, continuous: true, demand: 100 },
+          { name: 'ម៉ាស៊ីនត្រជាក់កណ្តាល 3Ø', qty: 1, unit: 'VA', value: randInt(10, 18) * 1000, pf: 0.85, continuous: true, demand: 100 },
+          { name: 'ម៉ូទ័រ 3Ø (Conveyor Motor)', qty: 2, unit: 'A', value: randInt(8, 15), pf: 0.82, continuous: false, demand: 100 }
+        ];
+      }
+
+      let totalConnW = 0, totalConnVA = 0, totalDemW = 0, totalDemVA = 0;
+      const stepDetails = loads.map((item, i) => {
+        const m = computeRowMetrics(item, voltage, phase, applyContRule);
+        totalConnW += m.connectedW;
+        totalConnVA += m.connectedVA;
+        totalDemW += m.demandW;
+        totalDemVA += m.demandVA;
+        return { ...item, ...m, index: i + 1 };
+      });
+
+      const connKW = totalConnW / 1000;
+      const demKVA = totalDemVA / 1000;
+      const currentA = phase === 3 ? totalDemVA / (Math.sqrt(3) * voltage) : totalDemVA / voltage;
+
+      currentProblem = {
+        type: 'load',
+        id: probNum,
+        phase,
+        voltage,
+        applyContRule,
+        loads: stepDetails,
+        expected: { connKW, demKVA, currentA, totalConnW, totalDemVA }
+      };
+
+      document.getElementById('prob-badge').textContent = badgeText;
+      document.getElementById('prob-id').textContent = `លំហាត់ #${probNum}`;
+      document.getElementById('prob-title').textContent = title;
+      document.getElementById('prob-description').textContent = desc;
+      document.getElementById('prob-spec1-lbl').textContent = 'ប្រព័ន្ធហ្វា';
+      document.getElementById('prob-spec1-val').textContent = phase === 3 ? '៣ ហ្វា (3Ø)' : '១ ហ្វា (1Ø)';
+      document.getElementById('prob-spec2-lbl').textContent = 'តង់ស្យុង';
+      document.getElementById('prob-spec2-val').textContent = `${voltage} V`;
+      document.getElementById('prob-spec3-lbl').textContent = 'បន្ទុកជាប់';
+      document.getElementById('prob-spec3-val').textContent = applyContRule ? '១២៥%' : '១០០%';
+
+      document.getElementById('prob-table-body').innerHTML = loads.map(l => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-sans font-semibold text-slate-800">${l.name}</td>
+          <td class="py-2.5 px-3 text-center text-slate-700">${l.qty}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-900">${l.value} ${l.unit}</td>
+          <td class="py-2.5 px-3 text-center text-slate-700">${l.pf.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-center">
+            ${l.continuous
+              ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">បាទ/ចាស</span>'
+              : '<span class="text-slate-400">ទេ</span>'}
+          </td>
+          <td class="py-2.5 px-3 text-right text-slate-700">${l.demand}%</td>
+        </tr>
+      `).join('');
+    }
+
+    function isWithinTolerance(studentVal, actualVal, tolerance = 0.02) {
+      if (isNaN(studentVal)) return false;
+      if (actualVal === 0) return Math.abs(studentVal) < 0.05;
+      const relError = Math.abs(studentVal - actualVal) / Math.abs(actualVal);
+      return relError <= tolerance || Math.abs(studentVal - actualVal) <= 0.05;
+    }
+
+    function checkPracticeAnswers() {
+      if (!currentProblem || currentProblem.type !== 'load') return;
+
+      const uConnKW = parseFloat(document.getElementById('ans-conn-kw').value);
+      const uDemKVA = parseFloat(document.getElementById('ans-dem-kva').value);
+      const uCurrA = parseFloat(document.getElementById('ans-current').value);
+
+      const exp = currentProblem.expected;
+      const ok1 = isWithinTolerance(uConnKW, exp.connKW);
+      const ok2 = isWithinTolerance(uDemKVA, exp.demKVA);
+      const ok3 = isWithinTolerance(uCurrA, exp.currentA);
+
+      markInputStatus('conn-kw', ok1, exp.connKW.toFixed(2) + ' kW');
+      markInputStatus('dem-kva', ok2, exp.demKVA.toFixed(2) + ' kVA');
+      markInputStatus('current', ok3, exp.currentA.toFixed(2) + ' A');
+
+      recordPracticeGrade(ok1 && ok2 && ok3);
+      revealWorkedSolution();
+    }
+
+    function checkSizingPracticeAnswers() {
+      if (!currentProblem || currentProblem.type !== 'sizing') return;
+
+      const uIb = parseFloat(document.getElementById('ans-sz-ib').value);
+      const uIn = parseInt(document.getElementById('ans-sz-breaker').value, 10);
+      const uCable = parseFloat(document.getElementById('ans-sz-cable').value);
+
+      const sol = currentProblem.sol;
+      const ok1 = isWithinTolerance(uIb, sol.ib);
+      const ok2 = uIn === sol.inBreaker;
+      const ok3 = uCable === sol.cableSize;
+
+      markInputStatus('sz-ib', ok1, `${sol.ib.toFixed(2)} A`);
+      markInputStatus('sz-breaker', ok2, `${sol.inBreaker} A`);
+      markInputStatus('sz-cable', ok3, `${sol.cableSize} mm²`);
+
+      recordPracticeGrade(ok1 && ok2 && ok3);
+      revealWorkedSolution();
+    }
+
+    function recordPracticeGrade(allCorrect) {
+      if (!problemGraded) {
+        problemGraded = true;
+        practiceStats.attempted += 1;
+        if (allCorrect) {
+          practiceStats.correct += 1;
+          practiceStats.streak += 1;
+        } else {
+          practiceStats.streak = 0;
+        }
+        document.getElementById('practice-score').textContent = `${practiceStats.correct} / ${practiceStats.attempted}`;
+        document.getElementById('practice-streak').textContent = practiceStats.streak;
+      }
+
+      if (allCorrect) {
+        showToast('អស្ចារ្យណាស់! ចម្លើយទាំងអស់ត្រឹមត្រូវ។', 'success');
+      } else {
+        showToast('ចម្លើយខ្លះមិនទាន់ត្រឹមត្រូវទេ សូមពិនិត្យដំណោះស្រាយខាងក្រោម។', 'warning');
+      }
+    }
+
+    function markInputStatus(key, isCorrect, expectedText) {
+      const inp = document.getElementById(`ans-${key}`);
+      const status = document.getElementById(`status-${key}`);
+      inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+      if (isCorrect) {
+        inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        status.innerHTML = `<span class="text-emerald-600"><i class="fa-solid fa-check"></i> ត្រឹមត្រូវ (${expectedText})</span>`;
+      } else {
+        inp.classList.add('border-rose-500', 'bg-rose-50');
+        status.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-xmark"></i> ចម្លើយត្រូវ: ${expectedText}</span>`;
+      }
+    }
+
+    function revealWorkedSolution() {
+      if (!currentProblem) return;
+      const card = document.getElementById('worked-solution-card');
+      const content = document.getElementById('worked-solution-content');
+
+      if (currentProblem.type === 'sizing') {
+        const p = currentProblem;
+        const s = p.sol;
+        const ibFormula = p.phase === 3
+          ? `Ib = (${p.kw} × 1000) / (√3 × ${p.voltage} × ${p.pf}) = <strong>${s.ib.toFixed(2)} A</strong>`
+          : `Ib = (${p.kw} × 1000) / (${p.voltage} × ${p.pf}) = <strong>${s.ib.toFixed(2)} A</strong>`;
+        const multStr = p.phase === 3 ? '√3' : '2';
+
+        content.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div class="font-sans font-bold text-slate-900 mb-1">ជំហានទី ១៖ គណនាចរន្ត Ib</div>
+              <div>${ibFormula}</div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div class="font-sans font-bold text-slate-900 mb-1">ជំហានទី ២៖ ជ្រើសរើសឌីសុងទ័រ In</div>
+              <div>ជ្រើសរើសតម្លៃស្តង់ដារ IEC ≥ ${s.ib.toFixed(2)} A → <strong>In = ${s.inBreaker} A</strong></div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div class="font-sans font-bold text-slate-900 mb-1">ជំហានទី ៣៖ គណនាចរន្តតារាងខ្សែ Iz</div>
+              <div>Iz_req = ${s.inBreaker} / (${p.kt} × ${p.kg}) = <strong>${s.reqBaseIz.toFixed(2)} A</strong><br/>
+              ជ្រើសរើសខ្សែ <strong>${s.cableSize} mm²</strong> (Iz = ${s.baseIz}A, Iz' = ${s.deratedIz.toFixed(1)}A)</div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div class="font-sans font-bold text-slate-900 mb-1">ជំហានទី ៤៖ ផ្ទៀងផ្ទាត់ទម្លាក់តង់ស្យុង ΔV%</div>
+              <div>ΔV = (${multStr} × 0.0225 × ${p.lengthMeters} × ${s.ib.toFixed(2)}) / ${s.cableSize} = ${s.actualVDropVolts.toFixed(2)} V (<strong>${s.actualVDropPct.toFixed(2)}%</strong> ≤ ${p.maxVDropPct}%)</div>
+            </div>
+          </div>
+        `;
+      } else {
+        const p = currentProblem;
+        const exp = p.expected;
+        const rowStepsHtml = p.loads.map(item => {
+          const contMult = (p.applyContRule && item.continuous) ? ' × 1.25 (ជាប់)' : '';
+          return `
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-xs space-y-1">
+              <div class="font-sans font-bold text-slate-800">${item.index}. ${item.name}</div>
+              <div class="text-slate-600">• Connected: ${item.connectedW.toFixed(0)} W | ${item.connectedVA.toFixed(1)} VA</div>
+              <div class="text-indigo-700 font-semibold">• Demand VA: ${item.connectedVA.toFixed(1)} × ${item.demand}%${contMult} = <strong>${item.demandVA.toFixed(1)} VA</strong></div>
+            </div>
+          `;
+        }).join('');
+
+        const currentFormulaText = p.phase === 3
+          ? `I = ${exp.totalDemVA.toFixed(1)} / (√3 × ${p.voltage}) = <strong>${exp.currentA.toFixed(2)} A</strong>`
+          : `I = ${exp.totalDemVA.toFixed(1)} / ${p.voltage} = <strong>${exp.currentA.toFixed(2)} A</strong>`;
+
+        content.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${rowStepsHtml}</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 font-mono text-xs">
+            <div class="bg-blue-50 border border-blue-200 p-3.5 rounded-xl">
+              <div class="font-sans font-bold text-blue-900">Connected Load (kW)</div>
+              <div class="mt-1">${exp.totalConnW.toFixed(0)} W / 1000 = <strong>${exp.connKW.toFixed(2)} kW</strong></div>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 p-3.5 rounded-xl">
+              <div class="font-sans font-bold text-indigo-900">Demand Load (kVA)</div>
+              <div class="mt-1">${exp.totalDemVA.toFixed(1)} VA / 1000 = <strong>${exp.demKVA.toFixed(2)} kVA</strong></div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl">
+              <div class="font-sans font-bold text-amber-900">Total Current (A)</div>
+              <div class="mt-1">${currentFormulaText}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. TAB 4: CUSTOM FORMULA & CALCULATION LAB (5 KHMER TEMPLATES)
+    // -------------------------------------------------------------------------
+    const LAB_PRESETS = {
+      vdrop_1p: {
+        title: '១. ទម្លាក់តង់ស្យុង ១ ហ្វា (1Ø Voltage Drop %)',
+        unit: '%',
+        desc: 'គណនាភាគរយទម្លាក់តង់ស្យុងសម្រាប់សៀគ្វី ១ ហ្វា (220V) ដោយប្រើរេស៊ីស្ទីវីតេខ្សែ ρ (Cu = 0.0225 Ω·mm²/m)។',
+        formula: '((2 * rho * L * I) / (S * V)) * 100',
+        variables: [
+          { symbol: 'rho', label: 'រេស៊ីស្ទីវីតេខ្សែ (Cu=0.0225, Al=0.036)', value: 0.0225, unit: 'Ω·mm²/m' },
+          { symbol: 'L', label: 'ប្រវែងខ្សែ (Length)', value: 30, unit: 'm' },
+          { symbol: 'I', label: 'ចរន្តប្រើប្រាស់ (Current)', value: 20, unit: 'A' },
+          { symbol: 'S', label: 'មុខកាត់ខ្សែ (Cable Size)', value: 4, unit: 'mm²' },
+          { symbol: 'V', label: 'តង់ស្យុងផ្គត់ផ្គង់ (Voltage)', value: 220, unit: 'V' }
+        ]
+      },
+      vdrop_3p: {
+        title: '២. ទម្លាក់តង់ស្យុង ៣ ហ្វា (3Ø Voltage Drop %)',
+        unit: '%',
+        desc: 'គណនាភាគរយទម្លាក់តង់ស្យុងសម្រាប់ប្រព័ន្ធ ៣ ហ្វា មានតុល្យភាព (380V) ដោយប្រើមេគុណ √3។',
+        formula: '((sqrt(3) * rho * L * I) / (S * V)) * 100',
+        variables: [
+          { symbol: 'rho', label: 'រេស៊ីស្ទីវីតេខ្សែ (Cu=0.0225)', value: 0.0225, unit: 'Ω·mm²/m' },
+          { symbol: 'L', label: 'ប្រវែងខ្សែ (Length)', value: 60, unit: 'm' },
+          { symbol: 'I', label: 'ចរន្ត ៣ ហ្វា (Line Current)', value: 45, unit: 'A' },
+          { symbol: 'S', label: 'មុខកាត់ខ្សែ (Cable Size)', value: 16, unit: 'mm²' },
+          { symbol: 'V', label: 'តង់ស្យុង ៣ ហ្វា (V_L-L)', value: 380, unit: 'V' }
+        ]
+      },
+      derated_iz: {
+        title: '៣. ការគណនាចរន្តអនុញ្ញាតខ្សែ Iz\' (Derated Cable Ampacity)',
+        unit: 'A',
+        desc: 'គណនាចរន្តអនុញ្ញាតជាក់ស្តែងរបស់ខ្សែភ្លើង បន្ទាប់ពីគុណនឹងមេគុណសីតុណ្ហភាព Kt និងមេគុណខ្សែរួមគ្នា Kg។',
+        formula: 'Iz * Kt * Kg',
+        variables: [
+          { symbol: 'Iz', label: 'ចរន្តអនុញ្ញាតក្នុងតារាង (Base Iz)', value: 41, unit: 'A' },
+          { symbol: 'Kt', label: 'មេគុណសីតុណ្ហភាព (35°C = 0.94)', value: 0.94, unit: 'factor' },
+          { symbol: 'Kg', label: 'មេគុណខ្សែរួមគ្នា (2 សៀគ្វី = 0.80)', value: 0.80, unit: 'factor' }
+        ]
+      },
+      motor_flc: {
+        title: '៤. ចរន្តពេញបន្ទុកម៉ូទ័រ ៣ ហ្វា (3Ø Motor Full Load Current)',
+        unit: 'A',
+        desc: 'គណនាចរន្តពេញបន្ទុករបស់ម៉ូទ័រ ៣ ហ្វា ពីអានុភាព kW ទិន្នផល Eff និងមេគុណអានុភាព PF។',
+        formula: '(P_kW * 1000) / (sqrt(3) * V * Eff * PF)',
+        variables: [
+          { symbol: 'P_kW', label: 'អានុភាពម៉ូទ័រ (Motor Power)', value: 11, unit: 'kW' },
+          { symbol: 'V', label: 'តង់ស្យុង ៣ ហ្វា (Voltage)', value: 380, unit: 'V' },
+          { symbol: 'Eff', label: 'ទិន្នផលម៉ូទ័រ (Efficiency)', value: 0.90, unit: 'p.u.' },
+          { symbol: 'PF', label: 'មេគុណអានុភាព (Power Factor)', value: 0.85, unit: 'p.u.' }
+        ]
+      },
+      xfmr_kva: {
+        title: '៥. ការគណនាទំហំត្រង់ស្វូ (Transformer kVA Sizing)',
+        unit: 'kVA',
+        desc: 'គណនាទំហំត្រង់ស្វូអប្បបរមា ដោយបូកបន្ថែមទុនបម្រុងសម្រាប់ការពង្រីកបន្ទុកនាពេលអនាគត (Growth %)។',
+        formula: '(sqrt(3) * V * I * (1 + Growth / 100)) / 1000',
+        variables: [
+          { symbol: 'V', label: 'តង់ស្យុងបន្ទាប់បន្សំ (Secondary V)', value: 380, unit: 'V' },
+          { symbol: 'I', label: 'ចរន្តបន្ទុកសរុប (Load Current)', value: 180, unit: 'A' },
+          { symbol: 'Growth', label: 'ទុនបម្រុងអនាគត (Reserve %)', value: 25, unit: '%' }
+        ]
+      }
+    };
+
+    let labVariables = [];
+    let lastLabEvaluatedResult = null;
+    const STORAGE_KEY = 'electroload_khmer_formulas_v1';
+
+    function loadLabPreset(presetKey) {
+      const preset = LAB_PRESETS[presetKey];
+      if (!preset) return;
+      document.getElementById('lab-title').value = preset.title;
+      document.getElementById('lab-unit').value = preset.unit;
+      document.getElementById('lab-desc').value = preset.desc;
+      document.getElementById('lab-formula').value = preset.formula;
+      labVariables = JSON.parse(JSON.stringify(preset.variables));
+      renderLabVariables();
+      evaluateCustomFormula();
+    }
+
+    function addLabVariable() {
+      const idx = labVariables.length + 1;
+      labVariables.push({ symbol: `X${idx}`, label: `អថេរទី ${idx}`, value: 10, unit: 'unit' });
+      renderLabVariables();
+      evaluateCustomFormula();
+    }
+
+    function removeLabVariable(index) {
+      labVariables.splice(index, 1);
+      renderLabVariables();
+      evaluateCustomFormula();
+    }
+
+    function updateLabVariable(index, field, val) {
+      if (!labVariables[index]) return;
+      if (field === 'value') {
+        labVariables[index].value = parseFloat(val) || 0;
+      } else if (field === 'symbol') {
+        labVariables[index].symbol = val.replace(/[^a-zA-Z0-9_]/g, '') || `V${index + 1}`;
+      } else {
+        labVariables[index][field] = val;
+      }
+      evaluateCustomFormula();
+    }
+
+    function renderLabVariables() {
+      const tbody = document.getElementById('lab-variables-body');
+      tbody.innerHTML = '';
+
+      if (labVariables.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">មិនមានអថេរទេ។ សូមចុច "+ បន្ថែមអថេរ"។</td></tr>`;
+        return;
+      }
+
+      labVariables.forEach((v, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-2 px-3">
+            <input type="text" value="${v.symbol}" onchange="updateLabVariable(${idx}, 'symbol', this.value)"
+              class="w-full font-mono text-xs font-bold text-blue-700 bg-blue-50/60 border border-blue-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="text" value="${v.label.replace(/"/g, '&quot;')}" oninput="updateLabVariable(${idx}, 'label', this.value)"
+              class="w-full text-xs font-medium text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded-lg px-2 py-1 focus:outline-none" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="number" step="any" value="${v.value}" oninput="updateLabVariable(${idx}, 'value', this.value)"
+              class="w-full font-mono text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="text" value="${v.unit.replace(/"/g, '&quot;')}" oninput="updateLabVariable(${idx}, 'unit', this.value)"
+              class="w-full font-mono text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 focus:outline-none" />
+          </td>
+          <td class="py-2 px-3 text-center">
+            <button type="button" onclick="removeLabVariable(${idx})" class="text-slate-400 hover:text-rose-600 p-1">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function evaluateCustomFormula() {
+      const expr = document.getElementById('lab-formula').value;
+      const unit = document.getElementById('lab-unit').value || '';
+      const errBox = document.getElementById('lab-error-msg');
+      const resValEl = document.getElementById('lab-result-value');
+      const resUnitEl = document.getElementById('lab-result-unit');
+      const quizUnitEl = document.getElementById('lab-quiz-unit');
+      const subPreviewEl = document.getElementById('lab-substituted-preview');
+
+      resUnitEl.textContent = unit;
+      quizUnitEl.textContent = unit;
+
+      const scope = {};
+      labVariables.forEach(v => {
+        if (v.symbol) scope[v.symbol] = Number(v.value) || 0;
+      });
+
+      try {
+        const result = safeEvaluateMath(expr, scope);
+        lastLabEvaluatedResult = result;
+        errBox.classList.add('hidden');
+
+        const formatted = Math.abs(result) >= 1000
+          ? result.toFixed(2)
+          : Math.abs(result) >= 1
+            ? result.toFixed(3)
+            : result.toFixed(4);
+
+        resValEl.textContent = formatted;
+
+        let subStr = expr;
+        const sortedVars = [...labVariables].sort((a, b) => b.symbol.length - a.symbol.length);
+        sortedVars.forEach(v => {
+          subStr = subStr.replace(new RegExp(`\\b${v.symbol}\\b`, 'g'), v.value);
+        });
+        subPreviewEl.textContent = `ជំនួសលេខ: ${subStr}`;
+      } catch (err) {
+        lastLabEvaluatedResult = null;
+        errBox.classList.remove('hidden');
+        errBox.querySelector('span').textContent = err.message;
+        resValEl.textContent = 'ERR';
+        subPreviewEl.textContent = 'សូមកែតម្រូវរូបមន្តខាងឆ្វេង។';
+      }
+    }
+
+    function toggleLabStudentMode() {
+      const isStudent = document.getElementById('lab-student-mode').checked;
+      const normalBox = document.getElementById('lab-normal-output');
+      const quizBox = document.getElementById('lab-student-quiz');
+      const feedback = document.getElementById('lab-student-feedback');
+
+      feedback.classList.add('hidden');
+      document.getElementById('lab-student-input').value = '';
+
+      if (isStudent) {
+        normalBox.classList.add('hidden');
+        quizBox.classList.remove('hidden');
+      } else {
+        normalBox.classList.remove('hidden');
+        quizBox.classList.add('hidden');
+      }
+    }
+
+    function checkLabStudentAnswer() {
+      const feedback = document.getElementById('lab-student-feedback');
+      const studentVal = parseFloat(document.getElementById('lab-student-input').value);
+      const unit = document.getElementById('lab-unit').value || '';
+
+      if (lastLabEvaluatedResult === null) {
+        showToast('សូមពិនិត្យកំហុសក្នុងរូបមន្តជាមុនសិន។', 'error');
+        return;
+      }
+      if (isNaN(studentVal)) {
+        showToast('សូមបញ្ចូលចម្លើយជាលេខ។', 'warning');
+        return;
+      }
+
+      const correct = isWithinTolerance(studentVal, lastLabEvaluatedResult, 0.02);
+      feedback.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'border-emerald-700', 'bg-rose-950', 'text-rose-300', 'border-rose-700');
+
+      if (correct) {
+        feedback.classList.add('bg-emerald-950', 'text-emerald-300', 'border', 'border-emerald-700');
+        feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ត្រឹមត្រូវ! ចម្លើយពិតប្រាកដគឺ <strong>${lastLabEvaluatedResult.toFixed(3)} ${unit}</strong>។`;
+      } else {
+        feedback.classList.add('bg-rose-950', 'text-rose-300', 'border', 'border-rose-700');
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> មិនទាន់ត្រូវទេ។ ចម្លើយត្រឹមត្រូវគឺ <strong>${lastLabEvaluatedResult.toFixed(3)} ${unit}</strong>។`;
+      }
+    }
+
+    function getSavedFormulas() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomLabFormula() {
+      const title = document.getElementById('lab-title').value.trim() || 'រូបមន្តផ្ទាល់ខ្លួន';
+      const unit = document.getElementById('lab-unit').value.trim() || '';
+      const desc = document.getElementById('lab-desc').value.trim() || '';
+      const formula = document.getElementById('lab-formula').value.trim();
+
+      if (!formula) {
+        showToast('មិនអាចរក្សាទុករូបមន្តទទេបានទេ។', 'error');
+        return;
+      }
+
+      const saved = getSavedFormulas();
+      saved.push({
+        id: Date.now(),
+        title,
+        unit,
+        desc,
+        formula,
+        variables: JSON.parse(JSON.stringify(labVariables))
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      renderSavedFormulasBar();
+      showToast(`បានរក្សាទុក "${title}" រួចរាល់!`, 'success');
+    }
+
+    function loadSavedFormulaById(id) {
+      const item = getSavedFormulas().find(s => s.id === id);
+      if (!item) return;
+
+      document.getElementById('lab-title').value = item.title;
+      document.getElementById('lab-unit').value = item.unit;
+      document.getElementById('lab-desc').value = item.desc;
+      document.getElementById('lab-formula').value = item.formula;
+      labVariables = JSON.parse(JSON.stringify(item.variables));
+      renderLabVariables();
+      evaluateCustomFormula();
+      showToast(`បានបើក "${item.title}"។`, 'info');
+    }
+
+    function deleteSavedFormulaById(id, event) {
+      event.stopPropagation();
+      const saved = getSavedFormulas().filter(s => s.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      renderSavedFormulasBar();
+      showToast('បានលុបរូបមន្តដែលបានរក្សាទុក។', 'info');
+    }
+
+    function renderSavedFormulasBar() {
+      const saved = getSavedFormulas();
+      const bar = document.getElementById('saved-formulas-bar');
+      const list = document.getElementById('saved-formulas-list');
+
+      if (saved.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      list.innerHTML = saved.map(item => `
+        <div onclick="loadSavedFormulaById(${item.id})"
+          class="cursor-pointer inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+          <span>${item.title}</span>
+          <button type="button" onclick="deleteSavedFormulaById(${item.id}, event)" title="លុបរូបមន្ត"
+            class="text-blue-400 hover:text-rose-600">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. INITIALIZATION ON WINDOW LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Tab 1 Init
+      loadItems = JSON.parse(JSON.stringify(DEFAULT_EXAMPLE_LOADS));
+      renderLoadTable();
+      recalculatePanel();
+
+      // Tab 2 Init
+      runStandaloneSizing();
+
+      // Tab 3 Init
+      initPracticeSelectOptions();
+      generatePracticeProblem();
+
+      // Tab 4 Init
+      loadLabPreset('vdrop_1p');
+      renderSavedFormulasBar();
+    });
+  </script>
+</body>
+</html>
