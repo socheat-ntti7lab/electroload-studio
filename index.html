@@ -195,9 +195,9 @@
             <!-- Voltage Input & Presets -->
             <div class="flex flex-wrap items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
               <label for="calc-voltage" class="text-xs font-semibold text-slate-700" data-i18n="voltage_label">តង់ស្យុង (V):</label>
-              <input type="number" id="calc-voltage" value="220" min="12" max="35000" step="1"
+              <input type="number" id="calc-voltage" value="220" min="12" max="150000" step="1"
                 oninput="recalculatePanel()"
-                class="w-20 font-mono text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                class="w-28 font-mono text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
               <div class="flex flex-wrap gap-1">
                 <button type="button" onclick="setCalcVoltage(220, 1)" class="px-2 py-1 text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded-md hover:bg-blue-100 transition">220V</button>
                 <button type="button" onclick="setCalcVoltage(230, 1)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">230V</button>
@@ -206,6 +206,12 @@
                 <button type="button" onclick="setCalcVoltage(120, 1)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">120V</button>
                 <button type="button" onclick="setCalcVoltage(240, 1)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">240V</button>
                 <button type="button" onclick="setCalcVoltage(480, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">480V</button>
+                <button type="button" onclick="setCalcVoltage(6600, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">6.6 kV</button>
+                <button type="button" onclick="setCalcVoltage(11000, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">11 kV</button>
+                <button type="button" onclick="setCalcVoltage(22000, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">22 kV</button>
+                <button type="button" onclick="setCalcVoltage(33000, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">33 kV</button>
+                <button type="button" onclick="setCalcVoltage(66000, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">66 kV</button>
+                <button type="button" onclick="setCalcVoltage(110000, 3)" class="px-2 py-1 text-[11px] font-mono font-semibold bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-blue-50 transition">110 kV</button>
               </div>
             </div>
 
@@ -237,6 +243,7 @@
               class="w-full text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="conduit" data-i18n="inst_conduit">ក្នុងទុយោ / បង្កប់ជញ្ជាំង (Conduit)</option>
               <option value="tray" data-i18n="inst_tray">លើប្រអប់ខ្សែ / ខ្យល់ចេញចូល (Free Air)</option>
+              <option value="underground" data-i18n="inst_underground">ការបង្កប់ក្នុងដី (Underground)</option>
             </select>
           </div>
 
@@ -259,6 +266,24 @@
               <option value="5">5.0% (បន្ទុកទូទៅ / Power Feeder IEC)</option>
             </select>
           </div>
+        </div>
+        <div id="calc-underground-factors" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
+            <label for="calc-underground-kt" class="block text-xs font-bold text-amber-950 mb-1" data-i18n="underground_soil_factor">កត្តាកែតម្រូវដី (Ksoil)</label>
+            <input type="number" id="calc-underground-kt" value="1" min="0.1" max="1" step="0.01" oninput="recalculatePanel()"
+              class="w-full font-mono text-sm font-bold bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
+            <label for="calc-underground-kg" class="block text-xs font-bold text-amber-950 mb-1" data-i18n="underground_group_factor">កត្តាក្រុមខ្សែកប់ដី (Kgroup)</label>
+            <input type="number" id="calc-underground-kg" value="1" min="0.1" max="1" step="0.01" oninput="recalculatePanel()"
+              class="w-full font-mono text-sm font-bold bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <p class="sm:col-span-2 text-[11px] text-amber-900" data-i18n="underground_reference_note">
+            Method D2 reference: 0.6/1 kV XLPE, 3 loaded conductors, one circuit, 0.7 m burial depth, 20°C soil and 2.5 K·m/W soil thermal resistivity. Adjust Ksoil and Kgroup using the applicable cable/installation data.
+          </p>
+        </div>
+        <div id="calc-voltage-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950" role="status" data-i18n="calc_mvhv_current_only">
+          MV/HV current is calculated here. LV breaker and cable tables are not applicable; use the MV/HV sheet and equipment-specific data.
         </div>
       </div>
 
@@ -479,7 +504,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_volt_label">តង់ស្យុង (Voltage - V)</label>
-              <input type="number" id="sz-voltage" value="380" min="12" max="35000" oninput="runStandaloneSizing()"
+              <input type="number" id="sz-voltage" value="380" min="12" max="150000" oninput="runStandaloneSizing()"
                 class="w-full font-mono text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
           </div>
@@ -561,6 +586,9 @@
 
         <!-- Right Column: IEC Coordination Verification & Step-by-Step Breakdown (7 cols) -->
         <div class="lg:col-span-7 space-y-6">
+          <div id="sz-voltage-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950" role="status" data-i18n="calc_mvhv_current_only">
+            MV/HV current is calculated here. LV breaker and cable tables are not applicable; use the MV/HV sheet and equipment-specific data.
+          </div>
 
           <!-- IEC Coordination Rule Banner: Ib <= In <= Iz' -->
           <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-800 space-y-4">
@@ -635,14 +663,16 @@
           </span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[640px]">
+          <table class="w-full text-left border-collapse min-w-[820px]">
             <thead>
               <tr class="bg-slate-100 text-[11px] font-bold text-slate-600 border-b border-slate-200">
                 <th class="py-2.5 px-4">ទំហំខ្សែ (mm²)</th>
                 <th class="py-2.5 px-4 text-right">Cu ក្នុងទុយោ Iz (A)</th>
                 <th class="py-2.5 px-4 text-right">Cu លើប្រអប់ខ្សែ Iz (A)</th>
+                <th class="py-2.5 px-4 text-right">Cu កប់ដី Iz (A)</th>
                 <th class="py-2.5 px-4 text-right">Al ក្នុងទុយោ Iz (A)</th>
                 <th class="py-2.5 px-4 text-right">Al លើប្រអប់ខ្សែ Iz (A)</th>
+                <th class="py-2.5 px-4 text-right">Al កប់ដី Iz (A)</th>
                 <th class="py-2.5 px-4 text-center">ស្ថានភាព (Status)</th>
               </tr>
             </thead>
@@ -1682,24 +1712,25 @@
     // -------------------------------------------------------------------------
     const IEC_BREAKERS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 630];
 
-    // Standard IEC 60364 Metric Cable Cross-Sections (mm²) & Base Ampacity Iz (A)
+    // Educational IEC 60364 ampacity references; underground values use Method D2
+    // reference conditions and require site-specific soil/grouping derating.
     // Resistivity at operating temp (~70°C): Cu = 0.0225 Ω·mm²/m, Al = 0.036 Ω·mm²/m
     const IEC_CABLES = [
-      { size: 1.5, cu_conduit: 17.5, cu_tray: 22,  al_conduit: 13.5, al_tray: 17 },
-      { size: 2.5, cu_conduit: 24,   cu_tray: 30,  al_conduit: 18.5, al_tray: 23 },
-      { size: 4,   cu_conduit: 32,   cu_tray: 40,  al_conduit: 25,   al_tray: 31 },
-      { size: 6,   cu_conduit: 41,   cu_tray: 51,  al_conduit: 32,   al_tray: 39 },
-      { size: 10,  cu_conduit: 57,   cu_tray: 70,  al_conduit: 44,   al_tray: 54 },
-      { size: 16,  cu_conduit: 76,   cu_tray: 94,  al_conduit: 59,   al_tray: 73 },
-      { size: 25,  cu_conduit: 101,  cu_tray: 119, al_conduit: 78,   al_tray: 93 },
-      { size: 35,  cu_conduit: 125,  cu_tray: 148, al_conduit: 96,   al_tray: 115 },
-      { size: 50,  cu_conduit: 151,  cu_tray: 180, al_conduit: 117,  al_tray: 140 },
-      { size: 70,  cu_conduit: 192,  cu_tray: 232, al_conduit: 150,  al_tray: 180 },
-      { size: 95,  cu_conduit: 232,  cu_tray: 282, al_conduit: 183,  al_tray: 220 },
-      { size: 120, cu_conduit: 269,  cu_tray: 328, al_conduit: 212,  al_tray: 256 },
-      { size: 150, cu_conduit: 309,  cu_tray: 379, al_conduit: 245,  al_tray: 296 },
-      { size: 185, cu_conduit: 353,  cu_tray: 434, al_conduit: 280,  al_tray: 340 },
-      { size: 240, cu_conduit: 415,  cu_tray: 514, al_conduit: 330,  al_tray: 403 }
+      { size: 1.5, cu_conduit: 17.5, cu_tray: 22,  cu_underground: 22,  al_conduit: 13.5, al_tray: 17,  al_underground: 17 },
+      { size: 2.5, cu_conduit: 24,   cu_tray: 30,  cu_underground: 30,  al_conduit: 18.5, al_tray: 23,  al_underground: 23 },
+      { size: 4,   cu_conduit: 32,   cu_tray: 40,  cu_underground: 40,  al_conduit: 25,   al_tray: 31,  al_underground: 31 },
+      { size: 6,   cu_conduit: 41,   cu_tray: 51,  cu_underground: 51,  al_conduit: 32,   al_tray: 39,  al_underground: 39 },
+      { size: 10,  cu_conduit: 57,   cu_tray: 70,  cu_underground: 70,  al_conduit: 44,   al_tray: 54,  al_underground: 54 },
+      { size: 16,  cu_conduit: 76,   cu_tray: 94,  cu_underground: 94,  al_conduit: 59,   al_tray: 73,  al_underground: 73 },
+      { size: 25,  cu_conduit: 101,  cu_tray: 119, cu_underground: 119, al_conduit: 78,   al_tray: 93,  al_underground: 93 },
+      { size: 35,  cu_conduit: 125,  cu_tray: 148, cu_underground: 148, al_conduit: 96,   al_tray: 115, al_underground: 115 },
+      { size: 50,  cu_conduit: 151,  cu_tray: 180, cu_underground: 180, al_conduit: 117,  al_tray: 140, al_underground: 140 },
+      { size: 70,  cu_conduit: 192,  cu_tray: 232, cu_underground: 232, al_conduit: 150,  al_tray: 180, al_underground: 180 },
+      { size: 95,  cu_conduit: 232,  cu_tray: 282, cu_underground: 282, al_conduit: 183,  al_tray: 220, al_underground: 220 },
+      { size: 120, cu_conduit: 269,  cu_tray: 328, cu_underground: 328, al_conduit: 212,  al_tray: 256, al_underground: 256 },
+      { size: 150, cu_conduit: 309,  cu_tray: 379, cu_underground: 379, al_conduit: 245,  al_tray: 296, al_underground: 296 },
+      { size: 185, cu_conduit: 353,  cu_tray: 434, cu_underground: 434, al_conduit: 280,  al_tray: 340, al_underground: 340 },
+      { size: 240, cu_conduit: 415,  cu_tray: 514, cu_underground: 514, al_conduit: 330,  al_tray: 403, al_underground: 403 }
     ];
 
     const RHO_CU = 0.0225; // Ω·mm²/m
@@ -1889,8 +1920,8 @@
         en: 'System Supply Configuration'
       },
       sys_config_desc: {
-        km: 'ជ្រើសរើសប្រព័ន្ធហ្វា តង់ស្យុង (ស្តង់ដារកម្ពុជា 220V/380V) និងមេគុណបន្ទុកជាប់ ១២៥%',
-        en: 'Configure supply phase, voltage (220V/380V IEC), and 125% continuous load rule'
+        km: 'ជ្រើសរើសប្រព័ន្ធហ្វា និងតង់ស្យុង LV (220V/380V) ឬ MV/HV សម្រាប់គណនាចរន្តប៉ុណ្ណោះ ព្រមទាំងមេគុណបន្ទុកជាប់ ១២៥%',
+        en: 'Select phase and LV voltage (220/380 V) or MV/HV for current calculation only, plus the 125% continuous-load rule'
       },
       phase_1: { km: '១ ហ្វា (1Ø)', en: '1-Phase (1Ø)' },
       phase_3: { km: '៣ ហ្វា (3Ø)', en: '3-Phase (3Ø)' },
@@ -1898,6 +1929,19 @@
       cont_rule_label: { km: 'មេគុណបន្ទុកជាប់ ១២៥%', en: '125% Continuous Rule' },
       conductor_mat: { km: 'សារធាតុខ្សែភ្លើង', en: 'Conductor Material' },
       install_method: { km: 'វិធីសាស្ត្រតម្លើង', en: 'Installation Method' },
+      inst_underground: { km: 'ការបង្កប់ក្នុងដី (Underground)', en: 'Direct Buried (Underground)' },
+      underground_soil_factor: { km: 'កត្តាកែតម្រូវដី (Ksoil)', en: 'Soil Correction Factor (Ksoil)' },
+      underground_group_factor: { km: 'កត្តាក្រុមខ្សែកប់ដី (Kgroup)', en: 'Buried Cable Grouping Factor (Kgroup)' },
+      underground_reference_note: {
+        km: 'យោង Method D2៖ ខ្សែ XLPE 0.6/1 kV មានស្នូលចរន្ត 3, សៀគ្វីមួយ ជម្រៅកប់ 0.7 m សីតុណ្ហភាពដី 20°C និងភាពធន់កម្ដៅដី 2.5 K·m/W។ សូមកែ Ksoil និង Kgroup តាមទិន្នន័យខ្សែ/ទីតាំងជាក់ស្តែង។ លទ្ធផលសម្រាប់ការសិក្សាប៉ុណ្ណោះ។',
+        en: 'Method D2 reference: 0.6/1 kV XLPE cable, 3 loaded conductors, one circuit, 0.7 m burial depth, 20°C soil and 2.5 K·m/W soil thermal resistivity. Adjust Ksoil and Kgroup using applicable cable and site data. Educational estimate only.'
+      },
+      calc_mvhv_current_only: {
+        km: 'ប្រព័ន្ធតង់ស្យុង MV/HV៖ គណនាចរន្តបន្ទុកនៅទីនេះប៉ុណ្ណោះ។ តារាងឌីសុងទ័រ និងខ្សែ LV មិនអាចប្រើសម្រាប់ MV/HV បានទេ។ សូមប្រើសន្លឹក MV/HV និងទិន្នន័យឧបករណ៍ជាក់លាក់។',
+        en: 'MV/HV systems: this sheet calculates load current only. LV breaker and cable tables do not apply; use the MV/HV sheet and equipment-specific data.'
+      },
+      calc_mvhv_current_only_short: { km: 'ប្រើសន្លឹក MV/HV', en: 'Use MV/HV sheet' },
+      calc_mvhv_no_lv_size: { km: 'មិនអនុវត្តតារាង LV', en: 'LV sizing not applicable' },
       cable_length: { km: 'ប្រវែងខ្សែសរុប (m)', en: 'Cable Run Length (m)' },
       max_vdrop_label: { km: 'ទម្លាក់តង់ស្យុងអតិបរមា', en: 'Max Voltage Drop %' },
       card_conn: { km: 'បន្ទុកតភ្ជាប់សរុប', en: 'Total Connected Load' },
@@ -1938,7 +1982,7 @@
       vdrop_check_label: { km: 'ការផ្ទៀងផ្ទាត់ទម្លាក់តង់ស្យុង៖', en: 'Voltage Drop Verification:' },
       sz_steps_title: { km: 'ដំណើរការគណនាលម្អិតតាមជំហាន', en: 'Step-by-Step Calculation Walkthrough' },
       iec_table_title: { km: 'តារាងស្តង់ដារទំហំខ្សែភ្លើង IEC 60364 (XLPE/PVC)', en: 'IEC 60364 Metric Cable Ampacity Table' },
-      iec_table_desc: { km: 'ជួរពណ៌ខៀវបង្ហាញពីទំហំខ្សែដែលត្រូវបានជ្រើសរើសសម្រាប់លក្ខខណ្ឌខាងលើ។', en: 'Highlighted row indicates the selected standard metric cable.' },
+      iec_table_desc: { km: 'ជួរពណ៌ខៀវបង្ហាញខ្សែដែលបានជ្រើសរើស។ តម្លៃកប់ដីយោង Method D2 តាមលក្ខខណ្ឌស្តង់ដារ និងត្រូវកែតម្រូវតាមទីតាំង។', en: 'Highlighted row indicates the selected cable. Direct-buried values use Method D2 reference conditions and require site-specific correction.' },
       prac_topic_label: { km: 'ប្រធានបទលំហាត់៖', en: 'Practice Topic:' },
       btn_new_prob: { km: 'បង្កើតលំហាត់ថ្មី', en: 'New Problem' },
       score_label: { km: 'ពិន្ទុ', en: 'Score' },
@@ -2314,6 +2358,13 @@
           'Demand_Percent': item.demand,
           'Demand_kVA': (item.kva * item.demand / 100).toFixed(4)
         }));
+        rows.unshift(
+          { 'Row': 'Setup', 'Description': 'Voltage (V)', 'Unit': 'V', 'Value': inputValue('calc-voltage') },
+          { 'Row': 'Setup', 'Description': 'Phase', 'Unit': '', 'Value': calcPhase },
+          { 'Row': 'Setup', 'Description': 'Installation', 'Unit': '', 'Value': inputValue('calc-install') },
+          { 'Row': 'Setup', 'Description': 'Underground Ksoil', 'Unit': '', 'Value': inputValue('calc-underground-kt') },
+          { 'Row': 'Setup', 'Description': 'Underground Kgroup', 'Unit': '', 'Value': inputValue('calc-underground-kg') }
+        );
         if (rows.length) rows.push({
           'Row': '',
           'Description': 'Summary',
@@ -2849,12 +2900,23 @@
     }
 
     function recalculatePanel() {
-      const voltage = Math.max(1, parseFloat(document.getElementById('calc-voltage').value) || 220);
+      const voltage = Math.min(150000, Math.max(12, parseFloat(document.getElementById('calc-voltage').value) || 220));
       const applyContRule = document.getElementById('calc-continuous-rule').checked;
       const material = document.getElementById('calc-material').value;
       const installMethod = document.getElementById('calc-install').value;
       const lengthMeters = Math.max(1, parseFloat(document.getElementById('calc-length').value) || 25);
       const maxVDropPct = parseFloat(document.getElementById('calc-max-vdrop').value) || 3;
+      const highVoltage = voltage > 1000;
+      const undergroundFactors = document.getElementById('calc-underground-factors');
+      const undergroundFactorsVisible = installMethod === 'underground' && !highVoltage;
+      undergroundFactors.classList.toggle('hidden', !undergroundFactorsVisible);
+      document.getElementById('calc-voltage-warning').classList.toggle('hidden', !highVoltage);
+      const kt = installMethod === 'underground'
+        ? Math.min(1, Math.max(0.1, parseFloat(document.getElementById('calc-underground-kt').value) || 1))
+        : 1;
+      const kg = installMethod === 'underground'
+        ? Math.min(1, Math.max(0.1, parseFloat(document.getElementById('calc-underground-kg').value) || 1))
+        : 1;
 
       let totalConnW = 0;
       let totalConnVA = 0;
@@ -2890,19 +2952,6 @@
       const overallPF = totalDemVA > 0 ? (totalDemW / totalDemVA) : 1.0;
 
       // Run IEC Breaker & Cable Sizing (applyContRule already included in totalDemVA)
-      const sizing = calculateBreakerAndCable({
-        ib: currentAmps,
-        phase: calcPhase,
-        voltage,
-        lengthMeters,
-        material,
-        installMethod,
-        kt: 1.0,
-        kg: 1.0,
-        maxVDropPct,
-        applyContRule: false
-      });
-
       // Update 5 Summary Cards
       document.getElementById('sum-conn-kw').textContent = connKW.toFixed(2);
       document.getElementById('sum-conn-kva').textContent = `${connKVA.toFixed(2)} kVA`;
@@ -2915,19 +2964,40 @@
         ? `Ib = ${Math.round(totalDemVA)} / (√3×${voltage}V)`
         : `Ib = ${Math.round(totalDemVA)} / ${voltage}V`;
 
-      document.getElementById('sum-breaker').textContent = `${sizing.inBreaker} A`;
-      document.getElementById('sum-breaker-type').textContent = sizing.breakerType;
-      document.getElementById('sum-poles').textContent = `${sizing.polesText} (IEC)`;
-
-      document.getElementById('sum-cable-size').textContent = `${sizing.cableSize} mm²`;
-      document.getElementById('sum-cable-iz').textContent = `(Iz: ${sizing.baseIz}A)`;
-      document.getElementById('sum-cable-cores').textContent = `${sizing.coreFormat} (${material})`;
-
       const vdropBadge = document.getElementById('sum-vdrop-badge');
-      vdropBadge.textContent = `ΔV: ${sizing.actualVDropPct.toFixed(2)}%`;
-      vdropBadge.className = sizing.vdropPass
-        ? 'px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold'
-        : 'px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 font-bold';
+      if (highVoltage) {
+        document.getElementById('sum-breaker').textContent = '—';
+        document.getElementById('sum-breaker-type').textContent = 'MV/HV';
+        document.getElementById('sum-poles').textContent = t('calc_mvhv_current_only_short');
+        document.getElementById('sum-cable-size').textContent = '—';
+        document.getElementById('sum-cable-iz').textContent = 'MV/HV';
+        document.getElementById('sum-cable-cores').textContent = t('calc_mvhv_no_lv_size');
+        vdropBadge.textContent = t('calc_mvhv_no_lv_size');
+        vdropBadge.className = 'px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold';
+      } else {
+        const sizing = calculateBreakerAndCable({
+          ib: currentAmps,
+          phase: calcPhase,
+          voltage,
+          lengthMeters,
+          material,
+          installMethod,
+          kt,
+          kg,
+          maxVDropPct,
+          applyContRule: false
+        });
+        document.getElementById('sum-breaker').textContent = `${sizing.inBreaker} A`;
+        document.getElementById('sum-breaker-type').textContent = sizing.breakerType;
+        document.getElementById('sum-poles').textContent = `${sizing.polesText} (IEC)`;
+        document.getElementById('sum-cable-size').textContent = `${sizing.cableSize} mm²`;
+        document.getElementById('sum-cable-iz').textContent = `(Iz': ${sizing.deratedIz.toFixed(1)} A)`;
+        document.getElementById('sum-cable-cores').textContent = `${sizing.coreFormat} (${material})`;
+        vdropBadge.textContent = `ΔV: ${sizing.actualVDropPct.toFixed(2)}%`;
+        vdropBadge.className = sizing.vdropPass
+          ? 'px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold'
+          : 'px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 font-bold';
+      }
 
       // Update Category Horizontal Stacked Bar
       const barEl = document.getElementById('category-bar');
@@ -3070,11 +3140,33 @@
       runStandaloneSizing();
     }
 
+    function renderIECReferenceTable(selectedCableSize) {
+      document.getElementById('iec-reference-tbody').innerHTML = IEC_CABLES.map(c => {
+        const isSelected = c.size === selectedCableSize;
+        return `
+          <tr class="${isSelected ? 'bg-blue-50/90 font-bold text-blue-900' : 'hover:bg-slate-50 text-slate-700'}">
+            <td class="py-2 px-4">${c.size} mm²</td>
+            <td class="py-2 px-4 text-right">${c.cu_conduit} A</td>
+            <td class="py-2 px-4 text-right">${c.cu_tray} A</td>
+            <td class="py-2 px-4 text-right">${c.cu_underground} A</td>
+            <td class="py-2 px-4 text-right">${c.al_conduit} A</td>
+            <td class="py-2 px-4 text-right">${c.al_tray} A</td>
+            <td class="py-2 px-4 text-right">${c.al_underground} A</td>
+            <td class="py-2 px-4 text-center font-sans">
+              ${isSelected
+                ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white">បានជ្រើសរើស (Selected)</span>'
+                : '<span class="text-slate-400">—</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function runStandaloneSizing() {
       const mode = document.getElementById('sz-input-mode').value;
       const rawVal = Math.max(0.01, parseFloat(document.getElementById('sz-val').value) || 10);
       const phase = parseInt(document.getElementById('sz-phase').value, 10);
-      const voltage = Math.max(12, parseFloat(document.getElementById('sz-voltage').value) || 380);
+      const voltage = Math.min(150000, Math.max(12, parseFloat(document.getElementById('sz-voltage').value) || 380));
       const pf = Math.min(1, Math.max(0.1, parseFloat(document.getElementById('sz-pf').value) || 0.85));
       const lengthMeters = Math.max(1, parseFloat(document.getElementById('sz-length').value) || 45);
       const material = document.getElementById('sz-material').value;
@@ -3092,6 +3184,33 @@
           : watts / (voltage * pf);
       } else {
         ib = rawVal;
+      }
+
+      document.getElementById('sz-voltage-warning').classList.toggle('hidden', voltage <= 1000);
+      if (voltage > 1000) {
+        document.getElementById('sz-res-ib').textContent = `${ib.toFixed(2)} A`;
+        document.getElementById('sz-res-in').textContent = '—';
+        document.getElementById('sz-res-in-type').textContent = 'MV/HV';
+        document.getElementById('sz-res-cable').textContent = '—';
+        document.getElementById('sz-res-iz').textContent = t('calc_mvhv_no_lv_size');
+        document.getElementById('sz-res-vdrop-detail').textContent = t('calc_mvhv_no_lv_size');
+
+        const vBadge = document.getElementById('sz-vdrop-pass-badge');
+        vBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-500/30 self-start sm:self-center';
+        vBadge.textContent = t('calc_mvhv_no_lv_size');
+        const overallBadge = document.getElementById('sz-overall-badge');
+        overallBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-500/40';
+        overallBadge.textContent = t('calc_mvhv_current_only_short');
+
+        const currentFormula = mode === 'kw'
+          ? (phase === 3
+              ? `Ib = (${rawVal} × 1000) / (√3 × ${voltage} × ${pf}) = ${ib.toFixed(2)} A`
+              : `Ib = (${rawVal} × 1000) / (${voltage} × ${pf}) = ${ib.toFixed(2)} A`)
+          : `Ib = ${ib.toFixed(2)} A`;
+        document.getElementById('sz-steps-container').innerHTML =
+          `<div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">${t('calc_mvhv_current_only')}<div class="mt-2 font-mono">${currentFormula}</div></div>`;
+        renderIECReferenceTable(null);
+        return;
       }
 
       const res = calculateBreakerAndCable({
@@ -3175,25 +3294,7 @@
         </div>
       `;
 
-      // Render IEC Reference Table highlighting selected cable
-      const refBody = document.getElementById('iec-reference-tbody');
-      refBody.innerHTML = IEC_CABLES.map(c => {
-        const isSelected = c.size === res.cableSize;
-        return `
-          <tr class="${isSelected ? 'bg-blue-50/90 font-bold text-blue-900' : 'hover:bg-slate-50 text-slate-700'}">
-            <td class="py-2 px-4">${c.size} mm²</td>
-            <td class="py-2 px-4 text-right">${c.cu_conduit} A</td>
-            <td class="py-2 px-4 text-right">${c.cu_tray} A</td>
-            <td class="py-2 px-4 text-right">${c.al_conduit} A</td>
-            <td class="py-2 px-4 text-right">${c.al_tray} A</td>
-            <td class="py-2 px-4 text-center font-sans">
-              ${isSelected
-                ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white">បានជ្រើសរើស (Selected)</span>'
-                : '<span class="text-slate-400">—</span>'}
-            </td>
-          </tr>
-        `;
-      }).join('');
+      renderIECReferenceTable(res.cableSize);
     }
 
     // -------------------------------------------------------------------------

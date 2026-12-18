@@ -7,6 +7,8 @@ Electric4Load Studio is a Khmer/English electrical load, cable sizing, and break
 - Load and current calculations
 - Cable and breaker sizing
 - Voltage-drop checks
+- Underground cable ampacity estimates using IEC 60364 Method D2 reference conditions; site-specific correction factors and manufacturer data must be checked
+- LV, MV, and HV load-current presets; MV/HV breaker and cable selection is intentionally not performed by the LV tables
 - Khmer, bilingual, and English interfaces
 - Practice exercises
 - About profile with a downloadable professional background PDF
