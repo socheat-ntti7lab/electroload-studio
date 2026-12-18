@@ -139,6 +139,11 @@
             <i class="fa-solid fa-flask"></i>
             <span data-i18n="tab_4">៤. បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន</span>
           </button>
+          <button onclick="switchTab('mvhv')" id="tab-btn-mvhv"
+            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <span data-i18n="tab_mvhv">៥. កម្មវិធីគណនាម៉ែត្រ/វ៉ុលខ្ពស់</span>
+          </button>
           <button onclick="switchTab('about')" id="tab-btn-about"
             class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
             <i class="fa-solid fa-user-tie"></i>
@@ -372,6 +377,10 @@
                 class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-rose-600 border border-slate-300 hover:border-rose-200 transition">
                 <i class="fa-solid fa-trash-can"></i> <span data-i18n="btn_clear_all">សម្អាតទាំងអស់</span>
               </button>
+              <button type="button" onclick="exportActiveSheetCSV()"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                <i class="fa-solid fa-file-csv"></i> <span data-i18n="btn_export_csv">ទាញយក CSV</span>
+              </button>
             </div>
           </div>
 
@@ -394,7 +403,7 @@
                 <th class="py-3 px-3" data-i18n="col_name">ឈ្មោះបន្ទុក / សៀគ្វី</th>
                 <th class="py-3 px-3 w-40" data-i18n="col_cat">ប្រភេទ</th>
                 <th class="py-3 px-3 w-28" data-i18n="col_unit">ខ្នាត</th>
-                <th class="py-3 px-3 w-28" data-i18n="col_val">តម្លៃ</th>
+                <th class="py-3 px-3 w-28" data-i18n="col_val">បញ្ជូលតម្លៃ</th>
                 <th class="py-3 px-3 w-20" data-i18n="col_qty">ចំនួន</th>
                 <th class="py-3 px-3 w-24">PF</th>
                 <th class="py-3 px-3 w-20 text-center" data-i18n="col_cont">ជាប់ (125%)</th>
@@ -416,6 +425,13 @@
     <!-- TAB 2: វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ (Cable and Circuit Breaker Calculation Methode)    -->
     <!-- ===================================================================== -->
     <section id="view-sizing" class="hidden space-y-6">
+
+      <div class="flex justify-end">
+        <button type="button" onclick="exportActiveSheetCSV()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          <i class="fa-solid fa-file-csv"></i> <span data-i18n="btn_export_csv">ទាញយក CSV</span>
+        </button>
+      </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left Column: Input Parameters (5 cols) -->
@@ -669,6 +685,10 @@
 
           <!-- Score & Streak Badges -->
           <div class="flex items-center gap-3">
+            <button type="button" onclick="exportActiveSheetCSV()"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+              <i class="fa-solid fa-file-csv"></i> <span data-i18n="btn_export_csv">ទាញយក CSV</span>
+            </button>
             <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-4">
               <div class="text-center">
                 <div class="text-[10px] text-slate-400" data-i18n="score_label">ពិន្ទុ</div>
@@ -1006,6 +1026,10 @@
               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">
               <i class="fa-solid fa-bookmark"></i> <span data-i18n="btn_save_formula">រក្សាទុករូបមន្ត</span>
             </button>
+            <button type="button" onclick="exportActiveSheetCSV()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+              <i class="fa-solid fa-file-csv"></i> <span data-i18n="btn_export_csv">ទាញយក CSV</span>
+            </button>
           </div>
         </div>
 
@@ -1154,7 +1178,137 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: ABOUT THE AUTHOR                                               -->
+    <!-- TAB 5: MV/HV CALCULATION SHEET                                        -->
+    <!-- ===================================================================== -->
+    <section id="view-mvhv" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-tower-broadcast text-red-600"></i>
+              <span data-i18n="mvhv_title">គណនាប្រព័ន្ធតង់ស្យុងមធ្យម និងខ្ពស់ (MV/HV)</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="mvhv_desc">គណនាត្រង់ស្វូ ចរន្តខ្សែ ទម្លាក់តង់ស្យុង រំងាប់ខ្លី កម្រិតវីដ្យុត និងថ្នាក់ដំណាច់ខ្សែ</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="calculateMVHV()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition">
+              <i class="fa-solid fa-calculator"></i>
+              <span data-i18n="mvhv_calculate">គណនាលទ្ធផល</span>
+            </button>
+            <button type="button" onclick="exportActiveSheetCSV()"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+              <i class="fa-solid fa-file-csv"></i> <span data-i18n="btn_export_csv">ទាញយក CSV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-5">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-transformer-bolt text-blue-600"></i>
+              <span data-i18n="mvhv_system">ប៉ារ៉ាម៉ែត្រប្រព័ន្ធ និងត្រង់ស្វូ</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="mvhv-phase" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_phase">ប្រព័ន្ធសៀគ្វី</label>
+                <select id="mvhv-phase" onchange="calculateMVHV()" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5">
+                  <option value="3">3-Phase / ៣ ហ្វា</option>
+                  <option value="1">1-Phase / ១ ហ្វា</option>
+                </select>
+              </div>
+              <div>
+                <label for="mvhv-voltage" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_voltage">តង់ស្យុងលីនី (kV)</label>
+                <input type="number" id="mvhv-voltage" value="22" min="1" max="800" step="0.1" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+              <div>
+                <label for="mvhv-power" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_power">ទំហំត្រង់ស្វូ / បន្ទុក (MVA)</label>
+                <input type="number" id="mvhv-power" value="5" min="0.001" step="0.001" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+              <div>
+                <label for="mvhv-pf" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_pf">មេគុណអំណាច (PF)</label>
+                <input type="number" id="mvhv-pf" value="0.85" min="0.1" max="1" step="0.01" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+              <div>
+                <label for="mvhv-zpct" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_zpct">ត្រង់ស្វូ Impedance (%Z)</label>
+                <input type="number" id="mvhv-zpct" value="6" min="0.1" max="30" step="0.1" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+              <div>
+                <label for="mvhv-length" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_length">ប្រវែងខ្សែ (km)</label>
+                <input type="number" id="mvhv-length" value="2" min="0" max="1000" step="0.1" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-5">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-wave-square text-emerald-600"></i>
+              <span data-i18n="mvhv_cable_params">ប៉ារ៉ាម៉ែត្រខ្សែ និងការតភ្ជាប់</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="mvhv-r" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_r">Resistance R (Ω/km)</label>
+                <input type="number" id="mvhv-r" value="0.125" min="0" step="0.001" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+              <div>
+                <label for="mvhv-x" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_x">Reactance X (Ω/km)</label>
+                <input type="number" id="mvhv-x" value="0.12" min="0" step="0.001" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+              <div>
+                <label for="mvhv-vdrop" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="mvhv_vdrop_limit">កម្រិត ΔV អនុញ្ញាត (%)</label>
+                <input type="number" id="mvhv-vdrop" value="5" min="0.1" max="20" step="0.1" oninput="calculateMVHV()" class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900 text-white rounded-2xl shadow-lg border border-slate-800 p-5 space-y-4">
+            <h3 class="text-sm font-bold text-cyan-300 flex items-center gap-2">
+              <i class="fa-solid fa-chart-line"></i>
+              <span data-i18n="mvhv_results">លទ្ធផលគណនា MV/HV</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="mvhv_full_load_current">ចរន្តពេញបន្ទុក</div>
+                <div id="mvhv-current-result" class="mt-1 text-xl font-bold font-mono text-white">— A</div>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="mvhv_fault_current">ចរន្តរំងាប់ខ្លី</div>
+                <div id="mvhv-fault-result" class="mt-1 text-xl font-bold font-mono text-amber-300">— kA</div>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="mvhv_fault_mva">កម្រិតរំងាប់ (MVA)</div>
+                <div id="mvhv-fault-mva-result" class="mt-1 text-xl font-bold font-mono text-emerald-400">— MVA</div>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="mvhv_voltage_drop">ទម្លាក់តង់ស្យុង</div>
+                <div id="mvhv-vdrop-result" class="mt-1 text-xl font-bold font-mono text-cyan-300">— %</div>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between gap-3 border-b border-slate-800 pb-2">
+                <span class="text-slate-400" data-i18n="mvhv_cable_z">Cable Impedance Z</span>
+                <strong id="mvhv-cable-z-result" class="font-mono text-white">— Ω</strong>
+              </div>
+              <div class="flex justify-between gap-3 border-b border-slate-800 pb-2">
+                <span class="text-slate-400" data-i18n="mvhv_total_z">Total Fault Impedance</span>
+                <strong id="mvhv-total-z-result" class="font-mono text-white">— Ω</strong>
+              </div>
+              <div class="flex justify-between gap-3">
+                <span class="text-slate-400" data-i18n="mvhv_insulation">Insulation Class</span>
+                <strong id="mvhv-insulation-result" class="font-mono text-amber-300">— kV</strong>
+              </div>
+            </div>
+            <div id="mvhv-status" class="hidden rounded-xl border p-3 text-xs font-bold"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: ABOUT THE AUTHOR                                               -->
     <!-- ===================================================================== -->
     <section id="view-about" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1367,6 +1521,10 @@
     let currentLang = 'km'; // 'km' | 'bi' | 'en'
 
     const I18N = {
+      btn_export_csv: {
+        km: 'ទាញយក CSV',
+        en: 'Download CSV'
+      },
       app_subtitle: {
         km: 'កម្មវិធីគណនាបន្ទុកប្រើប្រាស់ ទំហំខ្សែ និងឌីសុងទ័រប្រើប្រាស់',
         en: 'Electrical Load, Cable & Circuit Breaker Sizing Studio'
@@ -1391,6 +1549,32 @@
         km: '៥. អំពីខ្ញុំ',
         en: '5. About Me'
       },
+      tab_mvhv: {
+        km: '៥. កម្មវិធីគណនាម៉ែត្រ/វ៉ុលខ្ពស់',
+        en: '5. MV/HV Calculation'
+      },
+      mvhv_title: { km: 'គណនាប្រព័ន្ធតង់ស្យុងមធ្យម និងខ្ពស់ (MV/HV)', en: 'Medium & High Voltage Calculation (MV/HV)' },
+      mvhv_desc: { km: 'គណនាត្រង់ស្វូ ចរន្តខ្សែ ទម្លាក់តង់ស្យុង រំងាប់ខ្លី កម្រិតវីដ្យុត និងថ្នាក់ដំណាច់ខ្សែ', en: 'Transformer, conductor, voltage drop, short-circuit, fault level and insulation calculations' },
+      mvhv_calculate: { km: 'គណនាលទ្ធផល', en: 'Calculate' },
+      mvhv_system: { km: 'ប៉ារ៉ាម៉ែត្រប្រព័ន្ធ និងត្រង់ស្វូ', en: 'System & Transformer Parameters' },
+      mvhv_phase: { km: 'ប្រព័ន្ធសៀគ្វី', en: 'Circuit System' },
+      mvhv_voltage: { km: 'តង់ស្យុងលីនី (kV)', en: 'Line Voltage (kV)' },
+      mvhv_power: { km: 'ទំហំត្រង់ស្វូ / បន្ទុក (MVA)', en: 'Transformer / Load (MVA)' },
+      mvhv_pf: { km: 'មេគុណអំណាច (PF)', en: 'Power Factor (PF)' },
+      mvhv_zpct: { km: 'ត្រង់ស្វូ Impedance (%Z)', en: 'Transformer Impedance (%Z)' },
+      mvhv_length: { km: 'ប្រវែងខ្សែ (km)', en: 'Cable Length (km)' },
+      mvhv_cable_params: { km: 'ប៉ារ៉ាម៉ែត្រខ្សែ និងការតភ្ជាប់', en: 'Cable & Connection Parameters' },
+      mvhv_r: { km: 'Resistance R (Ω/km)', en: 'Resistance R (Ω/km)' },
+      mvhv_x: { km: 'Reactance X (Ω/km)', en: 'Reactance X (Ω/km)' },
+      mvhv_vdrop_limit: { km: 'កម្រិត ΔV អនុញ្ញាត (%)', en: 'Allowable ΔV (%)' },
+      mvhv_results: { km: 'លទ្ធផលគណនា MV/HV', en: 'MV/HV Calculation Results' },
+      mvhv_full_load_current: { km: 'ចរន្តពេញបន្ទុក', en: 'Full-load Current' },
+      mvhv_fault_current: { km: 'ចរន្តរំងាប់ខ្លី', en: 'Short-circuit Current' },
+      mvhv_fault_mva: { km: 'កម្រិតរំងាប់ (MVA)', en: 'Fault Level (MVA)' },
+      mvhv_voltage_drop: { km: 'ទម្លាក់តង់ស្យុង', en: 'Voltage Drop' },
+      mvhv_cable_z: { km: 'កម្លាំងរំខានខ្សែ Z', en: 'Cable Impedance Z' },
+      mvhv_total_z: { km: 'កម្លាំងរំខានសរុប', en: 'Total Fault Impedance' },
+      mvhv_insulation: { km: 'ថ្នាក់អ៊ីសូឡេស្យុង', en: 'Insulation Class' },
       about_profile_label: {
         km: 'ប្រវត្តិវិស្វកម្មអគ្គិសនី',
         en: 'Electrical Engineering Profile'
@@ -1482,7 +1666,7 @@
       col_name: { km: 'ឈ្មោះបន្ទុក / សៀគ្វី', en: 'Load Description' },
       col_cat: { km: 'ប្រភេទ', en: 'Category' },
       col_unit: { km: 'ខ្នាត', en: 'Unit' },
-      col_val: { km: 'តម្លៃ', en: 'Rating' },
+      col_val: { km: 'បញ្ជូលតម្លៃ', en: 'Input Value' },
       col_qty: { km: 'ចំនួន', en: 'Qty' },
       col_cont: { km: 'ជាប់ (125%)', en: 'Cont.' },
       col_dem: { km: 'មេគុណ %', en: 'Demand %' },
@@ -1716,8 +1900,176 @@
       }, 3000);
     }
 
+    function downloadCSV(filename, rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        showToast('មិនមានទិន្នន័យសម្រាប់ទាញយកទេ។', 'warning');
+        return;
+      }
+
+      const headers = Object.keys(rows[0]);
+      const escapeCSV = value => {
+        const text = value === null || value === undefined ? '' : String(value);
+        return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+      };
+
+      const csv = [
+        headers.map(escapeCSV).join(','),
+        ...rows.map(row => headers.map(header => escapeCSV(row[header])).join(','))
+      ].join('\r\n');
+
+      const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast(`បានទាញយក ${filename}`, 'success');
+    }
+
+    let activeSheet = 'calculator';
+
+    function textValue(id) {
+      const element = document.getElementById(id);
+      return element ? element.textContent.trim() : '';
+    }
+
+    function inputValue(id) {
+      const element = document.getElementById(id);
+      return element ? (element.value ?? '') : '';
+    }
+
+    function exportActiveSheetCSV() {
+      const timestamp = new Date().toISOString().slice(0, 10);
+
+      if (activeSheet === 'calculator') {
+        const rows = loadItems.map((item, index) => ({
+          'Row': index + 1,
+          'Description': item.name,
+          'Category': item.category,
+          'Unit': item.unit,
+          'Value': item.value,
+          'Quantity': item.qty,
+          'PF': item.pf,
+          'Continuous_125': item.continuous ? 'Yes' : 'No',
+          'Demand_Percent': item.demand,
+          'Demand_kVA': (item.kva * item.demand / 100).toFixed(4)
+        }));
+        if (rows.length) rows.push({
+          'Row': '',
+          'Description': 'Summary',
+          'Category': '',
+          'Unit': '',
+          'Value': textValue('sum-conn-kva'),
+          'Quantity': '',
+          'PF': textValue('sum-pf'),
+          'Continuous_125': '',
+          'Demand_Percent': '',
+          'Demand_kVA': textValue('sum-dem-kva')
+        });
+        downloadCSV(`electroload-calculator-${timestamp}.csv`, rows);
+        return;
+      }
+
+      if (activeSheet === 'sizing') {
+        const rows = [
+          { 'Parameter': 'Input Mode', 'Value': document.getElementById('sz-input-mode').value },
+          { 'Parameter': 'Input Value', 'Value': document.getElementById('sz-val').value },
+          { 'Parameter': 'Phase', 'Value': document.getElementById('sz-phase').value },
+          { 'Parameter': 'Voltage (V)', 'Value': document.getElementById('sz-voltage').value },
+          { 'Parameter': 'Power Factor', 'Value': document.getElementById('sz-pf').value },
+          { 'Parameter': 'Length (m)', 'Value': document.getElementById('sz-length').value },
+          { 'Parameter': 'Material', 'Value': document.getElementById('sz-material').value },
+          { 'Parameter': 'Installation', 'Value': document.getElementById('sz-install').value },
+          { 'Parameter': 'Maximum Voltage Drop (%)', 'Value': document.getElementById('sz-max-vdrop').value },
+          { 'Parameter': 'Design Current (A)', 'Value': textValue('sz-res-ib') },
+          { 'Parameter': 'Breaker Rating', 'Value': textValue('sz-res-in') },
+          { 'Parameter': 'Breaker Type', 'Value': textValue('sz-res-in-type') },
+          { 'Parameter': 'Cable Size', 'Value': textValue('sz-res-cable') },
+          { 'Parameter': 'Derated Ampacity', 'Value': textValue('sz-res-iz') },
+          { 'Parameter': 'Voltage Drop', 'Value': textValue('sz-res-vdrop-detail') },
+          { 'Parameter': 'Overall Status', 'Value': textValue('sz-overall-badge') }
+        ];
+        downloadCSV(`electroload-cable-sizing-${timestamp}.csv`, rows);
+        return;
+      }
+
+      if (activeSheet === 'practice') {
+        if (!currentProblem) {
+          showToast('មិនទាន់មានលំហាត់សម្រាប់ទាញយកទេ។', 'warning');
+          return;
+        }
+        const rows = [
+          { 'Parameter': 'Problem ID', 'Value': currentProblem.id || '' },
+          { 'Parameter': 'Problem Type', 'Value': currentProblem.type || '' },
+          { 'Parameter': 'Difficulty', 'Value': practiceDifficulty },
+          { 'Parameter': 'Score', 'Value': textValue('practice-score') },
+          { 'Parameter': 'Streak', 'Value': textValue('practice-streak') },
+          { 'Parameter': 'Answer Connected kW', 'Value': inputValue('ans-conn-kw') },
+          { 'Parameter': 'Answer Demand kVA', 'Value': inputValue('ans-dem-kva') },
+          { 'Parameter': 'Answer Current A', 'Value': inputValue('ans-current') },
+          { 'Parameter': 'Answer Sizing Ib A', 'Value': inputValue('ans-sz-ib') },
+          { 'Parameter': 'Answer Breaker In', 'Value': inputValue('ans-sz-breaker') },
+          { 'Parameter': 'Answer Cable Size', 'Value': inputValue('ans-sz-cable') }
+        ];
+        downloadCSV(`electroload-practice-${timestamp}.csv`, rows);
+        return;
+      }
+
+      if (activeSheet === 'lab') {
+        const rows = labVariables.map(variable => ({
+          'Symbol': variable.symbol,
+          'Parameter': variable.name,
+          'Value': variable.value,
+          'Unit': variable.unit
+        }));
+        rows.unshift({
+          'Symbol': 'FORMULA',
+          'Parameter': document.getElementById('lab-title').value,
+          'Value': document.getElementById('lab-formula').value,
+          'Unit': document.getElementById('lab-unit').value
+        });
+        rows.push({
+          'Symbol': 'RESULT',
+          'Parameter': document.getElementById('lab-desc').value,
+          'Value': textValue('lab-result-value'),
+          'Unit': textValue('lab-result-unit')
+        });
+        downloadCSV(`electroload-formula-lab-${timestamp}.csv`, rows);
+        return;
+      }
+
+      if (activeSheet === 'mvhv') {
+        const rows = [
+          { 'Parameter': 'Phase', 'Value': document.getElementById('mvhv-phase').value },
+          { 'Parameter': 'Line Voltage (kV)', 'Value': document.getElementById('mvhv-voltage').value },
+          { 'Parameter': 'Power (MVA)', 'Value': document.getElementById('mvhv-power').value },
+          { 'Parameter': 'Power Factor', 'Value': document.getElementById('mvhv-pf').value },
+          { 'Parameter': 'Transformer Impedance (%Z)', 'Value': document.getElementById('mvhv-zpct').value },
+          { 'Parameter': 'Cable Length (km)', 'Value': document.getElementById('mvhv-length').value },
+          { 'Parameter': 'Resistance R (ohm/km)', 'Value': document.getElementById('mvhv-r').value },
+          { 'Parameter': 'Reactance X (ohm/km)', 'Value': document.getElementById('mvhv-x').value },
+          { 'Parameter': 'Maximum Voltage Drop (%)', 'Value': document.getElementById('mvhv-vdrop').value },
+          { 'Parameter': 'Full-load Current', 'Value': textValue('mvhv-current-result') },
+          { 'Parameter': 'Short-circuit Current', 'Value': textValue('mvhv-fault-result') },
+          { 'Parameter': 'Fault Level', 'Value': textValue('mvhv-fault-mva-result') },
+          { 'Parameter': 'Voltage Drop', 'Value': textValue('mvhv-vdrop-result') },
+          { 'Parameter': 'Cable Impedance', 'Value': textValue('mvhv-cable-z-result') },
+          { 'Parameter': 'Total Fault Impedance', 'Value': textValue('mvhv-total-z-result') },
+          { 'Parameter': 'Insulation Class', 'Value': textValue('mvhv-insulation-result') }
+        ];
+        downloadCSV(`electroload-mvhv-${timestamp}.csv`, rows);
+        return;
+      }
+
+      showToast('CSV export is available only in sheets 1–5.', 'warning');
+    }
+
     function switchTab(tabName) {
-      const tabs = ['calculator', 'sizing', 'practice', 'lab', 'about'];
+      activeSheet = tabName;
+      const tabs = ['calculator', 'sizing', 'practice', 'lab', 'mvhv', 'about'];
       tabs.forEach(tName => {
         const view = document.getElementById(`view-${tName}`);
         const btn = document.getElementById(`tab-btn-${tName}`);
@@ -2244,7 +2596,79 @@
     }
 
     // -------------------------------------------------------------------------
-    // 6. TAB 2: DEDICATED CABLE & BREAKER SIZING WORKBENCH
+    // 6. TAB 5: MV/HV CALCULATION SHEET
+    // -------------------------------------------------------------------------
+    function calculateMVHV() {
+      const phase = Number(document.getElementById('mvhv-phase').value);
+      const voltageKV = Math.max(0.001, Number(document.getElementById('mvhv-voltage').value) || 0);
+      const powerMVA = Math.max(0.001, Number(document.getElementById('mvhv-power').value) || 0);
+      const pf = Math.min(1, Math.max(0.1, Number(document.getElementById('mvhv-pf').value) || 0.85));
+      const impedancePct = Math.max(0.1, Number(document.getElementById('mvhv-zpct').value) || 6);
+      const lengthKm = Math.max(0, Number(document.getElementById('mvhv-length').value) || 0);
+      const rPerKm = Math.max(0, Number(document.getElementById('mvhv-r').value) || 0);
+      const xPerKm = Math.max(0, Number(document.getElementById('mvhv-x').value) || 0);
+      const maxVDropPct = Math.max(0.1, Number(document.getElementById('mvhv-vdrop').value) || 5);
+
+      const kva = powerMVA * 1000;
+      const fullLoadCurrentA = phase === 3
+        ? kva / (Math.sqrt(3) * voltageKV)
+        : kva / voltageKV;
+      const loadCurrentForVDrop = fullLoadCurrentA * pf;
+
+      const cableR = rPerKm * lengthKm;
+      const cableX = xPerKm * lengthKm;
+      const cableZ = Math.sqrt(cableR ** 2 + cableX ** 2);
+
+      const baseZ = (voltageKV ** 2) / powerMVA;
+      const transformerZ = baseZ * impedancePct / 100;
+      const transformerX = transformerZ;
+      const totalR = cableR;
+      const totalX = cableX + transformerX;
+      const totalZ = Math.sqrt(totalR ** 2 + totalX ** 2);
+
+      const faultCurrentKA = phase === 3
+        ? voltageKV / (Math.sqrt(3) * totalZ)
+        : voltageKV / (2 * totalZ);
+      const faultMVA = phase === 3
+        ? Math.sqrt(3) * voltageKV * faultCurrentKA
+        : voltageKV * faultCurrentKA;
+
+      const voltageDropV = phase === 3
+        ? Math.sqrt(3) * loadCurrentForVDrop * lengthKm * rPerKm
+        : 2 * loadCurrentForVDrop * lengthKm * rPerKm;
+      const voltageDropPct = (voltageDropV / (voltageKV * 1000)) * 100;
+
+      const insulationClasses = [1.2, 3.6, 7.2, 12, 17.5, 24, 36, 52, 72.5, 145];
+      const insulationClass = insulationClasses.find(v => v >= voltageKV) || insulationClasses[insulationClasses.length - 1];
+
+      const standardAmpacities = [95, 120, 150, 185, 240, 300, 400, 500, 630];
+      const conductorAmpacity = standardAmpacities.find(a => a >= fullLoadCurrentA) || standardAmpacities[standardAmpacities.length - 1];
+
+      document.getElementById('mvhv-current-result').textContent = `${fullLoadCurrentA.toFixed(1)} A`;
+      document.getElementById('mvhv-fault-result').textContent = `${faultCurrentKA.toFixed(3)} kA`;
+      document.getElementById('mvhv-fault-mva-result').textContent = `${faultMVA.toFixed(2)} MVA`;
+      document.getElementById('mvhv-vdrop-result').textContent = `${voltageDropPct.toFixed(3)} %`;
+      document.getElementById('mvhv-cable-z-result').textContent =
+        `${cableZ.toFixed(4)} Ω (${cableR.toFixed(4)} + j${cableX.toFixed(4)})`;
+      document.getElementById('mvhv-total-z-result').textContent =
+        `${totalZ.toFixed(4)} Ω (${totalR.toFixed(4)} + j${totalX.toFixed(4)})`;
+      document.getElementById('mvhv-insulation-result').textContent = `${insulationClass.toFixed(1)} kV`;
+
+      const status = document.getElementById('mvhv-status');
+      const passVDrop = voltageDropPct <= maxVDropPct;
+      status.classList.remove('hidden', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-800', 'border-amber-500', 'bg-amber-50', 'text-amber-800');
+      if (passVDrop) {
+        status.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+      } else {
+        status.classList.add('border-amber-500', 'bg-amber-50', 'text-amber-800');
+      }
+      status.innerHTML =
+        `<i class="fa-solid ${passVDrop ? 'fa-circle-check' : 'fa-triangle-exclamation'} mr-1"></i>` +
+        `Conductor check: ≥ ${conductorAmpacity} A · ΔV ${passVDrop ? 'PASS' : 'EXCEEDS LIMIT'} · Insulation ≥ ${insulationClass.toFixed(1)} kV`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. TAB 2: DEDICATED CABLE & BREAKER SIZING WORKBENCH
     // -------------------------------------------------------------------------
     function toggleSizingInputMode() {
       const mode = document.getElementById('sz-input-mode').value;
@@ -3349,6 +3773,9 @@
       // Tab 4 Init
       loadLabPreset('vdrop_1p');
       renderSavedFormulasBar();
+
+      // Tab 5 MV/HV Init
+      calculateMVHV();
     });
   </script>
 </body>
