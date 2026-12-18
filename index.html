@@ -287,8 +287,8 @@
         </div>
       </div>
 
-      <!-- 5-Card Real-Time Engineering Summary & Sizing Dashboard -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <!-- Real-Time Power Triangle and Protection Dashboard -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
         <!-- 1. Total Connected Load -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between">
@@ -306,24 +306,52 @@
           </div>
         </div>
 
-        <!-- 2. Total Demand Load -->
+        <!-- 2. Demand Active Power P -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-500" data-i18n="card_dem">បន្ទុកប្រើប្រាស់ជាក់ស្តែង</span>
+            <span class="text-xs font-bold text-slate-500" data-i18n="power_active">អានុភាពសកម្ម (P)</span>
             <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-bolt"></i>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-1.5">
+            <span id="sum-dem-kw" class="text-2xl font-extrabold font-mono text-indigo-600">0.00</span>
+            <span class="text-xs font-bold text-indigo-500">kW</span>
+          </div>
+          <div class="mt-1 text-[11px] font-mono text-slate-500" data-i18n="power_active_desc">Demand active power</div>
+        </div>
+
+        <!-- 3. Demand Reactive Power Q -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500" data-i18n="power_reactive">អានុភាពអសកម្ម (Q)</span>
+            <span class="w-7 h-7 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-wave-square"></i>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-1.5">
+            <span id="sum-dem-kvar" class="text-2xl font-extrabold font-mono text-violet-600">0.00</span>
+            <span class="text-xs font-bold text-violet-500">kVAr</span>
+          </div>
+          <div class="mt-1 text-[11px] font-mono text-slate-500" data-i18n="power_reactive_desc">Demand reactive power</div>
+        </div>
+
+        <!-- 4. Demand Apparent Power S -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500" data-i18n="power_apparent">អានុភាពសរុប (S)</span>
+            <span class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs">
               <i class="fa-solid fa-chart-line"></i>
             </span>
           </div>
           <div class="mt-2.5 flex items-baseline gap-1.5">
-            <span id="sum-dem-kva" class="text-2xl font-extrabold font-mono text-indigo-600">0.00</span>
-            <span class="text-xs font-bold text-indigo-500">kVA</span>
+            <span id="sum-dem-kva" class="text-2xl font-extrabold font-mono text-cyan-700">0.00</span>
+            <span class="text-xs font-bold text-cyan-600">kVA</span>
           </div>
-          <div class="mt-1 text-xs font-mono text-slate-500">
-            <span id="sum-dem-kw" class="font-semibold text-slate-700">0.00 kW</span> | PF: <span id="sum-pf" class="font-bold">1.00</span>
-          </div>
+          <div class="mt-1 text-xs font-mono text-slate-500">PF: <span id="sum-pf" class="font-bold">1.00</span></div>
         </div>
 
-        <!-- 3. Design Current Ib -->
+        <!-- 5. Design Current Ib -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500" data-i18n="card_ib">ចរន្តគណនា (Ib)</span>
@@ -340,7 +368,7 @@
           </div>
         </div>
 
-        <!-- 4. Recommended Circuit Breaker In -->
+        <!-- 6. Recommended Circuit Breaker In -->
         <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md border border-slate-800">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-300" data-i18n="card_breaker">ឌីសុងទ័រមេ (In)</span>
@@ -357,7 +385,7 @@
           </div>
         </div>
 
-        <!-- 5. Recommended Cable Size mm² -->
+        <!-- 7. Recommended Cable Size mm² -->
         <div class="bg-gradient-to-br from-blue-950 to-slate-900 text-white rounded-2xl p-4 shadow-md border border-blue-800/60">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-cyan-300" data-i18n="card_cable">ទំហំខ្សែភ្លើងសមស្រប</span>
@@ -427,7 +455,7 @@
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[1000px]">
+          <table class="w-full text-left border-collapse min-w-[1180px]">
             <thead>
               <tr class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-bold text-slate-600">
                 <th class="py-3 px-3 w-10 text-center">#</th>
@@ -439,7 +467,9 @@
                 <th class="py-3 px-3 w-24">PF</th>
                 <th class="py-3 px-3 w-20 text-center" data-i18n="col_cont">ជាប់ (125%)</th>
                 <th class="py-3 px-3 w-24" data-i18n="col_dem">មេគុណ %</th>
-                <th class="py-3 px-3 w-28 text-right">Demand kVA</th>
+                <th class="py-3 px-3 w-24 text-right" data-i18n="col_dem_p">Demand P (kW)</th>
+                <th class="py-3 px-3 w-24 text-right" data-i18n="col_dem_q">Demand Q (kVAr)</th>
+                <th class="py-3 px-3 w-24 text-right" data-i18n="col_dem_s">Demand S (kVA)</th>
                 <th class="py-3 px-3 w-24 text-center" data-i18n="col_act">សកម្មភាព</th>
               </tr>
             </thead>
@@ -449,6 +479,9 @@
           </table>
         </div>
       </div>
+      <p class="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-relaxed text-blue-900" data-i18n="power_triangle_note">
+        P = S × PF; Q = √(S² − P²), assumed positive for lagging loads. Panel apparent power is calculated from total P and Q: S = √((ΣP)² + (ΣQ)²). Demand and continuous-load factors are applied per row.
+      </p>
 
     </section>
 
@@ -1387,15 +1420,34 @@
               <label for="ld-luminaire-type" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_luminaire_type">ប្រភេទអំពូល / Luminaire</label>
               <select id="ld-luminaire-type" onchange="applyLightingLuminaire(this.value)"
                 class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                <option value="panel36">LED Panel 36W — 3600 lm</option>
-                <option value="panel40">LED Panel 40W — 4200 lm</option>
-                <option value="downlight">LED Downlight 18W — 1800 lm</option>
-                <option value="batten">LED Batten 36W — 3900 lm</option>
-                <option value="highbay">LED High Bay 150W — 18000 lm</option>
-                <option value="street">LED Streetlight 100W — 12000 lm</option>
+                <option value="panel36" data-i18n="luminaire_panel36">LED Panel 36W — 3600 lm</option>
+                <option value="panel40" data-i18n="luminaire_panel40">LED Panel 40W — 4200 lm</option>
+                <option value="panel24" data-i18n="luminaire_panel24">LED Panel 24W — 2400 lm</option>
+                <option value="downlight" data-i18n="luminaire_downlight18">LED Downlight 18W — 1800 lm</option>
+                <option value="downlight12" data-i18n="luminaire_downlight12">LED Downlight 12W — 1200 lm</option>
+                <option value="batten" data-i18n="luminaire_batten36">LED Batten 36W — 3900 lm</option>
+                <option value="tube18" data-i18n="luminaire_tube18">LED Tube 18W — 2100 lm</option>
+                <option value="bulb9" data-i18n="luminaire_bulb9">LED Bulb 9W — 900 lm</option>
+                <option value="bulb12" data-i18n="luminaire_bulb12">LED Bulb 12W — 1200 lm</option>
+                <option value="flood50" data-i18n="luminaire_flood50">LED Floodlight 50W — 6000 lm</option>
+                <option value="flood100" data-i18n="luminaire_flood100">LED Floodlight 100W — 12000 lm</option>
+                <option value="highbay" data-i18n="luminaire_highbay150">LED High Bay 150W — 18000 lm</option>
+                <option value="highbay200" data-i18n="luminaire_highbay200">LED High Bay 200W — 24000 lm</option>
+                <option value="street" data-i18n="luminaire_street100">LED Streetlight 100W — 12000 lm</option>
+                <option value="street150" data-i18n="luminaire_street150">LED Streetlight 150W — 18000 lm</option>
+                <option value="custom" data-i18n="luminaire_custom">Custom — enter lamp wattage and lumens</option>
               </select>
             </div>
           </div>
+          <div id="ld-custom-luminaire-wrap" class="hidden">
+            <label for="ld-custom-luminaire-name" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_catalog_name">ឈ្មោះកាតាឡុក / ម៉ូដែលអំពូល</label>
+            <input type="text" id="ld-custom-luminaire-name" oninput="calculateLightingDesign()"
+              placeholder="Manufacturer / model" data-i18n-placeholder="lighting_catalog_placeholder"
+              class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <p class="text-[11px] leading-relaxed text-slate-500" data-i18n="lighting_catalog_note">
+            Catalog values are indicative. Use the complete luminaire output and power from the manufacturer datasheet for a project.
+          </p>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="ld-length" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_length">ប្រវែងបន្ទប់ (m)</label>
@@ -1813,6 +1865,25 @@
       lighting_inputs_title: { km: 'ទិន្នន័យបញ្ចូលសម្រាប់បន្ទប់', en: 'Room Design Inputs' },
       lighting_standard_area: { km: 'ប្រភេទផ្ទៃ / ស្តង់ដារកម្រិតពន្លឺ', en: 'Area Type / Illuminance Standard' },
       lighting_luminaire_type: { km: 'ប្រភេទអំពូល / Luminaire', en: 'Luminaire / Lamp Type' },
+      lighting_catalog_name: { km: 'ឈ្មោះកាតាឡុក / ម៉ូដែលអំពូល', en: 'Lamp Catalog Name / Model' },
+      lighting_catalog_placeholder: { km: 'ឧ. ម៉ាក និងលេខម៉ូដែល', en: 'e.g. manufacturer and model number' },
+      lighting_catalog_note: { km: 'តម្លៃកាតាឡុកខាងលើជាតម្លៃប៉ាន់ស្មាន។ សូមយោងលំហូរពន្លឺ និងអានុភាពរបស់អំពូលពេញលេញតាមសន្លឹកទិន្នន័យពីក្រុមហ៊ុនផលិត។', en: 'Catalog values are indicative. Use the complete luminaire output and power from the manufacturer datasheet for a project.' },
+      luminaire_panel36: { km: 'បន្ទះ LED 36W — 3600 lm', en: 'LED Panel 36W — 3600 lm' },
+      luminaire_panel40: { km: 'បន្ទះ LED 40W — 4200 lm', en: 'LED Panel 40W — 4200 lm' },
+      luminaire_panel24: { km: 'បន្ទះ LED 24W — 2400 lm', en: 'LED Panel 24W — 2400 lm' },
+      luminaire_downlight18: { km: 'អំពូល Downlight LED 18W — 1800 lm', en: 'LED Downlight 18W — 1800 lm' },
+      luminaire_downlight12: { km: 'អំពូល Downlight LED 12W — 1200 lm', en: 'LED Downlight 12W — 1200 lm' },
+      luminaire_batten36: { km: 'អំពូលបំពង់ Batten LED 36W — 3900 lm', en: 'LED Batten 36W — 3900 lm' },
+      luminaire_tube18: { km: 'បំពង់ LED 18W — 2100 lm', en: 'LED Tube 18W — 2100 lm' },
+      luminaire_bulb9: { km: 'អំពូល LED 9W — 900 lm', en: 'LED Bulb 9W — 900 lm' },
+      luminaire_bulb12: { km: 'អំពូល LED 12W — 1200 lm', en: 'LED Bulb 12W — 1200 lm' },
+      luminaire_flood50: { km: 'អំពូល Floodlight LED 50W — 6000 lm', en: 'LED Floodlight 50W — 6000 lm' },
+      luminaire_flood100: { km: 'អំពូល Floodlight LED 100W — 12000 lm', en: 'LED Floodlight 100W — 12000 lm' },
+      luminaire_highbay150: { km: 'អំពូល High Bay LED 150W — 18000 lm', en: 'LED High Bay 150W — 18000 lm' },
+      luminaire_highbay200: { km: 'អំពូល High Bay LED 200W — 24000 lm', en: 'LED High Bay 200W — 24000 lm' },
+      luminaire_street100: { km: 'អំពូលបំភ្លឺផ្លូវ LED 100W — 12000 lm', en: 'LED Streetlight 100W — 12000 lm' },
+      luminaire_street150: { km: 'អំពូលបំភ្លឺផ្លូវ LED 150W — 18000 lm', en: 'LED Streetlight 150W — 18000 lm' },
+      luminaire_custom: { km: 'កំណត់ផ្ទាល់ខ្លួន — បញ្ចូល W និង lm', en: 'Custom — enter lamp wattage and lumens' },
       lighting_wattage: { km: 'អានុភាពលើអំពូល (W)', en: 'Lamp Power (W)' },
       lighting_selected_count: { km: 'ចំនួនអំពូលដែលជ្រើសរើស', en: 'Selected Lamp Quantity' },
       lighting_length: { km: 'ប្រវែងបន្ទប់ (m)', en: 'Room Length (m)' },
@@ -1946,12 +2017,21 @@
       max_vdrop_label: { km: 'ទម្លាក់តង់ស្យុងអតិបរមា', en: 'Max Voltage Drop %' },
       card_conn: { km: 'បន្ទុកតភ្ជាប់សរុប', en: 'Total Connected Load' },
       card_dem: { km: 'បន្ទុកប្រើប្រាស់ជាក់ស្តែង', en: 'Total Demand Load' },
+      power_active: { km: 'អានុភាពសកម្ម (P)', en: 'Active Power (P)' },
+      power_active_desc: { km: 'អានុភាពសកម្មបន្ទាប់ពីមេគុណ demand', en: 'Demand active power' },
+      power_reactive: { km: 'អានុភាពអសកម្ម (Q)', en: 'Reactive Power (Q)' },
+      power_reactive_desc: { km: 'សន្មត់ជា lagging', en: 'Assumed lagging' },
+      power_apparent: { km: 'អានុភាពសរុប (S)', en: 'Apparent Power (S)' },
+      col_dem_p: { km: 'អានុភាពសកម្ម Demand P (kW)', en: 'Demand P (kW)' },
+      col_dem_q: { km: 'អានុភាពអសកម្ម Demand Q (kVAr)', en: 'Demand Q (kVAr)' },
+      col_dem_s: { km: 'អានុភាពសរុប Demand S (kVA)', en: 'Demand S (kVA)' },
+      power_triangle_note: { km: 'P = S × PF; Q = √(S² − P²) ដោយសន្មត់ថា Q វិជ្ជមានសម្រាប់បន្ទុក lagging។ អានុភាពសរុបរបស់ទូគណនាពី P និង Q សរុប៖ S = √((ΣP)² + (ΣQ)²)។ មេគុណ demand និងបន្ទុកជាប់ត្រូវបានអនុវត្តតាមជួរនីមួយៗ។', en: 'P = S × PF; Q = √(S² − P²), assumed positive for lagging loads. Panel apparent power is calculated from total P and Q: S = √((ΣP)² + (ΣQ)²). Demand and continuous-load factors are applied per row.' },
       card_ib: { km: 'ចរន្តគណនា (Ib)', en: 'Design Current (Ib)' },
       card_breaker: { km: 'ឌីសុងទ័រសមស្រប (In)', en: 'Recommended Breaker (In)' },
       card_cable: { km: 'ទំហំខ្សែភ្លើងសមស្រប', en: 'Recommended Cable Size' },
       cat_dist_title: { km: 'ការបែងចែកបន្ទុកប្រើប្រាស់តាមប្រភេទឧបករណ៍ (kVA)', en: 'Demand Load Breakdown by Category (kVA)' },
       schedule_title: { km: 'តារាងបញ្ជីបន្ទុកអគ្គិសនីក្នុងទូភ្លើង', en: 'Panelboard Load Schedule' },
-      schedule_desc: { km: 'បញ្ចូល ឬកែប្រែទិន្នន័យខាងក្រោម ដើម្បីគណនាចរន្ត ឌីសុងទ័រ និងទំហំខ្សែដោយស្វ័យប្រវត្តិ។', en: 'Edit any cell directly to automatically compute Ib, breaker In, and cable mm².' },
+      schedule_desc: { km: 'បញ្ចូល ឬកែប្រែទិន្នន័យ ដើម្បីគណនា P, Q, S ចរន្ត ឌីសុងទ័រ និងទំហំខ្សែដោយស្វ័យប្រវត្តិ។', en: 'Edit the load data to calculate P, Q, S, design current Ib, breaker In, and cable size.' },
       btn_add_load: { km: 'បន្ថែមបន្ទុក', en: 'Add Load' },
       btn_load_example: { km: 'ទិន្នន័យគំរូ', en: 'Load Example' },
       btn_clear_all: { km: 'សម្អាតទាំងអស់', en: 'Clear All' },
@@ -1977,7 +2057,7 @@
       mat_cu: { km: 'ទង់ដែង (Cu)', en: 'Copper (Cu)' },
       mat_al: { km: 'អាលុយមីញ៉ូម (Al)', en: 'Aluminum (Al)' },
       inst_conduit: { km: 'ក្នុងទុយោ / បង្កប់ជញ្ជាំង', en: 'Conduit / In Wall' },
-      inst_tray: { km: 'លើប្រអប់ខ្សែ / ខ្យល់ចេញចូល', en: 'Cable Tray / Free Air' },
+      inst_tray: { km: 'រត់លើត្រេយ (Tray)', en: 'Run on Cable Tray (Tray)' },
       iec_rule_title: { km: 'លក្ខខណ្ឌផ្ទៀងផ្ទាត់សុវត្ថិភាព៖ Ib ≤ In ≤ Iz\'', en: 'Safety Coordination Check: Ib ≤ In ≤ Iz\'' },
       vdrop_check_label: { km: 'ការផ្ទៀងផ្ទាត់ទម្លាក់តង់ស្យុង៖', en: 'Voltage Drop Verification:' },
       sz_steps_title: { km: 'ដំណើរការគណនាលម្អិតតាមជំហាន', en: 'Step-by-Step Calculation Walkthrough' },
@@ -2058,6 +2138,9 @@
               ? `${entry.km} / ${entry.en}`
               : entry.km;
         }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
       });
 
       renderLoadTable();
@@ -2178,10 +2261,19 @@
     const LIGHTING_LUMINAIRES = {
       panel36: { lumens: 3600, wattage: 36 },
       panel40: { lumens: 4200, wattage: 40 },
+      panel24: { lumens: 2400, wattage: 24 },
       downlight: { lumens: 1800, wattage: 18 },
+      downlight12: { lumens: 1200, wattage: 12 },
       batten: { lumens: 3900, wattage: 36 },
+      tube18: { lumens: 2100, wattage: 18 },
+      bulb9: { lumens: 900, wattage: 9 },
+      bulb12: { lumens: 1200, wattage: 12 },
+      flood50: { lumens: 6000, wattage: 50 },
+      flood100: { lumens: 12000, wattage: 100 },
       highbay: { lumens: 18000, wattage: 150 },
-      street: { lumens: 12000, wattage: 100 }
+      highbay200: { lumens: 24000, wattage: 200 },
+      street: { lumens: 12000, wattage: 100 },
+      street150: { lumens: 18000, wattage: 150 }
     };
 
     function applyLightingStandardArea(areaType) {
@@ -2198,7 +2290,12 @@
 
     function applyLightingLuminaire(luminaireType) {
       const preset = LIGHTING_LUMINAIRES[luminaireType];
-      if (!preset) return;
+      const custom = luminaireType === 'custom';
+      document.getElementById('ld-custom-luminaire-wrap').classList.toggle('hidden', !custom);
+      if (!preset) {
+        if (custom) calculateLightingDesign();
+        return;
+      }
       document.getElementById('ld-lumens').value = preset.lumens;
       document.getElementById('ld-wattage').value = preset.wattage;
       calculateLightingDesign();
@@ -2346,18 +2443,28 @@
       const timestamp = new Date().toISOString().slice(0, 10);
 
       if (activeSheet === 'calculator') {
-        const rows = loadItems.map((item, index) => ({
-          'Row': index + 1,
-          'Description': item.name,
-          'Category': item.category,
-          'Unit': item.unit,
-          'Value': item.value,
-          'Quantity': item.qty,
-          'PF': item.pf,
-          'Continuous_125': item.continuous ? 'Yes' : 'No',
-          'Demand_Percent': item.demand,
-          'Demand_kVA': (item.kva * item.demand / 100).toFixed(4)
-        }));
+        const exportVoltage = Math.min(150000, Math.max(12, parseFloat(inputValue('calc-voltage')) || 220));
+        const applyContRule = document.getElementById('calc-continuous-rule').checked;
+        const rows = loadItems.map((item, index) => {
+          const metrics = computeRowMetrics(item, exportVoltage, calcPhase, applyContRule);
+          return {
+            'Row': index + 1,
+            'Description': item.name,
+            'Category': item.category,
+            'Unit': item.unit,
+            'Value': item.value,
+            'Quantity': item.qty,
+            'PF': item.pf,
+            'Continuous_125': item.continuous ? 'Yes' : 'No',
+            'Demand_Percent': item.demand,
+            'Connected_P_kW': (metrics.connectedW / 1000).toFixed(4),
+            'Connected_Q_kVAr': (metrics.connectedVAR / 1000).toFixed(4),
+            'Connected_S_kVA': (metrics.connectedVA / 1000).toFixed(4),
+            'Demand_P_kW': (metrics.demandW / 1000).toFixed(4),
+            'Demand_Q_kVAr': (metrics.demandVAR / 1000).toFixed(4),
+            'Demand_S_kVA': (metrics.demandVA / 1000).toFixed(4)
+          };
+        });
         rows.unshift(
           { 'Row': 'Setup', 'Description': 'Voltage (V)', 'Unit': 'V', 'Value': inputValue('calc-voltage') },
           { 'Row': 'Setup', 'Description': 'Phase', 'Unit': '', 'Value': calcPhase },
@@ -2375,7 +2482,9 @@
           'PF': textValue('sum-pf'),
           'Continuous_125': '',
           'Demand_Percent': '',
-          'Demand_kVA': textValue('sum-dem-kva')
+          'Demand_P_kW': textValue('sum-dem-kw'),
+          'Demand_Q_kVAr': textValue('sum-dem-kvar'),
+          'Demand_S_kVA': textValue('sum-dem-kva')
         });
         downloadCSV(`electroload-calculator-${timestamp}.csv`, rows);
         return;
@@ -2476,6 +2585,7 @@
         const rows = [
           { 'Parameter': 'Area Standard', 'Value': document.getElementById('ld-standard-area').value },
           { 'Parameter': 'Luminaire / Lamp Type', 'Value': document.getElementById('ld-luminaire-type').value },
+          { 'Parameter': 'Custom Catalog Name / Model', 'Value': inputValue('ld-custom-luminaire-name') },
           { 'Parameter': 'Room Length (m)', 'Value': inputValue('ld-length') },
           { 'Parameter': 'Room Width (m)', 'Value': inputValue('ld-width') },
           { 'Parameter': 'Mounting Height Above Workplane (m)', 'Value': inputValue('ld-height') },
@@ -2799,14 +2909,16 @@
 
       const connectedVA = unitVA * item.qty;
       const connectedW = unitW * item.qty;
+      const connectedVAR = Math.sqrt(Math.max(0, connectedVA ** 2 - connectedW ** 2));
 
       const contFactor = (applyContRule && item.continuous) ? 1.25 : 1.0;
       const demandFactor = (item.demand / 100) * contFactor;
 
       const demandVA = connectedVA * demandFactor;
       const demandW = connectedW * demandFactor;
+      const demandVAR = connectedVAR * demandFactor;
 
-      return { connectedVA, connectedW, demandVA, demandW };
+      return { connectedVA, connectedW, connectedVAR, demandVA, demandW, demandVAR };
     }
 
     function renderLoadTable() {
@@ -2816,7 +2928,7 @@
       if (loadItems.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="11" class="py-10 text-center text-slate-400 text-sm">
+            <td colspan="13" class="py-10 text-center text-slate-400 text-sm">
               <i class="fa-solid fa-plug-circle-plus text-2xl mb-2 block text-slate-300"></i>
               មិនទាន់មានបន្ទុកអគ្គិសនីនៅឡើយទេ។ សូមចុច <strong>"បន្ថែមបន្ទុក"</strong> ដើម្បីចាប់ផ្តើម។
             </td>
@@ -2879,6 +2991,12 @@
               <span class="absolute right-1.5 top-1.5 text-[11px] text-slate-400 font-mono">%</span>
             </div>
           </td>
+          <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-semibold text-slate-700" id="row-dem-kw-${idx}">
+            0.00
+          </td>
+          <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-semibold text-violet-700" id="row-dem-kvar-${idx}">
+            0.00
+          </td>
           <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-bold text-indigo-700" id="row-dem-kva-${idx}">
             0.00
           </td>
@@ -2919,30 +3037,44 @@
         : 1;
 
       let totalConnW = 0;
-      let totalConnVA = 0;
+      let totalConnVAR = 0;
       let totalDemW = 0;
-      let totalDemVA = 0;
+      let totalDemVAR = 0;
 
-      const catTotals = { Lighting: 0, Socket: 0, HVAC: 0, Motor: 0, Other: 0 };
+      const catTotals = {
+        Lighting: { p: 0, q: 0 },
+        Socket: { p: 0, q: 0 },
+        HVAC: { p: 0, q: 0 },
+        Motor: { p: 0, q: 0 },
+        Other: { p: 0, q: 0 }
+      };
 
       loadItems.forEach((item, idx) => {
         const m = computeRowMetrics(item, voltage, calcPhase, applyContRule);
         totalConnW += m.connectedW;
-        totalConnVA += m.connectedVA;
+        totalConnVAR += m.connectedVAR;
         totalDemW += m.demandW;
-        totalDemVA += m.demandVA;
+        totalDemVAR += m.demandVAR;
 
         if (catTotals[item.category] !== undefined) {
-          catTotals[item.category] += m.demandVA;
+          catTotals[item.category].p += m.demandW;
+          catTotals[item.category].q += m.demandVAR;
         }
 
-        const cell = document.getElementById(`row-dem-kva-${idx}`);
-        if (cell) cell.textContent = (m.demandVA / 1000).toFixed(2);
+        const activeCell = document.getElementById(`row-dem-kw-${idx}`);
+        const reactiveCell = document.getElementById(`row-dem-kvar-${idx}`);
+        const apparentCell = document.getElementById(`row-dem-kva-${idx}`);
+        if (activeCell) activeCell.textContent = (m.demandW / 1000).toFixed(2);
+        if (reactiveCell) reactiveCell.textContent = (m.demandVAR / 1000).toFixed(2);
+        if (apparentCell) apparentCell.textContent = (m.demandVA / 1000).toFixed(2);
       });
 
+      const totalConnVA = Math.hypot(totalConnW, totalConnVAR);
+      const totalDemVA = Math.hypot(totalDemW, totalDemVAR);
       const connKW = totalConnW / 1000;
       const connKVA = totalConnVA / 1000;
       const demKW = totalDemW / 1000;
+      const demKVAR = totalDemVAR / 1000;
       const demKVA = totalDemVA / 1000;
 
       const currentAmps = calcPhase === 3
@@ -2952,11 +3084,12 @@
       const overallPF = totalDemVA > 0 ? (totalDemW / totalDemVA) : 1.0;
 
       // Run IEC Breaker & Cable Sizing (applyContRule already included in totalDemVA)
-      // Update 5 Summary Cards
+      // Update the power triangle and protection dashboard.
       document.getElementById('sum-conn-kw').textContent = connKW.toFixed(2);
       document.getElementById('sum-conn-kva').textContent = `${connKVA.toFixed(2)} kVA`;
       document.getElementById('sum-dem-kva').textContent = demKVA.toFixed(2);
-      document.getElementById('sum-dem-kw').textContent = `${demKW.toFixed(2)} kW`;
+      document.getElementById('sum-dem-kw').textContent = demKW.toFixed(2);
+      document.getElementById('sum-dem-kvar').textContent = demKVAR.toFixed(2);
       document.getElementById('sum-pf').textContent = overallPF.toFixed(2);
 
       document.getElementById('sum-current').textContent = currentAmps.toFixed(1);
@@ -3005,11 +3138,16 @@
       barEl.innerHTML = '';
       legendEl.innerHTML = '';
 
-      if (totalDemVA <= 0) {
+      const categoryTotalVA = Object.values(catTotals).reduce(
+        (sum, category) => sum + Math.hypot(category.p, category.q),
+        0
+      );
+      if (categoryTotalVA <= 0) {
         barEl.innerHTML = `<div class="bg-slate-200 h-full w-full"></div>`;
       } else {
-        Object.entries(catTotals).forEach(([catKey, va]) => {
-          const pct = (va / totalDemVA) * 100;
+        Object.entries(catTotals).forEach(([catKey, powers]) => {
+          const va = Math.hypot(powers.p, powers.q);
+          const pct = (va / categoryTotalVA) * 100;
           const meta = CATEGORY_META[catKey];
           const label = currentLang === 'en' ? meta.en : meta.km;
           if (pct > 0) {
@@ -4261,6 +4399,7 @@
 
       // Lighting Design Init
       applyLightingStandardArea('office');
+      setLanguage(currentLang);
     });
   </script>
 </body>

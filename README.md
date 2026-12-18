@@ -4,7 +4,9 @@ Electric4Load Studio is a Khmer/English electrical load, cable sizing, and break
 
 ## Features
 
+- Lighting design using the lumen method, with typical luminaire presets and manual wattage/flux inputs
 - Load and current calculations
+- Panelboard demand active/reactive/apparent power (P/Q/S) calculations and dashboard
 - Cable and breaker sizing
 - Voltage-drop checks
 - Underground cable ampacity estimates using IEC 60364 Method D2 reference conditions; site-specific correction factors and manufacturer data must be checked
