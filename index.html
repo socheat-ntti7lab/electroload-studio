@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELectric4Load Studio — កម្មវិធីគណនាបន្ទុកអគ្គិសនី ទំហំខ្សែ និងឌីសុងទ័រ</title>
+  <title>ELectric4Load Studio — កម្មវិធីគណនាគ្រឿងអគ្គិសនី និងប្រព័ន្ធថាមពល</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Kantumruy Pro (Khmer), Inter & JetBrains Mono -->
@@ -96,7 +96,7 @@
                   <i class="fa-solid fa-hourglass-half mr-1"></i> <span id="demo-status">30-day demo</span>
                 </span>
               </div>
-              <p class="text-xs text-slate-300" data-i18n="app_subtitle">កម្មវិធីគណនាបន្ទុកអគ្គិសនី ទំហំខ្សែ និងឌីសុងទ័រ</p>
+              <p class="text-xs text-slate-300" data-i18n="app_subtitle">កម្មវិធីគណនាគ្រឿងអគ្គិសនី និងប្រព័ន្ធថាមពល</p>
             </div>
           </div>
 
@@ -117,37 +117,43 @@
           </div>
         </div>
 
-        <!-- Primary 4-Module Navigation Tabs -->
+        <!-- 7-Module Navigation Tabs -->
         <nav class="flex bg-slate-850 p-1 rounded-xl border border-slate-700/80 overflow-x-auto gap-1" aria-label="Tabs">
-          <button onclick="switchTab('calculator')" id="tab-btn-calculator"
+         <button onclick="switchTab('lighting')" id="tab-btn-lighting"
             class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-blue-600 text-white shadow-sm">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span data-i18n="tab_lighting">១. រចនាប្រព័ន្ធបំភ្លឺ</span>
+          </button>
+          <button onclick="switchTab('calculator')" id="tab-btn-calculator"
+            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
             <i class="fa-solid fa-table-list"></i>
-            <span data-i18n="tab_1">១. គណនាបន្ទុក និងចរន្តប្រើប្រាស់</span>
+            <span data-i18n="tab_1">២. គណនាបន្ទុក និងចរន្តប្រើប្រាស់</span>
           </button>
           <button onclick="switchTab('sizing')" id="tab-btn-sizing"
             class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
             <i class="fa-solid fa-code-branch"></i>
-            <span data-i18n="tab_2">២. វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ</span>
+            <span data-i18n="tab_2">៣. វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ</span>
+          </button>
+           <button onclick="switchTab('mvhv')" id="tab-btn-mvhv"
+            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <span data-i18n="tab_mvhv">៤.គណនា MV/HV</span>
           </button>
           <button onclick="switchTab('practice')" id="tab-btn-practice"
             class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
             <i class="fa-solid fa-graduation-cap"></i>
-            <span data-i18n="tab_3">៣. លំហាត់អនុវត្តសម្រាប់សិស្ស</span>
+            <span data-i18n="tab_3">៥. លំហាត់អនុវត្តសម្រាប់សិស្ស</span>
           </button>
           <button onclick="switchTab('lab')" id="tab-btn-lab"
             class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
             <i class="fa-solid fa-flask"></i>
-            <span data-i18n="tab_4">៤. បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន</span>
+            <span data-i18n="tab_4">៦. បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន</span>
           </button>
-          <button onclick="switchTab('mvhv')" id="tab-btn-mvhv"
-            class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
-            <i class="fa-solid fa-tower-broadcast"></i>
-            <span data-i18n="tab_mvhv">៥.គណនា MV/HV</span>
-          </button>
+
           <button onclick="switchTab('about')" id="tab-btn-about"
             class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
             <i class="fa-solid fa-user-tie"></i>
-            <span data-i18n="tab_5">៥. អំពីខ្ញុំ</span>
+            <span data-i18n="tab_5">៧. អំពីខ្ញុំ</span>
           </button>
         </nav>
       </div>
@@ -158,9 +164,9 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: គណនាបន្ទុក និងចរន្តប្រើប្រាស់ (LOAD and CURRENT CALCULATOR)  -->
+    <!-- TAB 2: គណនាបន្ទុក និងចរន្តប្រើប្រាស់ (LOAD and CURRENT CALCULATOR)  -->
     <!-- ===================================================================== -->
-    <section id="view-calculator" class="space-y-6">
+    <section id="view-calculator" class="hidden space-y-6">
 
       <!-- System Configuration & Cable/Breaker Parameters -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
@@ -422,7 +428,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ (Cable and Circuit Breaker Calculation Methode)    -->
+    <!-- TAB 3: វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ (Cable and Circuit Breaker Calculation Methode)    -->
     <!-- ===================================================================== -->
     <section id="view-sizing" class="hidden space-y-6">
 
@@ -650,7 +656,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: លំហាត់អនុវត្តសម្រាប់សិស្ស (STUDENT PRACTICE ARENA)             -->
+    <!-- TAB 5: លំហាត់អនុវត្តសម្រាប់សិស្ស (STUDENT PRACTICE ARENA)             -->
     <!-- ===================================================================== -->
     <section id="view-practice" class="hidden space-y-6">
 
@@ -996,7 +1002,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន (CUSTOM FORMULA LAB)              -->
+    <!-- TAB 6: បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន (CUSTOM FORMULA LAB)              -->
     <!-- ===================================================================== -->
     <section id="view-lab" class="hidden space-y-6">
 
@@ -1178,7 +1184,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: MV/HV CALCULATION SHEET                                        -->
+    <!-- TAB 4: MV/HV CALCULATION SHEET                                        -->
     <!-- ===================================================================== -->
     <section id="view-mvhv" class="hidden space-y-6">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
@@ -1308,7 +1314,199 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 6: ABOUT THE AUTHOR                                               -->
+    <!-- TAB 1: LIGHTING DESIGN (LUMEN METHOD)                                   -->
+    <!-- ===================================================================== -->
+    <section id="view-lighting" class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i>
+              <span data-i18n="lighting_title">ការរចនាប្រព័ន្ធបំភ្លឺ (Lumen Method)</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="lighting_desc">គណនាចំនួនអំពូលតាមវិធីសាស្ត្រលំហូរពន្លឺ និងបង្ហាញជំហានគណនា។</p>
+          </div>
+          <button type="button" onclick="exportActiveSheetCSV()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            <i class="fa-solid fa-file-csv"></i> <span data-i18n="btn_export_csv">ទាញយក CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-sm font-bold text-slate-900" data-i18n="lighting_inputs_title">ទិន្នន័យបញ្ចូលសម្រាប់បន្ទប់</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="ld-standard-area" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_standard_area">ប្រភេទផ្ទៃ / ស្តង់ដារកម្រិតពន្លឺ</label>
+              <select id="ld-standard-area" onchange="applyLightingStandardArea(this.value)"
+                class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="office">Office / ការិយាល័យ — 500 lux</option>
+                <option value="classroom">Classroom / ថ្នាក់រៀន — 300 lux</option>
+                <option value="corridor">Corridor / ផ្លូវដើរ — 100 lux</option>
+                <option value="workshop">Workshop / សិប្បកម្ម — 500 lux</option>
+                <option value="factory">Factory / រោងចក្រ — 300 lux</option>
+                <option value="retail">Retail / ហាងលក់ — 750 lux</option>
+                <option value="parking">Parking / ចំណត — 100 lux</option>
+                <option value="meeting">Meeting Room / បន្ទប់ប្រជុំ — 500 lux</option>
+              </select>
+            </div>
+            <div>
+              <label for="ld-luminaire-type" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_luminaire_type">ប្រភេទអំពូល / Luminaire</label>
+              <select id="ld-luminaire-type" onchange="applyLightingLuminaire(this.value)"
+                class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="panel36">LED Panel 36W — 3600 lm</option>
+                <option value="panel40">LED Panel 40W — 4200 lm</option>
+                <option value="downlight">LED Downlight 18W — 1800 lm</option>
+                <option value="batten">LED Batten 36W — 3900 lm</option>
+                <option value="highbay">LED High Bay 150W — 18000 lm</option>
+                <option value="street">LED Streetlight 100W — 12000 lm</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="ld-length" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_length">ប្រវែងបន្ទប់ (m)</label>
+              <input type="number" id="ld-length" value="8" min="0.1" max="1000" step="0.1" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="ld-width" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_width">ទទឹងបន្ទប់ (m)</label>
+              <input type="number" id="ld-width" value="6" min="0.1" max="1000" step="0.1" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="ld-height" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_mounting">កម្ពស់ពីផ្ទៃធ្វើការ Hm (m)</label>
+              <input type="number" id="ld-height" value="2.7" min="0.1" max="100" step="0.1" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="ld-target-lux" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_target">កម្រិតពន្លឺគោលដៅ E (lux)</label>
+              <input type="number" id="ld-target-lux" value="300" min="1" max="100000" step="1" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label for="ld-lumens" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_lumens">លំហូរពន្លឺក្នុងអំពូល Φ (lm)</label>
+            <input type="number" id="ld-lumens" value="3600" min="1" max="1000000" step="1" oninput="calculateLightingDesign()"
+              class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="ld-wattage" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_wattage">អានុភាពលើអំពូល (W)</label>
+              <input type="number" id="ld-wattage" value="36" min="0.1" max="10000" step="0.1" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="ld-selected-count" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_selected_count">ចំនួនអំពូលដែលជ្រើសរើស</label>
+              <input type="number" id="ld-selected-count" value="9" min="1" max="10000" step="1" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="ld-utilization" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_uf">មេគុណប្រើប្រាស់ UF</label>
+              <input type="number" id="ld-utilization" value="0.60" min="0.01" max="1" step="0.01" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="ld-maintenance" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_mf">មេគុណថែទាំ MF</label>
+              <input type="number" id="ld-maintenance" value="0.80" min="0.01" max="1" step="0.01" oninput="calculateLightingDesign()"
+                class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+          </div>
+          <div id="ld-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700" role="alert"></div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-slate-900 text-white rounded-2xl shadow-lg border border-slate-800 p-5 space-y-4">
+            <h3 class="text-sm font-bold text-cyan-300 flex items-center gap-2">
+              <i class="fa-solid fa-chart-area"></i>
+              <span data-i18n="lighting_results_title">លទ្ធផលរចនាប្រព័ន្ធបំភ្លឺ</span>
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_area">ផ្ទៃបន្ទប់</div>
+                <div id="ld-area-result" class="mt-1 text-lg font-bold font-mono text-white">48.00 m²</div>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_room_index">Room Index K</div>
+                <div id="ld-index-result" class="mt-1 text-lg font-bold font-mono text-cyan-300">1.27</div>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_required_count">ចំនួនអំពូលត្រូវការ</div>
+                <div id="ld-recommended-result" class="mt-1 text-lg font-bold font-mono text-amber-300">9</div>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_fixture_count">ចំនួនអំពូលដែលជ្រើសរើស</div>
+                <div id="ld-count-result" class="mt-1 text-lg font-bold font-mono text-emerald-300">9</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_achieved">កម្រិតពន្លឺមធ្យមដែលបាន</div>
+                <strong id="ld-achieved-result" class="mt-1 block text-lg font-bold font-mono text-cyan-300">324.0 lux</strong>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_layout">ប្លង់អំពូលប៉ាន់ស្មាន (អណ្ដែត × ជួរដេក)</div>
+                <strong id="ld-layout-result" class="mt-1 block text-lg font-bold font-mono text-white">3 × 3</strong>
+              </div>
+              <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_total_power">អានុភាពសរុប</div>
+                <strong id="ld-power-result" class="mt-1 block text-lg font-bold font-mono text-amber-300">324 W</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-list-ol text-blue-600"></i>
+              <span data-i18n="lighting_steps_title">ការគណនាជាជំហាន</span>
+            </h3>
+            <div id="ld-steps" class="space-y-2 text-xs sm:text-sm text-slate-700"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-blue-600"></i>
+          <span data-i18n="lighting_method_title">រូបមន្ត និងវិធីសាស្ត្រគណនា</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <strong data-i18n="lighting_formula_index_title">១. សន្ទស្សន៍បន្ទប់</strong>
+            <p class="mt-1 font-mono text-blue-700">K = (L × W) / [Hm × (L + W)]</p>
+            <p class="mt-1 text-slate-600" data-i18n="lighting_formula_index_desc">ប្រើ K និងទិន្នន័យ photometric របស់អំពូល ដើម្បីរក UF សមស្រប។</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <strong data-i18n="lighting_formula_lumens_title">២. លំហូរពន្លឺត្រូវការសរុប</strong>
+            <p class="mt-1 font-mono text-blue-700">Φrequired = E × A / (UF × MF)</p>
+            <p class="mt-1 text-slate-600" data-i18n="lighting_formula_lumens_desc">UF និង MF ជាទសភាគចន្លោះ 0 និង 1។</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <strong data-i18n="lighting_formula_quantity_title">៣. ចំនួនអំពូលត្រូវដំឡើង</strong>
+            <p class="mt-1 font-mono text-blue-700">N = ceil(Φrequired / Φluminaire)</p>
+            <p class="mt-1 text-slate-600" data-i18n="lighting_formula_quantity_desc">បង្គត់ឡើងទៅចំនួនអំពូលគត់ ដើម្បីមិនឱ្យតិចជាងតម្រូវការ។</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <strong data-i18n="lighting_formula_maintained_title">៤. កម្រិតពន្លឺមធ្យមដែលបាន</strong>
+            <p class="mt-1 font-mono text-blue-700">Eavg = (N × Φluminaire × UF × MF) / A</p>
+            <p class="mt-1 text-slate-600" data-i18n="lighting_formula_maintained_desc">ប្រៀបធៀប Eavg ជាមួយកម្រិតពន្លឺគោលដៅ E។</p>
+          </div>
+        </div>
+        <p class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900" data-i18n="lighting_caution">
+          UF ត្រូវយកពីតារាង photometric របស់ក្រុមហ៊ុនផលិត ដោយផ្អែកលើ K និងពណ៌ឆ្លុះបន្ទប់។ MF អាស្រ័យលើធូលី អាយុកាល និងកាលវិភាគថែទាំ។ វិធីនេះគណនាកម្រិតពន្លឺមធ្យមប៉ុណ្ណោះ មិនផ្ទៀងផ្ទាត់ uniformity, glare, emergency lighting ឬបទប្បញ្ញត្តិក្នុងតំបន់ទេ។
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 7: ABOUT THE AUTHOR                                               -->
     <!-- ===================================================================== -->
     <section id="view-about" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1526,32 +1724,36 @@
         en: 'Download CSV'
       },
       app_subtitle: {
-        km: 'កម្មវិធីគណនាបន្ទុកប្រើប្រាស់ ទំហំខ្សែ និងឌីសុងទ័រប្រើប្រាស់',
-        en: 'Electrical Load, Cable & Circuit Breaker Sizing Studio'
+        km: 'កម្មវិធីគណនាគ្រឿងអគ្គិសនី និងប្រព័ន្ធថាមពល',
+        en: 'Electrical Devices and Power System Calculation Studio'
       },
       tab_1: {
-        km: '១. គណនាបន្ទុក និងចរន្តប្រើប្រាស់',
-        en: '1. Load and Current Calc'
+        km: '២. គណនាបន្ទុក និងចរន្តប្រើប្រាស់',
+        en: '2. Load and Current Calc'
       },
       tab_2: {
-        km: '២. វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ',
-        en: '2. Cable & Breaker Sizing Method'
+        km: '៣. វិធីសាស្ត្រនៃការគណនាទំហំខ្សែ និងឌីសុងទ័រ',
+        en: '3. Cable & Breaker Sizing'
       },
       tab_3: {
-        km: '៣. លំហាត់អនុវត្តសម្រាប់សិស្ស',
-        en: '3. Student Practice Arena'
+        km: '៥. លំហាត់អនុវត្តសម្រាប់សិស្ស',
+        en: '5. Student Practice Arena'
       },
       tab_4: {
-        km: '៤. បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន',
-        en: '4. Custom Formula Lab'
+        km: '៦. បន្ទប់បង្កើតរូបមន្តផ្ទាល់ខ្លួន',
+        en: '6. Custom Formula Lab'
       },
       tab_5: {
-        km: '៥. អំពីខ្ញុំ',
-        en: '5. About Me'
+        km: '៧. អំពីខ្ញុំ',
+        en: '7. About Me'
       },
       tab_mvhv: {
-        km: '៥.គណនា MV/HV',
-        en: '5. MV/HV Calculation'
+        km: '៤. គណនាប្រព័ន្ធ MV/HV',
+        en: '4. MV/HV Calculation'
+      },
+      tab_lighting: {
+        km: '១. រចនាប្រព័ន្ធបំភ្លឺ',
+        en: '1. Lighting Design'
       },
       mvhv_title: { km: 'គណនាប្រព័ន្ធតង់ស្យុងមធ្យម និងខ្ពស់ (MV/HV)', en: 'Medium & High Voltage Calculation (MV/HV)' },
       mvhv_desc: { km: 'គណនាត្រង់ស្វូ ចរន្តខ្សែ ទម្លាក់តង់ស្យុង រំងាប់ខ្លី កម្រិតវីដ្យុត និងថ្នាក់ដំណាច់ខ្សែ', en: 'Transformer, conductor, voltage drop, short-circuit, fault level and insulation calculations' },
@@ -1575,6 +1777,53 @@
       mvhv_cable_z: { km: 'កម្លាំងរំខានខ្សែ Z', en: 'Cable Impedance Z' },
       mvhv_total_z: { km: 'កម្លាំងរំខានសរុប', en: 'Total Fault Impedance' },
       mvhv_insulation: { km: 'ថ្នាក់អ៊ីសូឡេស្យុង', en: 'Insulation Class' },
+      lighting_title: { km: 'ការរចនាប្រព័ន្ធបំភ្លឺ (Lumen Method)', en: 'Lighting Design (Lumen Method)' },
+      lighting_desc: { km: 'គណនាចំនួនអំពូលតាមវិធីសាស្ត្រលំហូរពន្លឺ និងបង្ហាញជំហានគណនា។', en: 'Estimate luminaire quantity with the lumen method and review each calculation step.' },
+      lighting_inputs_title: { km: 'ទិន្នន័យបញ្ចូលសម្រាប់បន្ទប់', en: 'Room Design Inputs' },
+      lighting_standard_area: { km: 'ប្រភេទផ្ទៃ / ស្តង់ដារកម្រិតពន្លឺ', en: 'Area Type / Illuminance Standard' },
+      lighting_luminaire_type: { km: 'ប្រភេទអំពូល / Luminaire', en: 'Luminaire / Lamp Type' },
+      lighting_wattage: { km: 'អានុភាពលើអំពូល (W)', en: 'Lamp Power (W)' },
+      lighting_selected_count: { km: 'ចំនួនអំពូលដែលជ្រើសរើស', en: 'Selected Lamp Quantity' },
+      lighting_length: { km: 'ប្រវែងបន្ទប់ (m)', en: 'Room Length (m)' },
+      lighting_width: { km: 'ទទឹងបន្ទប់ (m)', en: 'Room Width (m)' },
+      lighting_mounting: { km: 'កម្ពស់ពីផ្ទៃធ្វើការ Hm (m)', en: 'Mounting Height Above Workplane Hm (m)' },
+      lighting_target: { km: 'កម្រិតពន្លឺគោលដៅ E (lux)', en: 'Target Illuminance E (lux)' },
+      lighting_lumens: { km: 'លំហូរពន្លឺក្នុងអំពូល Φ (lm)', en: 'Luminaire Flux Φ (lm)' },
+      lighting_uf: { km: 'មេគុណប្រើប្រាស់ UF', en: 'Utilization Factor UF' },
+      lighting_mf: { km: 'មេគុណថែទាំ MF', en: 'Maintenance Factor MF' },
+      lighting_results_title: { km: 'លទ្ធផលរចនាប្រព័ន្ធបំភ្លឺ', en: 'Lighting Design Results' },
+      lighting_area: { km: 'ផ្ទៃបន្ទប់', en: 'Room Area' },
+      lighting_room_index: { km: 'សន្ទស្សន៍បន្ទប់ K', en: 'Room Index K' },
+      lighting_required_lumens: { km: 'លំហូរពន្លឺត្រូវការ', en: 'Required Luminous Flux' },
+      lighting_required_count: { km: 'ចំនួនអំពូលត្រូវការ', en: 'Required Quantity' },
+      lighting_fixture_count: { km: 'ចំនួនអំពូលដែលជ្រើសរើស', en: 'Selected Lamp Quantity' },
+      lighting_layout: { km: 'ប្លង់អំពូលប៉ាន់ស្មាន (អណ្ដែត × ជួរដេក)', en: 'Estimated Lamp Layout (Columns × Rows)' },
+      lighting_total_power: { km: 'អានុភាពសរុប', en: 'Total Lamp Power' },
+      lighting_achieved: { km: 'កម្រិតពន្លឺមធ្យមដែលបាន', en: 'Achieved Average Illuminance' },
+      lighting_steps_title: { km: 'ការគណនាជាជំហាន', en: 'Step-by-Step Calculation' },
+      lighting_method_title: { km: 'រូបមន្ត និងវិធីសាស្ត្រគណនា', en: 'Formulas & Calculation Method' },
+      lighting_formula_index_title: { km: '១. សន្ទស្សន៍បន្ទប់', en: '1. Room Index' },
+      lighting_formula_index_desc: { km: 'ប្រើ K និងទិន្នន័យ photometric របស់អំពូល ដើម្បីរក UF សមស្រប។', en: 'Use K and luminaire photometric data to select an appropriate UF.' },
+      lighting_formula_lumens_title: { km: '២. លំហូរពន្លឺត្រូវការសរុប', en: '2. Total Required Luminous Flux' },
+      lighting_formula_lumens_desc: { km: 'UF និង MF ជាទសភាគចន្លោះ 0 និង 1។', en: 'Enter UF and MF as decimal factors between 0 and 1.' },
+      lighting_formula_quantity_title: { km: '៣. ចំនួនអំពូលត្រូវដំឡើង', en: '3. Number of Luminaires to Install' },
+      lighting_formula_quantity_desc: { km: 'បង្គត់ឡើងទៅចំនួនអំពូលគត់ ដើម្បីមិនឱ្យតិចជាងតម្រូវការ។', en: 'Round up to a whole luminaire so the calculated requirement is met.' },
+      lighting_formula_maintained_title: { km: '៤. កម្រិតពន្លឺមធ្យមដែលបាន', en: '4. Achieved Average Illuminance' },
+      lighting_formula_maintained_desc: { km: 'ប្រៀបធៀប Eavg ជាមួយកម្រិតពន្លឺគោលដៅ E។', en: 'Compare Eavg with the target illuminance E.' },
+      lighting_caution: {
+        km: 'UF ត្រូវយកពីតារាង photometric របស់ក្រុមហ៊ុនផលិត ដោយផ្អែកលើ K និងពណ៌ឆ្លុះបន្ទប់។ MF អាស្រ័យលើធូលី អាយុកាល និងកាលវិភាគថែទាំ។ វិធីនេះគណនាកម្រិតពន្លឺមធ្យមប៉ុណ្ណោះ មិនផ្ទៀងផ្ទាត់ uniformity, glare, emergency lighting ឬបទប្បញ្ញត្តិក្នុងតំបន់ទេ។',
+        en: 'Select UF from the luminaire manufacturer’s photometric tables using K and room-surface reflectances. MF depends on dirt, equipment life, and the maintenance plan. This method estimates average illuminance only; it does not verify uniformity, glare, emergency lighting, or local code compliance.'
+      },
+      lighting_error_invalid: {
+        km: 'សូមបញ្ចូលតម្លៃវិជ្ជមានត្រឹមត្រូវ។ UF និង MF ត្រូវធំជាង 0 និងមិនលើស 1។ ចំនួនអំពូលត្រូវជាចំនួនគត់ 1–10000។',
+        en: 'Enter valid positive values. UF and MF must be greater than 0 and no greater than 1. Lamp quantity must be a whole number from 1 to 10000.'
+      },
+      lighting_step_area: { km: 'ជំហានទី 1 — ផ្ទៃបន្ទប់:', en: 'Step 1 — Room area:' },
+      lighting_step_index: { km: 'ជំហានទី 2 — សន្ទស្សន៍បន្ទប់:', en: 'Step 2 — Room index:' },
+      lighting_step_required: { km: 'ជំហានទី 3 — លំហូរពន្លឺត្រូវការ:', en: 'Step 3 — Required luminous flux:' },
+      lighting_step_quantity: { km: 'ជំហានទី 4 — ចំនួនអំពូល:', en: 'Step 4 — Luminaire quantity:' },
+      lighting_step_layout: { km: 'ជំហានទី 5 — ប្លង់អំពូលប៉ាន់ស្មាន:', en: 'Step 5 — Estimated lamp layout:' },
+      lighting_step_achieved: { km: 'ជំហានទី 6 — កម្រិតពន្លឺមធ្យម:', en: 'Step 6 — Achieved average illuminance:' },
       about_profile_label: {
         km: 'ប្រវត្តិវិស្វកម្មអគ្គិសនី',
         en: 'Electrical Engineering Profile'
@@ -1770,6 +2019,7 @@
       renderLoadTable();
       recalculatePanel();
       runStandaloneSizing();
+      calculateLightingDesign();
     }
 
     // -------------------------------------------------------------------------
@@ -1870,6 +2120,113 @@
       };
     }
 
+    const LIGHTING_STANDARDS = {
+      office: { lux: 500, length: 8, width: 6 },
+      classroom: { lux: 300, length: 8, width: 6 },
+      corridor: { lux: 100, length: 10, width: 2 },
+      workshop: { lux: 500, length: 12, width: 8 },
+      factory: { lux: 300, length: 20, width: 12 },
+      retail: { lux: 750, length: 10, width: 8 },
+      parking: { lux: 100, length: 20, width: 12 },
+      meeting: { lux: 500, length: 6, width: 4 }
+    };
+
+    const LIGHTING_LUMINAIRES = {
+      panel36: { lumens: 3600, wattage: 36 },
+      panel40: { lumens: 4200, wattage: 40 },
+      downlight: { lumens: 1800, wattage: 18 },
+      batten: { lumens: 3900, wattage: 36 },
+      highbay: { lumens: 18000, wattage: 150 },
+      street: { lumens: 12000, wattage: 100 }
+    };
+
+    function applyLightingStandardArea(areaType) {
+      const preset = LIGHTING_STANDARDS[areaType];
+      if (!preset) return;
+      document.getElementById('ld-target-lux').value = preset.lux;
+      document.getElementById('ld-length').value = preset.length;
+      document.getElementById('ld-width').value = preset.width;
+      calculateLightingDesign();
+      document.getElementById('ld-selected-count').value =
+        document.getElementById('ld-recommended-result').textContent;
+      calculateLightingDesign();
+    }
+
+    function applyLightingLuminaire(luminaireType) {
+      const preset = LIGHTING_LUMINAIRES[luminaireType];
+      if (!preset) return;
+      document.getElementById('ld-lumens').value = preset.lumens;
+      document.getElementById('ld-wattage').value = preset.wattage;
+      calculateLightingDesign();
+      document.getElementById('ld-selected-count').value =
+        document.getElementById('ld-recommended-result').textContent;
+      calculateLightingDesign();
+    }
+
+    function calculateLightingDesign() {
+      const inputs = [
+        Number(document.getElementById('ld-length').value),
+        Number(document.getElementById('ld-width').value),
+        Number(document.getElementById('ld-height').value),
+        Number(document.getElementById('ld-target-lux').value),
+        Number(document.getElementById('ld-lumens').value),
+        Number(document.getElementById('ld-utilization').value),
+        Number(document.getElementById('ld-maintenance').value),
+        Number(document.getElementById('ld-wattage').value),
+        Number(document.getElementById('ld-selected-count').value)
+      ];
+      const [length, width, mountingHeight, targetLux, luminaireLumens, uf, mf, wattage, selectedCount] = inputs;
+      const error = document.getElementById('ld-error');
+      const results = [
+        ['ld-area-result', '— m²'],
+        ['ld-index-result', '—'],
+        ['ld-recommended-result', '—'],
+        ['ld-count-result', '—'],
+        ['ld-achieved-result', '— lux'],
+        ['ld-layout-result', '—'],
+        ['ld-power-result', '— W']
+      ];
+
+      if (inputs.some(value => !Number.isFinite(value) || value <= 0) || uf > 1 || mf > 1 ||
+          !Number.isInteger(selectedCount) || selectedCount > 10000) {
+        error.textContent = t('lighting_error_invalid');
+        error.classList.remove('hidden');
+        results.forEach(([id, value]) => { document.getElementById(id).textContent = value; });
+        document.getElementById('ld-steps').replaceChildren();
+        return;
+      }
+
+      error.classList.add('hidden');
+      const area = length * width;
+      const roomIndex = area / (mountingHeight * (length + width));
+      const requiredLumens = (targetLux * area) / (uf * mf);
+      const recommendedCount = Math.ceil(requiredLumens / luminaireLumens);
+      const achievedLux = (selectedCount * luminaireLumens * uf * mf) / area;
+      const layoutColumns = Math.ceil(Math.sqrt(selectedCount * (width / length)));
+      const layoutRows = Math.ceil(selectedCount / layoutColumns);
+      const totalPower = selectedCount * wattage;
+
+      document.getElementById('ld-area-result').textContent = `${area.toFixed(2)} m²`;
+      document.getElementById('ld-index-result').textContent = roomIndex.toFixed(2);
+      document.getElementById('ld-recommended-result').textContent = `${recommendedCount}`;
+      document.getElementById('ld-count-result').textContent = `${selectedCount}`;
+      document.getElementById('ld-achieved-result').textContent = `${achievedLux.toFixed(1)} lux`;
+      document.getElementById('ld-layout-result').textContent = `${layoutColumns} × ${layoutRows}`;
+      document.getElementById('ld-power-result').textContent = `${totalPower.toFixed(1)} W`;
+
+      const steps = [
+        [t('lighting_step_area'), `A = ${length} × ${width} = ${area.toFixed(2)} m²`],
+        [t('lighting_step_index'), `K = ${area.toFixed(2)} / [${mountingHeight} × (${length} + ${width})] = ${roomIndex.toFixed(2)}`],
+        [t('lighting_step_required'), `Φrequired = ${targetLux} × ${area.toFixed(2)} / (${uf} × ${mf}) = ${requiredLumens.toFixed(0)} lm`],
+        [t('lighting_step_quantity'), `Nrequired = ceil(${requiredLumens.toFixed(0)} / ${luminaireLumens}) = ${recommendedCount}; Nselected = ${selectedCount}`],
+        [t('lighting_step_layout'), `${layoutColumns} × ${layoutRows} = ${layoutColumns * layoutRows} grid positions (selected: ${selectedCount})`],
+        [t('lighting_step_achieved'), `Eavg = (${selectedCount} × ${luminaireLumens} × ${uf} × ${mf}) / ${area.toFixed(2)} = ${achievedLux.toFixed(1)} lux`]
+      ];
+      document.getElementById('ld-steps').innerHTML = steps.map(([label, formula]) =>
+        `<div class="rounded-lg bg-slate-50 border border-slate-100 p-2.5"><strong>${label}</strong> <span class="font-mono text-blue-700">${formula}</span></div>`
+      ).join('');
+    }
+
     // -------------------------------------------------------------------------
     // 4. UTILITIES & NAVIGATION
     // -------------------------------------------------------------------------
@@ -1929,7 +2286,7 @@
       showToast(`បានទាញយក ${filename}`, 'success');
     }
 
-    let activeSheet = 'calculator';
+    let activeSheet = 'lighting';
 
     function textValue(id) {
       const element = document.getElementById(id);
@@ -2064,12 +2421,36 @@
         return;
       }
 
-      showToast('CSV export is available only in sheets 1–5.', 'warning');
+      if (activeSheet === 'lighting') {
+        const rows = [
+          { 'Parameter': 'Area Standard', 'Value': document.getElementById('ld-standard-area').value },
+          { 'Parameter': 'Luminaire / Lamp Type', 'Value': document.getElementById('ld-luminaire-type').value },
+          { 'Parameter': 'Room Length (m)', 'Value': inputValue('ld-length') },
+          { 'Parameter': 'Room Width (m)', 'Value': inputValue('ld-width') },
+          { 'Parameter': 'Mounting Height Above Workplane (m)', 'Value': inputValue('ld-height') },
+          { 'Parameter': 'Target Illuminance (lux)', 'Value': inputValue('ld-target-lux') },
+          { 'Parameter': 'Luminaire Flux (lm)', 'Value': inputValue('ld-lumens') },
+          { 'Parameter': 'Lamp Power (W)', 'Value': inputValue('ld-wattage') },
+          { 'Parameter': 'Utilization Factor (UF)', 'Value': inputValue('ld-utilization') },
+          { 'Parameter': 'Maintenance Factor (MF)', 'Value': inputValue('ld-maintenance') },
+          { 'Parameter': 'Room Area (m²)', 'Value': textValue('ld-area-result') },
+          { 'Parameter': 'Room Index (K)', 'Value': textValue('ld-index-result') },
+          { 'Parameter': 'Required Lamp Quantity', 'Value': textValue('ld-recommended-result') },
+          { 'Parameter': 'Selected Lamp Quantity', 'Value': textValue('ld-count-result') },
+          { 'Parameter': 'Estimated Layout (Columns x Rows)', 'Value': textValue('ld-layout-result') },
+          { 'Parameter': 'Total Lamp Power (W)', 'Value': textValue('ld-power-result') },
+          { 'Parameter': 'Achieved Average Illuminance (lux)', 'Value': textValue('ld-achieved-result') }
+        ];
+        downloadCSV(`electroload-lighting-design-${timestamp}.csv`, rows);
+        return;
+      }
+
+      showToast('CSV export is available only in supported sheets.', 'warning');
     }
 
     function switchTab(tabName) {
       activeSheet = tabName;
-      const tabs = ['calculator', 'sizing', 'practice', 'lab', 'mvhv', 'about'];
+      const tabs = ['calculator', 'sizing', 'practice', 'lab', 'mvhv', 'lighting', 'about'];
       tabs.forEach(tName => {
         const view = document.getElementById(`view-${tName}`);
         const btn = document.getElementById(`tab-btn-${tName}`);
@@ -3776,6 +4157,9 @@
 
       // Tab 5 MV/HV Init
       calculateMVHV();
+
+      // Lighting Design Init
+      applyLightingStandardArea('office');
     });
   </script>
 </body>
