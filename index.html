@@ -256,7 +256,7 @@
         </div>
 
         <!-- Cable & Breaker Sizing Parameters Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
           <!-- Conductor Material -->
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
             <label for="calc-material" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="conductor_mat">សារធាតុខ្សែចម្លង (Conductor)</label>
@@ -269,12 +269,27 @@
 
           <!-- Installation Method -->
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <label for="calc-install" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="install_method">វិធីសាស្ត្រតម្លើង (Installation)</label>
+            <label for="calc-install" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="install_method">វិធីសាស្ត្រដំឡើង (Installation)</label>
             <select id="calc-install" onchange="recalculatePanel()"
               class="w-full text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="conduit" data-i18n="inst_conduit">ក្នុងទុយោ / បង្កប់ជញ្ជាំង (Conduit)</option>
-              <option value="tray" data-i18n="inst_tray">លើប្រអប់ខ្សែ / ខ្យល់ចេញចូល (Free Air)</option>
+              <option value="conduit" data-i18n="inst_conduit">បំពង់បង្កប់ក្នុងជញ្ជាំង (Conduit in wall)</option>
+              <option value="conduit_surface" data-i18n="inst_surface_conduit">បំពង់ដំឡើងលើផ្ទៃជញ្ជាំង (Surface conduit)</option>
+              <option value="enclosed_trunking" data-i18n="inst_enclosed_trunking">ប្រអប់ខ្សែបិទជិត (Enclosed trunking)</option>
+              <option value="tray" data-i18n="inst_tray">ថាសខ្សែ - ស្រទាប់តែមួយ (Single-layer cable tray)</option>
+              <option value="ladder_free_air" data-i18n="inst_ladder_free_air">ស៊ុមជណ្ដើរខ្សែ / ខ្យល់ចេញចូល (Cable ladder / free air)</option>
               <option value="underground" data-i18n="inst_underground">ការបង្កប់ក្នុងដី (Underground)</option>
+            </select>
+          </div>
+
+          <!-- Cable Grouping Factor -->
+          <div id="calc-grouping-factor" class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <label for="calc-kg" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_kg_label">មេគុណខ្សែរួមគ្នា (Kg)</label>
+            <select id="calc-kg" onchange="recalculatePanel()"
+              class="w-full font-mono text-xs font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="1.00" selected data-i18n="kg_one_circuit">១ សៀគ្វី → Kg = 1.00</option>
+              <option value="0.80" data-i18n="kg_two_circuits">២ សៀគ្វីរួមគ្នា → Kg = 0.80</option>
+              <option value="0.70" data-i18n="kg_three_circuits">៣ សៀគ្វីរួមគ្នា → Kg = 0.70</option>
+              <option value="0.65" data-i18n="kg_four_circuits">៤ សៀគ្វីរួមគ្នា → Kg = 0.65</option>
             </select>
           </div>
 
@@ -298,6 +313,9 @@
             </select>
           </div>
         </div>
+        <p class="text-[11px] leading-relaxed text-slate-500" data-i18n="installation_method_note">
+          Detailed routes reuse the existing simplified conduit, tray/free-air, and direct-buried ampacity estimates; they are not separate IEC ratings. Grouping factors are indicative only. Verify the actual installation, cable construction, spacing, and applicable standard/manufacturer data.
+        </p>
         <div id="calc-underground-factors" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
             <label for="calc-underground-kt" class="block text-xs font-bold text-amber-950 mb-1" data-i18n="underground_soil_factor">កត្តាកែតម្រូវដី (Ksoil)</label>
@@ -601,8 +619,11 @@
               <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="install_method">វិធីសាស្ត្រដំឡើង</label>
               <select id="sz-install" onchange="runStandaloneSizing()"
                 class="w-full text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800">
-                <option value="conduit">ក្នុងទុយោ / ជញ្ជាំង (Conduit)</option>
-                <option value="tray">លើប្រអប់ខ្សែ / ខ្យល់ចេញចូល (Tray)</option>
+                <option value="conduit" data-i18n="inst_conduit">បំពង់បង្កប់ក្នុងជញ្ជាំង (Conduit in wall)</option>
+                <option value="conduit_surface" data-i18n="inst_surface_conduit">បំពង់ដំឡើងលើផ្ទៃជញ្ជាំង (Surface conduit)</option>
+                <option value="enclosed_trunking" data-i18n="inst_enclosed_trunking">ប្រអប់ខ្សែបិទជិត (Enclosed trunking)</option>
+                <option value="tray" data-i18n="inst_tray">ថាសខ្សែ - ស្រទាប់តែមួយ (Single-layer cable tray)</option>
+                <option value="ladder_free_air" data-i18n="inst_ladder_free_air">ស៊ុមជណ្ដើរខ្សែ / ខ្យល់ចេញចូល (Cable ladder / free air)</option>
               </select>
             </div>
           </div>
@@ -623,13 +644,16 @@
               <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="sz_kg_label">មេគុណខ្សែរួមគ្នា (Kg)</label>
               <select id="sz-kg" onchange="runStandaloneSizing()"
                 class="w-full font-mono text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-slate-800">
-                <option value="1.00" selected>1 សៀគ្វី → Kg = 1.00</option>
-                <option value="0.80">2 សៀគ្វី → Kg = 0.80</option>
-                <option value="0.70">3 សៀគ្វី → Kg = 0.70</option>
-                <option value="0.65">4 សៀគ្វី → Kg = 0.65</option>
+                <option value="1.00" selected data-i18n="kg_one_circuit">១ សៀគ្វី → Kg = 1.00</option>
+                <option value="0.80" data-i18n="kg_two_circuits">២ សៀគ្វីរួមគ្នា → Kg = 0.80</option>
+                <option value="0.70" data-i18n="kg_three_circuits">៣ សៀគ្វីរួមគ្នា → Kg = 0.70</option>
+                <option value="0.65" data-i18n="kg_four_circuits">៤ សៀគ្វីរួមគ្នា → Kg = 0.65</option>
               </select>
             </div>
           </div>
+          <p class="text-[11px] leading-relaxed text-slate-500" data-i18n="installation_method_note">
+            Detailed routes reuse the existing simplified conduit, tray/free-air, and direct-buried ampacity estimates; they are not separate IEC ratings. Grouping factors are indicative only. Verify the actual installation, cable construction, spacing, and applicable standard/manufacturer data.
+          </p>
 
           <!-- Max Voltage Drop & Continuous Rule -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -1981,6 +2005,15 @@
       { size: 240, cu_conduit: 415,  cu_tray: 514, cu_underground: 514, al_conduit: 330,  al_tray: 403, al_underground: 403 }
     ];
 
+    const INSTALLATION_AMPACITY_CATEGORY = {
+      conduit: 'conduit',
+      conduit_surface: 'conduit',
+      enclosed_trunking: 'conduit',
+      tray: 'tray',
+      ladder_free_air: 'tray',
+      underground: 'underground'
+    };
+
     const RHO_CU = 0.0225; // Ω·mm²/m
     const RHO_AL = 0.0360; // Ω·mm²/m
 
@@ -2241,8 +2274,21 @@
       voltage_label: { km: 'តង់ស្យុង (V):', en: 'Voltage (V):' },
       cont_rule_label: { km: 'មេគុណបន្ទុកជាប់ ១២៥%', en: '125% Continuous Rule' },
       conductor_mat: { km: 'សារធាតុខ្សែភ្លើង', en: 'Conductor Material' },
-      install_method: { km: 'វិធីសាស្ត្រតម្លើង', en: 'Installation Method' },
+      install_method: { km: 'វិធីសាស្ត្រដំឡើង', en: 'Installation Method' },
+      inst_conduit: { km: 'បំពង់បង្កប់ក្នុងជញ្ជាំង (Conduit in wall)', en: 'Conduit embedded in wall' },
+      inst_surface_conduit: { km: 'បំពង់ដំឡើងលើផ្ទៃជញ្ជាំង (Surface conduit)', en: 'Surface-mounted conduit' },
+      inst_enclosed_trunking: { km: 'ប្រអប់ខ្សែបិទជិត (Enclosed trunking)', en: 'Enclosed cable trunking' },
+      inst_tray: { km: 'ថាសខ្សែ - ស្រទាប់តែមួយ (Single-layer cable tray)', en: 'Single-layer cable tray' },
+      inst_ladder_free_air: { km: 'ស៊ុមជណ្ដើរខ្សែ / ខ្យល់ចេញចូល (Cable ladder / free air)', en: 'Cable ladder / free air' },
       inst_underground: { km: 'ការបង្កប់ក្នុងដី (Underground)', en: 'Direct Buried (Underground)' },
+      installation_method_note: {
+        km: 'ជម្រើសផ្លូវខ្សែលម្អិតប្រើតារាង ampacity ប៉ាន់ស្មាន ៣ ក្រុមដដែល៖ ទុយោ, ថាស/ខ្យល់ចេញចូល និងកប់ដី; វាមិនមែនជាតម្លៃ IEC ដាច់ដោយឡែកសម្រាប់ផ្លូវនីមួយៗទេ។ មេគុណក្រុមខ្សែគ្រាន់តែជាការប៉ាន់ស្មាន។ សូមផ្ទៀងផ្ទាត់ប្រភេទខ្សែ ការរៀបចំ គម្លាត និងស្តង់ដារ/ទិន្នន័យក្រុមហ៊ុនផលិតជាក់ស្តែង។',
+        en: 'Detailed route choices reuse the same 3 simplified ampacity estimates: conduit, tray/free air, and direct-buried; they are not separate IEC ratings for each route. Grouping factors are indicative only. Verify cable construction, arrangement, spacing, and applicable standard/manufacturer data.'
+      },
+      kg_one_circuit: { km: '១ សៀគ្វី → Kg = 1.00', en: '1 circuit → Kg = 1.00' },
+      kg_two_circuits: { km: '២ សៀគ្វីរួមគ្នា → Kg = 0.80', en: '2 grouped circuits → Kg = 0.80' },
+      kg_three_circuits: { km: '៣ សៀគ្វីរួមគ្នា → Kg = 0.70', en: '3 grouped circuits → Kg = 0.70' },
+      kg_four_circuits: { km: '៤ សៀគ្វីរួមគ្នា → Kg = 0.65', en: '4 grouped circuits → Kg = 0.65' },
       underground_soil_factor: { km: 'កត្តាកែតម្រូវដី (Ksoil)', en: 'Soil Correction Factor (Ksoil)' },
       underground_group_factor: { km: 'កត្តាក្រុមខ្សែកប់ដី (Kgroup)', en: 'Buried Cable Grouping Factor (Kgroup)' },
       underground_reference_note: {
@@ -2298,8 +2344,6 @@
       sz_kg_label: { km: 'មេគុណខ្សែរួមគ្នា (Kg)', en: 'Grouping Factor (Kg)' },
       mat_cu: { km: 'ទង់ដែង (Cu)', en: 'Copper (Cu)' },
       mat_al: { km: 'អាលុយមីញ៉ូម (Al)', en: 'Aluminum (Al)' },
-      inst_conduit: { km: 'ក្នុងទុយោ / បង្កប់ជញ្ជាំង', en: 'Conduit / In Wall' },
-      inst_tray: { km: 'រត់លើត្រេយ (Tray)', en: 'Run on Cable Tray (Tray)' },
       iec_rule_title: { km: 'លក្ខខណ្ឌផ្ទៀងផ្ទាត់សុវត្ថិភាព៖ Ib ≤ In ≤ Iz\'', en: 'Safety Coordination Check: Ib ≤ In ≤ Iz\'' },
       vdrop_check_label: { km: 'ការផ្ទៀងផ្ទាត់ទម្លាក់តង់ស្យុង៖', en: 'Voltage Drop Verification:' },
       sz_steps_title: { km: 'ដំណើរការគណនាលម្អិតតាមជំហាន', en: 'Step-by-Step Calculation Walkthrough' },
@@ -2424,7 +2468,11 @@
       const deratingFactor = kt * kg;
       const reqBaseIz = inBreaker / Math.max(0.1, deratingFactor);
 
-      const ampKey = `${material.toLowerCase()}_${installMethod}`; // e.g. 'cu_conduit'
+      const ampacityCategory = INSTALLATION_AMPACITY_CATEGORY[installMethod];
+      if (!ampacityCategory) {
+        throw new RangeError(`Unsupported cable installation method: ${installMethod}`);
+      }
+      const ampKey = `${material.toLowerCase()}_${ampacityCategory}`;
       const rho = material === 'Al' ? RHO_AL : RHO_CU;
       const vdropMult = phase === 3 ? Math.sqrt(3) : 2;
 
@@ -3283,6 +3331,7 @@
           { 'Row': 'Setup', 'Description': 'Voltage (V)', 'Unit': 'V', 'Value': inputValue('calc-voltage') },
           { 'Row': 'Setup', 'Description': 'Phase', 'Unit': '', 'Value': calcPhase },
           { 'Row': 'Setup', 'Description': 'Installation', 'Unit': '', 'Value': inputValue('calc-install') },
+          { 'Row': 'Setup', 'Description': 'Cable grouping factor Kg', 'Unit': '', 'Value': inputValue('calc-install') === 'underground' ? inputValue('calc-underground-kg') : inputValue('calc-kg') },
           { 'Row': 'Setup', 'Description': 'Underground Ksoil', 'Unit': '', 'Value': inputValue('calc-underground-kt') },
           { 'Row': 'Setup', 'Description': 'Underground Kgroup', 'Unit': '', 'Value': inputValue('calc-underground-kg') }
         );
@@ -3840,15 +3889,17 @@
       const maxVDropPct = parseFloat(document.getElementById('calc-max-vdrop').value) || 3;
       const highVoltage = voltage > 1000;
       const undergroundFactors = document.getElementById('calc-underground-factors');
-      const undergroundFactorsVisible = installMethod === 'underground' && !highVoltage;
+      const isUnderground = installMethod === 'underground';
+      const undergroundFactorsVisible = isUnderground && !highVoltage;
       undergroundFactors.classList.toggle('hidden', !undergroundFactorsVisible);
+      document.getElementById('calc-grouping-factor').classList.toggle('hidden', isUnderground);
       document.getElementById('calc-voltage-warning').classList.toggle('hidden', !highVoltage);
-      const kt = installMethod === 'underground'
+      const kt = isUnderground
         ? Math.min(1, Math.max(0.1, parseFloat(document.getElementById('calc-underground-kt').value) || 1))
         : 1;
-      const kg = installMethod === 'underground'
+      const kg = isUnderground
         ? Math.min(1, Math.max(0.1, parseFloat(document.getElementById('calc-underground-kg').value) || 1))
-        : 1;
+        : parseFloat(document.getElementById('calc-kg').value) || 1;
 
       let totalConnW = 0;
       let totalConnVAR = 0;

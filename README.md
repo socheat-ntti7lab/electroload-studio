@@ -8,6 +8,7 @@ Electric4Load Studio is a Khmer/English electrical load, cable sizing, and break
 - Load and current calculations
 - Panelboard demand active/reactive/apparent power (P/Q/S) calculations and dashboard
 - Cable and breaker sizing
+- Detailed cable-route choices and circuit-grouping factors; route variants reuse simplified conduit, tray/free-air, and direct-buried ampacity estimates, so verify final sizing against the actual installation and applicable cable/standard data
 - Voltage-drop checks
 - Underground cable ampacity estimates using IEC 60364 Method D2 reference conditions; site-specific correction factors and manufacturer data must be checked
 - LV, MV, and HV load-current presets; MV/HV breaker and cable selection is intentionally not performed by the LV tables
