@@ -79,6 +79,25 @@
       background: rgb(15 23 42 / 72%);
       backdrop-filter: blur(3px);
     }
+    .lighting-3d-stage {
+      perspective: 1000px;
+      touch-action: none;
+    }
+    .lighting-3d-model {
+      transform-origin: center center;
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(.2, .8, .2, 1);
+      cursor: grab;
+    }
+    .lighting-3d-model.is-interacting {
+      transition: none;
+      cursor: grabbing;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lighting-3d-model {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
@@ -1600,10 +1619,26 @@
             </div>
             <div class="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-5">
               <div class="space-y-2 lg:col-span-3">
-                <div id="lighting-inline-3d-visual" class="overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2 sm:p-3">
-                  <div class="flex min-h-48 flex-col items-center justify-center gap-2 text-slate-400">
-                    <i class="fa-solid fa-cube text-2xl text-cyan-400"></i>
-                    <span class="text-xs" data-i18n="lighting_preview_waiting">បញ្ចូលទិន្នន័យ ដើម្បីបង្ហាញគំរូប្លង់ 3D</span>
+                <div id="lighting-inline-3d-stage" class="lighting-3d-stage overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2 sm:p-3" data-i18n-aria-label="lighting_3d_drag_hint">
+                  <div id="lighting-inline-3d-visual" class="lighting-3d-viewport">
+                    <div class="flex min-h-48 flex-col items-center justify-center gap-2 text-slate-400">
+                      <i class="fa-solid fa-cube text-2xl text-cyan-400"></i>
+                      <span class="text-xs" data-i18n="lighting_preview_waiting">បញ្ចូលទិន្នន័យ ដើម្បីបង្ហាញគំរូប្លង់ 3D</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
+                  <span class="text-[11px] text-slate-300" data-i18n="lighting_3d_drag_hint">អូសលើប្លង់ដើម្បីបង្វិល</span>
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button type="button" onclick="changeLighting3DView('inline', 'zoom-out')" data-i18n-aria-label="lighting_3d_zoom_out" class="rounded-lg p-2 text-slate-200 hover:bg-white/10" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+                    <span id="lighting-inline-zoom-level" class="min-w-10 text-center font-mono text-[11px] text-cyan-200">100%</span>
+                    <button type="button" onclick="changeLighting3DView('inline', 'zoom-in')" data-i18n-aria-label="lighting_3d_zoom_in" class="rounded-lg p-2 text-slate-200 hover:bg-white/10" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+                    <button type="button" onclick="changeLighting3DView('inline', 'rotate-left')" data-i18n-aria-label="lighting_3d_rotate_left" class="rounded-lg p-2 text-slate-200 hover:bg-white/10" aria-label="Rotate left"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button type="button" onclick="changeLighting3DView('inline', 'rotate-right')" data-i18n-aria-label="lighting_3d_rotate_right" class="rounded-lg p-2 text-slate-200 hover:bg-white/10" aria-label="Rotate right"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button type="button" id="lighting-inline-auto-button" onclick="changeLighting3DView('inline', 'auto-rotate')" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-cyan-200 hover:bg-white/10">
+                      <i id="lighting-inline-auto-icon" class="fa-solid fa-play"></i><span id="lighting-inline-auto-label" data-i18n="lighting_3d_auto_rotate">បង្វិលស្វ័យប្រវត្តិ</span>
+                    </button>
+                    <button type="button" onclick="changeLighting3DView('inline', 'reset')" data-i18n-aria-label="lighting_3d_reset_view" class="rounded-lg p-2 text-slate-200 hover:bg-white/10" aria-label="Reset view"><i class="fa-solid fa-arrow-rotate-left"></i></button>
                   </div>
                 </div>
                 <p class="text-[11px] leading-relaxed text-slate-400" data-i18n="lighting_preview_note">គំរូបង្ហាញការរៀបចំប៉ាន់ស្មានប៉ុណ្ណោះ។ Lux ជាតម្លៃមធ្យមតាមវិធី Lumen មិនមែនជាការក្លែងធ្វើ photometric តាមចំណុច ឬការផ្ទៀងផ្ទាត់ភាពស្មើគ្នានៃពន្លឺទេ។</p>
@@ -1694,7 +1729,23 @@
                 <h4 class="text-sm font-bold text-slate-800" data-i18n="lighting_preview_visual_title">ទិដ្ឋភាពប្លង់បន្ទប់បែប 3D</h4>
                 <span id="lighting-preview-status" class="rounded-full px-2.5 py-1 text-[11px] font-bold"></span>
               </div>
-              <div id="lighting-preview-visual" class="overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2 sm:p-3"></div>
+              <div id="lighting-preview-3d-stage" class="lighting-3d-stage overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2 sm:p-3" data-i18n-aria-label="lighting_3d_drag_hint">
+                <div id="lighting-preview-visual" class="lighting-3d-viewport"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2">
+                <span class="text-[11px] text-slate-600" data-i18n="lighting_3d_drag_hint">អូសលើប្លង់ដើម្បីបង្វិល</span>
+                <div class="flex flex-wrap items-center gap-1">
+                  <button type="button" onclick="changeLighting3DView('modal', 'zoom-out')" data-i18n-aria-label="lighting_3d_zoom_out" class="rounded-lg p-2 text-slate-700 hover:bg-slate-200" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+                  <span id="lighting-preview-zoom-level" class="min-w-10 text-center font-mono text-[11px] text-blue-700">100%</span>
+                  <button type="button" onclick="changeLighting3DView('modal', 'zoom-in')" data-i18n-aria-label="lighting_3d_zoom_in" class="rounded-lg p-2 text-slate-700 hover:bg-slate-200" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+                  <button type="button" onclick="changeLighting3DView('modal', 'rotate-left')" data-i18n-aria-label="lighting_3d_rotate_left" class="rounded-lg p-2 text-slate-700 hover:bg-slate-200" aria-label="Rotate left"><i class="fa-solid fa-rotate-left"></i></button>
+                  <button type="button" onclick="changeLighting3DView('modal', 'rotate-right')" data-i18n-aria-label="lighting_3d_rotate_right" class="rounded-lg p-2 text-slate-700 hover:bg-slate-200" aria-label="Rotate right"><i class="fa-solid fa-rotate-right"></i></button>
+                  <button type="button" id="lighting-preview-auto-button" onclick="changeLighting3DView('modal', 'auto-rotate')" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-blue-700 hover:bg-blue-50">
+                    <i id="lighting-preview-auto-icon" class="fa-solid fa-play"></i><span id="lighting-preview-auto-label" data-i18n="lighting_3d_auto_rotate">បង្វិលស្វ័យប្រវត្តិ</span>
+                  </button>
+                  <button type="button" onclick="changeLighting3DView('modal', 'reset')" data-i18n-aria-label="lighting_3d_reset_view" class="rounded-lg p-2 text-slate-700 hover:bg-slate-200" aria-label="Reset view"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+                </div>
+              </div>
               <p id="lighting-preview-layout-caption" class="text-xs text-slate-500"></p>
             </div>
             <div class="space-y-3 lg:col-span-2">
@@ -2063,6 +2114,19 @@
       lighting_preview_meets_target: { km: 'ដល់គោលដៅ', en: 'Meets target' },
       lighting_preview_below_target: { km: 'ក្រោមគោលដៅ', en: 'Below target' },
       lighting_preview_note: { km: 'គំរូបង្ហាញការរៀបចំប៉ាន់ស្មានប៉ុណ្ណោះ។ Lux ជាតម្លៃមធ្យមតាមវិធី Lumen មិនមែនជាការក្លែងធ្វើ photometric តាមចំណុច ឬការផ្ទៀងផ្ទាត់ភាពស្មើគ្នានៃពន្លឺទេ។', en: 'This is an illustrative layout. Lux is the lumen-method average, not a point-by-point photometric simulation or a uniformity check.' },
+      lighting_3d_drag_hint: { km: 'អូសលើប្លង់ដើម្បីបង្វិល', en: 'Drag the layout to rotate' },
+      lighting_3d_zoom_out: { km: 'ពង្រួមប្លង់ 3D', en: 'Zoom out 3D layout' },
+      lighting_3d_zoom_in: { km: 'ពង្រីកប្លង់ 3D', en: 'Zoom in 3D layout' },
+      lighting_3d_rotate_left: { km: 'បង្វិលទៅឆ្វេង', en: 'Rotate left' },
+      lighting_3d_rotate_right: { km: 'បង្វិលទៅស្តាំ', en: 'Rotate right' },
+      lighting_3d_auto_rotate: { km: 'បង្វិលស្វ័យប្រវត្តិ', en: 'Auto-rotate' },
+      lighting_3d_stop_auto_rotate: { km: 'បញ្ឈប់ការបង្វិល', en: 'Stop auto-rotate' },
+      lighting_3d_reset_view: { km: 'កំណត់ទិដ្ឋភាពដើម', en: 'Reset 3D view' },
+      lighting_preview_svg_target: { km: 'គោលដៅ', en: 'Target' },
+      lighting_preview_svg_average: { km: 'មធ្យម', en: 'Average' },
+      lighting_preview_svg_per_lamp: { km: 'ក្នុងអំពូល', en: 'Per lamp' },
+      lighting_preview_svg_required: { km: 'ត្រូវការ', en: 'Required' },
+      lighting_preview_svg_installed: { km: 'បានដំឡើង', en: 'Installed' },
       lighting_length: { km: 'ប្រវែងបន្ទប់ (m)', en: 'Room Length (m)' },
       lighting_width: { km: 'ទទឹងបន្ទប់ (m)', en: 'Room Width (m)' },
       lighting_mounting: { km: 'កម្ពស់ពីផ្ទៃធ្វើការ Hm (m)', en: 'Mounting Height Above Workplane Hm (m)' },
@@ -2827,10 +2891,148 @@
       if (dialog.open) dialog.close();
     }
 
+    const lighting3DViewStates = {
+      inline: { zoom: 1, rotationX: 0, rotationY: 0, autoRotate: false, dragging: false, pointerId: null, lastX: 0, lastY: 0 },
+      modal: { zoom: 1, rotationX: 0, rotationY: 0, autoRotate: false, dragging: false, pointerId: null, lastX: 0, lastY: 0 }
+    };
+    let lighting3DRotationFrame = null;
+
+    function lighting3DViewElements(viewName) {
+      const prefix = viewName === 'inline' ? 'lighting-inline' : 'lighting-preview';
+      return {
+        stage: document.getElementById(`${prefix}-3d-stage`),
+        zoom: document.getElementById(`${prefix}-zoom-level`),
+        autoButton: document.getElementById(`${prefix}-auto-button`),
+        autoIcon: document.getElementById(`${prefix}-auto-icon`),
+        autoLabel: document.getElementById(`${prefix}-auto-label`)
+      };
+    }
+
+    function applyLighting3DView(viewName, updateControls = true) {
+      const state = lighting3DViewStates[viewName];
+      if (!state) return;
+      const elements = lighting3DViewElements(viewName);
+      const model = elements.stage.querySelector('.lighting-3d-model');
+      if (model) {
+        model.style.transform =
+          `rotateX(${state.rotationX}deg) rotateY(${state.rotationY}deg) scale(${state.zoom})`;
+        model.classList.toggle('is-interacting', state.dragging || state.autoRotate);
+      }
+      if (!updateControls) return;
+
+      elements.stage.setAttribute('aria-label', t('lighting_3d_drag_hint'));
+      elements.zoom.textContent = `${Math.round(state.zoom * 100)}%`;
+      elements.autoButton.setAttribute('aria-pressed', String(state.autoRotate));
+      elements.autoIcon.className = `fa-solid ${state.autoRotate ? 'fa-pause' : 'fa-play'}`;
+      elements.autoLabel.textContent = t(
+        state.autoRotate ? 'lighting_3d_stop_auto_rotate' : 'lighting_3d_auto_rotate'
+      );
+    }
+
+    function normalizeLighting3DRotation(degrees) {
+      return ((degrees + 180) % 360 + 360) % 360 - 180;
+    }
+
+    function initializeLighting3DView(viewName) {
+      const state = lighting3DViewStates[viewName];
+      const { stage } = lighting3DViewElements(viewName);
+
+      stage.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        state.dragging = true;
+        state.autoRotate = false;
+        state.pointerId = event.pointerId;
+        state.lastX = event.clientX;
+        state.lastY = event.clientY;
+        if (typeof stage.setPointerCapture === 'function') {
+          stage.setPointerCapture(event.pointerId);
+        }
+        applyLighting3DView(viewName);
+        event.preventDefault();
+      });
+
+      stage.addEventListener('pointermove', event => {
+        if (!state.dragging || event.pointerId !== state.pointerId) return;
+        state.rotationY = normalizeLighting3DRotation(
+          state.rotationY + (event.clientX - state.lastX) * 0.55
+        );
+        state.rotationX = Math.max(-55, Math.min(55,
+          state.rotationX - (event.clientY - state.lastY) * 0.45
+        ));
+        state.lastX = event.clientX;
+        state.lastY = event.clientY;
+        applyLighting3DView(viewName, false);
+        event.preventDefault();
+      });
+
+      const endDrag = event => {
+        if (!state.dragging || event.pointerId !== state.pointerId) return;
+        state.dragging = false;
+        state.pointerId = null;
+        if (typeof stage.hasPointerCapture === 'function' &&
+            stage.hasPointerCapture(event.pointerId)) {
+          stage.releasePointerCapture(event.pointerId);
+        }
+        applyLighting3DView(viewName);
+      };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      applyLighting3DView(viewName);
+    }
+
+    function animateLighting3DRotation() {
+      if (lighting3DRotationFrame !== null) return;
+      const animate = () => {
+        const rotatingViews = Object.entries(lighting3DViewStates)
+          .filter(([, state]) => state.autoRotate);
+        if (rotatingViews.length === 0) {
+          lighting3DRotationFrame = null;
+          return;
+        }
+        rotatingViews.forEach(([viewName, state]) => {
+          state.rotationY = (state.rotationY + 0.12) % 360;
+          applyLighting3DView(viewName, false);
+        });
+        lighting3DRotationFrame = requestAnimationFrame(animate);
+      };
+      lighting3DRotationFrame = requestAnimationFrame(animate);
+    }
+
+    function changeLighting3DView(viewName, action) {
+      const state = lighting3DViewStates[viewName];
+      if (!state) return;
+
+      if (action === 'zoom-in') {
+        state.zoom = Math.min(1.8, Number((state.zoom + 0.1).toFixed(2)));
+      } else if (action === 'zoom-out') {
+        state.zoom = Math.max(0.7, Number((state.zoom - 0.1).toFixed(2)));
+      } else if (action === 'rotate-left') {
+        state.autoRotate = false;
+        state.rotationY = normalizeLighting3DRotation(state.rotationY - 18);
+      } else if (action === 'rotate-right') {
+        state.autoRotate = false;
+        state.rotationY = normalizeLighting3DRotation(state.rotationY + 18);
+      } else if (action === 'auto-rotate') {
+        state.autoRotate = !state.autoRotate;
+      } else if (action === 'reset') {
+        state.zoom = 1;
+        state.rotationX = 0;
+        state.rotationY = 0;
+        state.autoRotate = false;
+      } else {
+        return;
+      }
+
+      applyLighting3DView(viewName);
+      if (state.autoRotate) animateLighting3DRotation();
+    }
+
     function buildLightingPreviewSvg(design, idPrefix) {
       const displayColumns = Math.min(design.layoutColumns, 8);
       const displayRows = Math.min(design.layoutRows, 8);
       const visibleCount = Math.min(design.selectedCount, displayColumns * displayRows, 64);
+      const installedLumens = design.selectedCount * design.luminaireLumens;
+      const beamColor = design.achievedLux >= design.targetLux ? '#34d399' : '#fbbf24';
       const fixtures = [];
       for (let index = 0; index < visibleCount; index += 1) {
         const row = Math.floor(index / displayColumns);
@@ -2841,9 +3043,9 @@
         const floorY = 245 - rowPosition * 65;
         const lightY = floorY - 58;
         fixtures.push(`
-          <path d="M ${floorX} ${lightY + 5} L ${floorX - 18} ${floorY} L ${floorX + 18} ${floorY} Z" fill="#67e8f9" opacity=".12"/>
-          <ellipse cx="${floorX}" cy="${floorY}" rx="16" ry="7" fill="#22d3ee" opacity=".2"/>
-          <line x1="${floorX}" y1="${lightY + 7}" x2="${floorX}" y2="${floorY - 2}" stroke="#a5f3fc" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>
+          <path d="M ${floorX} ${lightY + 5} L ${floorX - 18} ${floorY} L ${floorX + 18} ${floorY} Z" fill="${beamColor}" opacity=".16"/>
+          <ellipse cx="${floorX}" cy="${floorY}" rx="16" ry="7" fill="${beamColor}" opacity=".28"/>
+          <line x1="${floorX}" y1="${lightY + 7}" x2="${floorX}" y2="${floorY - 2}" stroke="${beamColor}" stroke-width="1" stroke-dasharray="3 3" opacity=".75"/>
           <rect x="${floorX - 7}" y="${lightY}" width="14" height="6" rx="2" fill="#fef08a" stroke="#f8fafc" stroke-width="1"/>
         `);
       }
@@ -2859,7 +3061,7 @@
       }
 
       const svg = `
-        <svg viewBox="0 0 700 320" class="block h-auto w-full" role="img">
+        <svg viewBox="0 0 700 320" class="lighting-3d-model block h-auto w-full select-none" role="img">
           <title>${t('lighting_preview_visual_title')}</title>
           <desc>${t('lighting_preview_note')}</desc>
           <defs>
@@ -2876,6 +3078,18 @@
           <g fill="none" stroke="#64748b" stroke-width="1" opacity=".55">${floorGrid.join('')}</g>
           <path d="M 210 95 L 590 95 L 500 160" fill="none" stroke="#94a3b8" stroke-width="2" opacity=".7"/>
           <g>${fixtures.join('')}</g>
+          <g>
+            <rect x="16" y="12" width="668" height="58" rx="10" fill="#0b1120" fill-opacity=".92" stroke="#38bdf8" stroke-opacity=".5"/>
+            <text x="30" y="36" fill="#e2e8f0" font-size="13" font-family="sans-serif">
+              ${t('lighting_preview_svg_target')} ${design.targetLux.toLocaleString()} lux
+              <tspan fill="${beamColor}"> · ${t('lighting_preview_svg_average')} ${design.achievedLux.toFixed(1)} lux</tspan>
+            </text>
+            <text x="30" y="57" fill="#bae6fd" font-size="11" font-family="sans-serif">
+              Φ ${t('lighting_preview_svg_per_lamp')} ${Math.round(design.luminaireLumens).toLocaleString()} lm
+              · ${t('lighting_preview_svg_required')} ${Math.round(design.requiredLumens).toLocaleString()} lm
+              · ${t('lighting_preview_svg_installed')} ${Math.round(installedLumens).toLocaleString()} lm
+            </text>
+          </g>
           <text x="132" y="286" fill="#cbd5e1" font-size="13" font-family="sans-serif">FLOOR / WORKPLANE</text>
         </svg>`;
 
@@ -2923,6 +3137,7 @@
 
       const { svg, visibleCount } = buildLightingPreviewSvg(design, 'lighting-inline');
       visual.innerHTML = svg;
+      applyLighting3DView('inline');
       const selectedArea = document.getElementById('ld-standard-area');
       const selectedRoom = selectedArea.options[selectedArea.selectedIndex]?.textContent || '';
       document.getElementById('lighting-inline-room-label').textContent =
@@ -2940,11 +3155,12 @@
       setLightingPreviewStatus(status, design, true);
     }
 
-    function renderLighting3DPreview(design = calculateLightingDesign()) {
+    function renderLighting3DPreview(design) {
       if (!design) return;
 
       const { svg, visibleCount } = buildLightingPreviewSvg(design, 'lighting-modal');
       document.getElementById('lighting-preview-visual').innerHTML = svg;
+      applyLighting3DView('modal');
       const selectedArea = document.getElementById('ld-standard-area');
       const selectedRoom = selectedArea.options[selectedArea.selectedIndex]?.textContent || '';
       document.getElementById('lighting-preview-room-label').textContent =
@@ -5001,6 +5217,12 @@
       document.getElementById('ld-add-standard').addEventListener('click', addLightingStandard);
       document.getElementById('lighting-3d-dialog').addEventListener('click', event => {
         if (event.target === event.currentTarget) closeLighting3DPreview();
+      });
+      initializeLighting3DView('inline');
+      initializeLighting3DView('modal');
+      document.getElementById('lighting-3d-dialog').addEventListener('close', () => {
+        lighting3DViewStates.modal.autoRotate = false;
+        applyLighting3DView('modal');
       });
       applyLightingStandardArea('office');
       setLanguage(currentLang);
