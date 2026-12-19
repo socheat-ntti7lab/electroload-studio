@@ -7,7 +7,7 @@ Electric4Load Studio is a Khmer/English electrical load, cable sizing, and break
 - Lighting design using the lumen method, with editable room illuminance presets, user-added room types saved in browser storage, automatic selected-quantity updates when lamp lumens change, and a live 3D layout preview with interactive zoom, rotation, and Lux/Lumen analysis
 - Load and current calculations
 - Panelboard demand active/reactive/apparent power (P/Q/S) calculations and dashboard
-- Cable and breaker sizing
+- Main cable profiles (Cu/Al and PVC/XLPE) and MCB/MCCB family selection, with breaker ratings checked against the existing IEC reference tables; insulation profile is informational and does not change the simplified ampacity values
 - Detailed cable-route choices and circuit-grouping factors; route variants reuse simplified conduit, tray/free-air, and direct-buried ampacity estimates, so verify final sizing against the actual installation and applicable cable/standard data
 - IEC cable family, insulation, and core-construction reference selection in the load calculator; the profile is saved/exported for reference and intentionally does not alter ampacity sizing
 - Voltage-drop checks
