@@ -67,6 +67,18 @@
     input[type="number"]::-webkit-outer-spin-button {
       opacity: 1;
     }
+    .lighting-preview-dialog {
+      width: min(96vw, 72rem);
+      max-width: none;
+      max-height: 92vh;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .lighting-preview-dialog::backdrop {
+      background: rgb(15 23 42 / 72%);
+      backdrop-filter: blur(3px);
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
@@ -1406,14 +1418,6 @@
               <label for="ld-standard-area" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_standard_area">ប្រភេទផ្ទៃ / ស្តង់ដារកម្រិតពន្លឺ</label>
               <select id="ld-standard-area" onchange="applyLightingStandardArea(this.value)"
                 class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                <option value="office">Office / ការិយាល័យ — 500 lux</option>
-                <option value="classroom">Classroom / ថ្នាក់រៀន — 300 lux</option>
-                <option value="corridor">Corridor / ផ្លូវដើរ — 100 lux</option>
-                <option value="workshop">Workshop / សិប្បកម្ម — 500 lux</option>
-                <option value="factory">Factory / រោងចក្រ — 300 lux</option>
-                <option value="retail">Retail / ហាងលក់ — 750 lux</option>
-                <option value="parking">Parking / ចំណត — 100 lux</option>
-                <option value="meeting">Meeting Room / បន្ទប់ប្រជុំ — 500 lux</option>
               </select>
             </div>
             <div>
@@ -1437,6 +1441,41 @@
                 <option value="street150" data-i18n="luminaire_street150">LED Streetlight 150W — 18000 lm</option>
                 <option value="custom" data-i18n="luminaire_custom">Custom — enter lamp wattage and lumens</option>
               </select>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3 space-y-3">
+            <div>
+              <h4 class="text-xs font-bold text-slate-800" data-i18n="lighting_standards_title">តារាងកម្រិតពន្លឺបន្ទប់</h4>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-500" data-i18n="lighting_standards_note">តម្លៃជាតម្លៃយោងប៉ាន់ស្មាន និងអាចកែប្រែបាន។ IEC 60364 មិនកំណត់កម្រិត lux តាមប្រភេទបន្ទប់ទេ; សូមផ្ទៀងផ្ទាត់តាម EN 12464-1 និងបទប្បញ្ញត្តិក្នុងតំបន់ដែលអនុវត្ត។</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_8rem_auto] gap-2">
+              <div>
+                <label for="ld-standard-name" class="block text-[11px] font-semibold text-slate-700 mb-1" data-i18n="lighting_room_type">ប្រភេទបន្ទប់</label>
+                <input type="text" id="ld-standard-name" maxlength="60" data-i18n-placeholder="lighting_room_type_placeholder" placeholder="ឧ. បណ្ណាល័យ / Library"
+                  class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="ld-standard-lux" class="block text-[11px] font-semibold text-slate-700 mb-1" data-i18n="lighting_target_lux_short">កម្រិតពន្លឺ (lux)</label>
+                <input type="number" id="ld-standard-lux" min="1" max="100000" step="1" value="300"
+                  class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </div>
+              <div class="flex items-end">
+                <button type="button" id="ld-add-standard" class="w-full inline-flex justify-center items-center gap-1 px-3 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+                  <i class="fa-solid fa-plus"></i><span data-i18n="lighting_add_standard">បន្ថែម</span>
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[28rem] text-xs text-left">
+                <thead class="text-[11px] text-slate-500 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 pr-2 font-semibold" data-i18n="lighting_room_type">ប្រភេទបន្ទប់</th>
+                    <th class="py-2 px-2 font-semibold" data-i18n="lighting_target_lux_short">កម្រិតពន្លឺ (lux)</th>
+                    <th class="py-2 pl-2 font-semibold" data-i18n="lighting_actions">សកម្មភាព</th>
+                  </tr>
+                </thead>
+                <tbody id="ld-standard-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
           <div id="ld-custom-luminaire-wrap" class="hidden">
@@ -1474,8 +1513,9 @@
           </div>
           <div>
             <label for="ld-lumens" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lighting_lumens">លំហូរពន្លឺក្នុងអំពូល Φ (lm)</label>
-            <input type="number" id="ld-lumens" value="3600" min="1" max="1000000" step="1" oninput="calculateLightingDesign()"
+            <input type="number" id="ld-lumens" value="3600" min="1" max="1000000" step="1" oninput="updateLightingQuantityFromLumens()"
               class="w-full font-mono text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-500" data-i18n="lighting_lumens_auto_quantity_note">ការកែតម្លៃ lumen នឹងធ្វើបច្ចុប្បន្នភាពចំនួនអំពូលដែលបានជ្រើសតាមចំនួនដែលបានណែនាំ។ អ្នកអាចកែចំនួនដែលបានជ្រើសដោយដៃបន្ទាប់ពីនោះ។</p>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -1534,12 +1574,62 @@
                 <strong id="ld-achieved-result" class="mt-1 block text-lg font-bold font-mono text-cyan-300">324.0 lux</strong>
               </div>
               <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
-                <div class="text-[11px] text-slate-400" data-i18n="lighting_layout">ប្លង់អំពូលប៉ាន់ស្មាន (អណ្ដែត × ជួរដេក)</div>
+                <div class="text-[11px] text-slate-400" data-i18n="lighting_layout">ប្លង់អំពូលប៉ាន់ស្មាន (ជួរឈរ × ជួរដេក)</div>
                 <strong id="ld-layout-result" class="mt-1 block text-lg font-bold font-mono text-white">3 × 3</strong>
               </div>
               <div class="rounded-xl bg-slate-850 border border-slate-700 p-3">
                 <div class="text-[11px] text-slate-400" data-i18n="lighting_total_power">អានុភាពសរុប</div>
                 <strong id="ld-power-result" class="mt-1 block text-lg font-bold font-mono text-amber-300">324 W</strong>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white shadow-lg">
+            <div class="flex flex-col gap-3 border-b border-white/10 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+              <div>
+                <h3 class="flex items-center gap-2 text-sm font-bold text-cyan-200">
+                  <i class="fa-solid fa-cube"></i>
+                  <span data-i18n="lighting_preview_inline_title">គំរូប្លង់អំពូល 3D ផ្ទាល់</span>
+                </h3>
+                <p id="lighting-inline-room-label" class="mt-1 text-[11px] text-slate-300"></p>
+              </div>
+              <button type="button" onclick="openLighting3DPreview()" aria-haspopup="dialog" aria-controls="lighting-3d-dialog"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-cyan-300">
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                <span data-i18n="lighting_preview_open">បើកគំរូប្លង់ 3D</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-5">
+              <div class="space-y-2 lg:col-span-3">
+                <div id="lighting-inline-3d-visual" class="overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2 sm:p-3">
+                  <div class="flex min-h-48 flex-col items-center justify-center gap-2 text-slate-400">
+                    <i class="fa-solid fa-cube text-2xl text-cyan-400"></i>
+                    <span class="text-xs" data-i18n="lighting_preview_waiting">បញ្ចូលទិន្នន័យ ដើម្បីបង្ហាញគំរូប្លង់ 3D</span>
+                  </div>
+                </div>
+                <p class="text-[11px] leading-relaxed text-slate-400" data-i18n="lighting_preview_note">គំរូបង្ហាញការរៀបចំប៉ាន់ស្មានប៉ុណ្ណោះ។ Lux ជាតម្លៃមធ្យមតាមវិធី Lumen មិនមែនជាការក្លែងធ្វើ photometric តាមចំណុច ឬការផ្ទៀងផ្ទាត់ភាពស្មើគ្នានៃពន្លឺទេ។</p>
+                <p id="lighting-inline-layout-caption" class="text-[11px] leading-relaxed text-slate-400"></p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 lg:col-span-2">
+                <div class="rounded-xl border border-blue-300/10 bg-blue-400/10 p-3">
+                  <div class="text-[11px] text-blue-200" data-i18n="lighting_preview_target_label">កម្រិតពន្លឺគោលដៅ</div>
+                  <strong id="lighting-inline-target" class="mt-1 block font-mono text-lg text-white">—</strong>
+                </div>
+                <div class="rounded-xl border border-cyan-300/10 bg-cyan-400/10 p-3">
+                  <div class="text-[11px] text-cyan-200" data-i18n="lighting_preview_achieved_label">កម្រិតពន្លឺមធ្យមដែលបាន</div>
+                  <strong id="lighting-inline-achieved" class="mt-1 block font-mono text-lg text-white">—</strong>
+                </div>
+                <div class="rounded-xl border border-amber-300/10 bg-amber-400/10 p-3">
+                  <div class="text-[11px] text-amber-200" data-i18n="lighting_preview_required_flux_label">លំហូរពន្លឺសរុបត្រូវការ</div>
+                  <strong id="lighting-inline-required-flux" class="mt-1 block font-mono text-lg text-white">—</strong>
+                </div>
+                <div class="rounded-xl border border-emerald-300/10 bg-emerald-400/10 p-3">
+                  <div class="text-[11px] text-emerald-200" data-i18n="lighting_preview_installed_flux_label">លំហូរពន្លឺសរុបពីអំពូល</div>
+                  <strong id="lighting-inline-installed-flux" class="mt-1 block font-mono text-lg text-white">—</strong>
+                </div>
+                <div class="col-span-2 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs">
+                  <span data-i18n="lighting_preview_status_label">ការប្រៀបធៀបកម្រិតពន្លឺ</span>
+                  <span id="lighting-inline-status" class="rounded-full px-2.5 py-1 text-[11px] font-bold"></span>
+                </div>
               </div>
             </div>
           </div>
@@ -1585,6 +1675,61 @@
           UF ត្រូវយកពីតារាង photometric របស់ក្រុមហ៊ុនផលិត ដោយផ្អែកលើ K និងពណ៌ឆ្លុះបន្ទប់។ MF អាស្រ័យលើធូលី អាយុកាល និងកាលវិភាគថែទាំ។ វិធីនេះគណនាកម្រិតពន្លឺមធ្យមប៉ុណ្ណោះ មិនផ្ទៀងផ្ទាត់ uniformity, glare, emergency lighting ឬបទប្បញ្ញត្តិក្នុងតំបន់ទេ។
         </p>
       </div>
+
+      <dialog id="lighting-3d-dialog" class="lighting-preview-dialog rounded-2xl shadow-2xl">
+        <div class="max-h-[92vh] overflow-y-auto rounded-2xl bg-white">
+          <header class="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-900 px-5 py-4 text-white sm:px-6">
+            <div>
+              <h3 class="text-base font-bold text-cyan-300" data-i18n="lighting_preview_title">គំរូប្លង់អំពូល 3D និងការវិភាគ</h3>
+              <p id="lighting-preview-room-label" class="mt-1 text-xs text-slate-300"></p>
+            </div>
+            <button type="button" onclick="closeLighting3DPreview()" aria-label="Close preview"
+              class="shrink-0 rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white" data-i18n-aria-label="lighting_preview_close">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </header>
+          <div class="grid grid-cols-1 gap-5 p-4 sm:p-6 lg:grid-cols-5">
+            <div class="space-y-3 lg:col-span-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-slate-800" data-i18n="lighting_preview_visual_title">ទិដ្ឋភាពប្លង់បន្ទប់បែប 3D</h4>
+                <span id="lighting-preview-status" class="rounded-full px-2.5 py-1 text-[11px] font-bold"></span>
+              </div>
+              <div id="lighting-preview-visual" class="overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2 sm:p-3"></div>
+              <p id="lighting-preview-layout-caption" class="text-xs text-slate-500"></p>
+            </div>
+            <div class="space-y-3 lg:col-span-2">
+              <h4 class="text-sm font-bold text-slate-800" data-i18n="lighting_preview_analysis_title">ការវិភាគ Lux និង Lumen</h4>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <div class="text-[11px] text-slate-500" data-i18n="lighting_preview_fixture_label">ចំនួនអំពូល</div>
+                  <strong id="lighting-preview-fixtures" class="mt-1 block font-mono text-lg text-slate-900"></strong>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <div class="text-[11px] text-slate-500" data-i18n="lighting_preview_luminaire_label">លំហូរពន្លឺក្នុងអំពូល</div>
+                  <strong id="lighting-preview-luminaire-lumens" class="mt-1 block font-mono text-lg text-slate-900"></strong>
+                </div>
+                <div class="rounded-xl border border-blue-100 bg-blue-50 p-3">
+                  <div class="text-[11px] text-blue-700" data-i18n="lighting_preview_target_label">កម្រិតពន្លឺគោលដៅ</div>
+                  <strong id="lighting-preview-target" class="mt-1 block font-mono text-lg text-blue-900"></strong>
+                </div>
+                <div class="rounded-xl border border-cyan-100 bg-cyan-50 p-3">
+                  <div class="text-[11px] text-cyan-700" data-i18n="lighting_preview_achieved_label">កម្រិតពន្លឺមធ្យមដែលបាន</div>
+                  <strong id="lighting-preview-achieved" class="mt-1 block font-mono text-lg text-cyan-900"></strong>
+                </div>
+                <div class="rounded-xl border border-amber-100 bg-amber-50 p-3">
+                  <div class="text-[11px] text-amber-700" data-i18n="lighting_preview_required_flux_label">លំហូរពន្លឺសរុបត្រូវការ</div>
+                  <strong id="lighting-preview-required-flux" class="mt-1 block font-mono text-lg text-amber-900"></strong>
+                </div>
+                <div class="rounded-xl border border-emerald-100 bg-emerald-50 p-3">
+                  <div class="text-[11px] text-emerald-700" data-i18n="lighting_preview_installed_flux_label">លំហូរពន្លឺសរុបពីអំពូល</div>
+                  <strong id="lighting-preview-installed-flux" class="mt-1 block font-mono text-lg text-emerald-900"></strong>
+                </div>
+              </div>
+              <p class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600" data-i18n="lighting_preview_note">គំរូបង្ហាញការរៀបចំប៉ាន់ស្មានប៉ុណ្ណោះ។ Lux ជាតម្លៃមធ្យមតាមវិធី Lumen មិនមែនជាការក្លែងធ្វើ photometric តាមចំណុច ឬការផ្ទៀងផ្ទាត់ភាពស្មើគ្នានៃពន្លឺទេ។</p>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <!-- ===================================================================== -->
@@ -1864,6 +2009,20 @@
       lighting_desc: { km: 'គណនាចំនួនអំពូលតាមវិធីសាស្ត្រលំហូរពន្លឺ និងបង្ហាញជំហានគណនា។', en: 'Estimate luminaire quantity with the lumen method and review each calculation step.' },
       lighting_inputs_title: { km: 'ទិន្នន័យបញ្ចូលសម្រាប់បន្ទប់', en: 'Room Design Inputs' },
       lighting_standard_area: { km: 'ប្រភេទផ្ទៃ / ស្តង់ដារកម្រិតពន្លឺ', en: 'Area Type / Illuminance Standard' },
+      lighting_standards_title: { km: 'តារាងកម្រិតពន្លឺបន្ទប់', en: 'Room Illuminance Reference Table' },
+      lighting_standards_note: { km: 'តម្លៃជាតម្លៃយោងប៉ាន់ស្មាន និងអាចកែប្រែបាន។ IEC 60364 មិនកំណត់កម្រិត lux តាមប្រភេទបន្ទប់ទេ; សូមផ្ទៀងផ្ទាត់តាម EN 12464-1 និងបទប្បញ្ញត្តិក្នុងតំបន់ដែលអនុវត្ត។', en: 'Values are indicative references and can be customized. IEC 60364 does not specify room-type illuminance levels; verify requirements against EN 12464-1 and applicable local regulations.' },
+      lighting_room_type: { km: 'ប្រភេទបន្ទប់', en: 'Room type' },
+      lighting_room_type_placeholder: { km: 'ឧ. បណ្ណាល័យ / Library', en: 'e.g. Library' },
+      lighting_target_lux_short: { km: 'កម្រិតពន្លឺ (lux)', en: 'Illuminance (lux)' },
+      lighting_actions: { km: 'សកម្មភាព', en: 'Actions' },
+      lighting_add_standard: { km: 'បន្ថែម', en: 'Add' },
+      lighting_save_standard: { km: 'រក្សាទុក', en: 'Save' },
+      lighting_reset_standard: { km: 'កំណត់ដើម', en: 'Reset' },
+      lighting_delete_standard: { km: 'លុប', en: 'Delete' },
+      lighting_standard_name_required: { km: 'សូមបញ្ចូលប្រភេទបន្ទប់។', en: 'Enter a room type.' },
+      lighting_standard_lux_invalid: { km: 'កម្រិតពន្លឺត្រូវជាចំនួនគត់ពី 1 ដល់ 100000 lux។', en: 'Illuminance must be a whole number from 1 to 100000 lux.' },
+      lighting_standards_storage_error: { km: 'មិនអាចរក្សាទុកតារាងកម្រិតពន្លឺក្នុងកម្មវិធីរុករកបានទេ។', en: 'Unable to save the room illuminance table in browser storage.' },
+      lighting_standards_load_error: { km: 'ទិន្នន័យតារាងកម្រិតពន្លឺមិនត្រឹមត្រូវ។ បានផ្ទុកតម្លៃដើមវិញ។', en: 'Saved room illuminance data is invalid. Default values have been restored.' },
       lighting_luminaire_type: { km: 'ប្រភេទអំពូល / Luminaire', en: 'Luminaire / Lamp Type' },
       lighting_catalog_name: { km: 'ឈ្មោះកាតាឡុក / ម៉ូដែលអំពូល', en: 'Lamp Catalog Name / Model' },
       lighting_catalog_placeholder: { km: 'ឧ. ម៉ាក និងលេខម៉ូដែល', en: 'e.g. manufacturer and model number' },
@@ -1886,11 +2045,30 @@
       luminaire_custom: { km: 'កំណត់ផ្ទាល់ខ្លួន — បញ្ចូល W និង lm', en: 'Custom — enter lamp wattage and lumens' },
       lighting_wattage: { km: 'អានុភាពលើអំពូល (W)', en: 'Lamp Power (W)' },
       lighting_selected_count: { km: 'ចំនួនអំពូលដែលជ្រើសរើស', en: 'Selected Lamp Quantity' },
+      lighting_preview_open: { km: 'បើកគំរូប្លង់ 3D', en: 'Open 3D Layout Preview' },
+      lighting_preview_inline_title: { km: 'គំរូប្លង់អំពូល 3D ផ្ទាល់', en: 'Live 3D Lighting Layout' },
+      lighting_preview_waiting: { km: 'បញ្ចូលទិន្នន័យ ដើម្បីបង្ហាញគំរូប្លង់ 3D', en: 'Enter valid inputs to display the 3D layout' },
+      lighting_preview_status_label: { km: 'ការប្រៀបធៀបកម្រិតពន្លឺ', en: 'Illuminance check' },
+      lighting_preview_title: { km: 'គំរូប្លង់អំពូល 3D និងការវិភាគ', en: '3D Lighting Layout & Analysis' },
+      lighting_preview_close: { km: 'បិទគំរូប្លង់', en: 'Close preview' },
+      lighting_preview_visual_title: { km: 'ទិដ្ឋភាពប្លង់បន្ទប់បែប 3D', en: '3D Room Layout View' },
+      lighting_preview_analysis_title: { km: 'ការវិភាគ Lux និង Lumen', en: 'Lux & Lumen Analysis' },
+      lighting_preview_fixture_label: { km: 'ចំនួនអំពូល', en: 'Selected luminaires' },
+      lighting_preview_luminaire_label: { km: 'លំហូរពន្លឺក្នុងអំពូល', en: 'Lumens per luminaire' },
+      lighting_preview_target_label: { km: 'កម្រិតពន្លឺគោលដៅ', en: 'Target illuminance' },
+      lighting_preview_achieved_label: { km: 'កម្រិតពន្លឺមធ្យមដែលបាន', en: 'Achieved average illuminance' },
+      lighting_preview_required_flux_label: { km: 'លំហូរពន្លឺសរុបត្រូវការ', en: 'Total required luminous flux' },
+      lighting_preview_installed_flux_label: { km: 'លំហូរពន្លឺសរុបពីអំពូល', en: 'Total luminaire output' },
+      lighting_preview_layout_caption: { km: 'បង្ហាញអំពូល {shown} ក្នុងចំណោម {total}; ប្លង់ {columns} ជួរឈរ × {rows} ជួរដេក។', en: 'Showing {shown} of {total} luminaires; layout {columns} columns × {rows} rows.' },
+      lighting_preview_meets_target: { km: 'ដល់គោលដៅ', en: 'Meets target' },
+      lighting_preview_below_target: { km: 'ក្រោមគោលដៅ', en: 'Below target' },
+      lighting_preview_note: { km: 'គំរូបង្ហាញការរៀបចំប៉ាន់ស្មានប៉ុណ្ណោះ។ Lux ជាតម្លៃមធ្យមតាមវិធី Lumen មិនមែនជាការក្លែងធ្វើ photometric តាមចំណុច ឬការផ្ទៀងផ្ទាត់ភាពស្មើគ្នានៃពន្លឺទេ។', en: 'This is an illustrative layout. Lux is the lumen-method average, not a point-by-point photometric simulation or a uniformity check.' },
       lighting_length: { km: 'ប្រវែងបន្ទប់ (m)', en: 'Room Length (m)' },
       lighting_width: { km: 'ទទឹងបន្ទប់ (m)', en: 'Room Width (m)' },
       lighting_mounting: { km: 'កម្ពស់ពីផ្ទៃធ្វើការ Hm (m)', en: 'Mounting Height Above Workplane Hm (m)' },
       lighting_target: { km: 'កម្រិតពន្លឺគោលដៅ E (lux)', en: 'Target Illuminance E (lux)' },
       lighting_lumens: { km: 'លំហូរពន្លឺក្នុងអំពូល Φ (lm)', en: 'Luminaire Flux Φ (lm)' },
+      lighting_lumens_auto_quantity_note: { km: 'ការកែតម្លៃ lumen នឹងធ្វើបច្ចុប្បន្នភាពចំនួនអំពូលដែលបានជ្រើសតាមចំនួនដែលបានណែនាំ។ អ្នកអាចកែចំនួនដែលបានជ្រើសដោយដៃបន្ទាប់ពីនោះ។', en: 'Changing the lumen value updates the selected quantity to the recommended count. You can manually adjust the selected quantity afterward.' },
       lighting_uf: { km: 'មេគុណប្រើប្រាស់ UF', en: 'Utilization Factor UF' },
       lighting_mf: { km: 'មេគុណថែទាំ MF', en: 'Maintenance Factor MF' },
       lighting_results_title: { km: 'លទ្ធផលគណនាប្រព័ន្ធបំភ្លឺ', en: 'Lighting Design Results' },
@@ -1899,7 +2077,7 @@
       lighting_required_lumens: { km: 'លំហូរពន្លឺត្រូវការ', en: 'Required Luminous Flux' },
       lighting_required_count: { km: 'ចំនួនអំពូលត្រូវការ', en: 'Required Quantity' },
       lighting_fixture_count: { km: 'ចំនួនអំពូលដែលជ្រើសរើស', en: 'Selected Lamp Quantity' },
-      lighting_layout: { km: 'ប្លង់អំពូលប៉ាន់ស្មាន (អណ្ដែត × ជួរដេក)', en: 'Estimated Lamp Layout (Columns × Rows)' },
+      lighting_layout: { km: 'ប្លង់អំពូលប៉ាន់ស្មាន (ជួរឈរ × ជួរដេក)', en: 'Estimated Lamp Layout (Columns × Rows)' },
       lighting_total_power: { km: 'អានុភាពសរុប', en: 'Total Lamp Power' },
       lighting_achieved: { km: 'កម្រិតពន្លឺមធ្យមដែលបាន', en: 'Achieved Average Illuminance' },
       lighting_steps_title: { km: 'ការគណនាជាជំហាន', en: 'Step-by-Step Calculation' },
@@ -2142,10 +2320,14 @@
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
       });
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
+      });
 
       renderLoadTable();
       recalculatePanel();
       runStandaloneSizing();
+      renderLightingStandards();
       calculateLightingDesign();
     }
 
@@ -2247,16 +2429,19 @@
       };
     }
 
-    const LIGHTING_STANDARDS = {
-      office: { lux: 500, length: 8, width: 6 },
-      classroom: { lux: 300, length: 8, width: 6 },
-      corridor: { lux: 100, length: 10, width: 2 },
-      workshop: { lux: 500, length: 12, width: 8 },
-      factory: { lux: 300, length: 20, width: 12 },
-      retail: { lux: 750, length: 10, width: 8 },
-      parking: { lux: 100, length: 20, width: 12 },
-      meeting: { lux: 500, length: 6, width: 4 }
-    };
+    const LIGHTING_STANDARD_STORAGE_KEY = 'electroload_lighting_standards_v1';
+    const DEFAULT_LIGHTING_STANDARDS = [
+      { id: 'office', name: 'Office / ការិយាល័យ', lux: 500, length: 8, width: 6 },
+      { id: 'classroom', name: 'Classroom / ថ្នាក់រៀន', lux: 300, length: 8, width: 6 },
+      { id: 'corridor', name: 'Corridor / ផ្លូវដើរ', lux: 100, length: 10, width: 2 },
+      { id: 'workshop', name: 'Workshop / សិប្បកម្ម', lux: 500, length: 12, width: 8 },
+      { id: 'factory', name: 'Factory / រោងចក្រ', lux: 300, length: 20, width: 12 },
+      { id: 'retail', name: 'Retail / ហាងលក់', lux: 750, length: 10, width: 8 },
+      { id: 'parking', name: 'Parking / ចំណត', lux: 100, length: 20, width: 12 },
+      { id: 'meeting', name: 'Meeting Room / បន្ទប់ប្រជុំ', lux: 500, length: 6, width: 4 }
+    ];
+    let lightingStandards = DEFAULT_LIGHTING_STANDARDS.map(standard => ({ ...standard }));
+    let lightingStandardIdCounter = 0;
 
     const LIGHTING_LUMINAIRES = {
       panel36: { lumens: 3600, wattage: 36 },
@@ -2276,8 +2461,237 @@
       street150: { lumens: 18000, wattage: 150 }
     };
 
+    function loadLightingStandards() {
+      let serialized;
+      try {
+        serialized = localStorage.getItem(LIGHTING_STANDARD_STORAGE_KEY);
+      } catch (error) {
+        console.error('Unable to read room illuminance standards:', error);
+        showToast(t('lighting_standards_storage_error'), 'error');
+        return;
+      }
+
+      if (!serialized) return;
+
+      try {
+        const saved = JSON.parse(serialized);
+        const seenIds = new Set();
+        const isValid = Array.isArray(saved) && saved.length > 0 && saved.every(standard => {
+          if (!standard || typeof standard.id !== 'string' ||
+              !/^[a-z0-9-]+$/.test(standard.id) || seenIds.has(standard.id) ||
+              typeof standard.name !== 'string' || !standard.name.trim() ||
+              standard.name.trim().length > 60 || !Number.isInteger(standard.lux) ||
+              standard.lux < 1 || standard.lux > 100000 ||
+              !Number.isFinite(standard.length) || standard.length < 0.1 || standard.length > 1000 ||
+              !Number.isFinite(standard.width) || standard.width < 0.1 || standard.width > 1000) {
+            return false;
+          }
+          seenIds.add(standard.id);
+          return true;
+        }) && DEFAULT_LIGHTING_STANDARDS.every(standard => seenIds.has(standard.id));
+
+        if (!isValid) throw new Error('Invalid saved room illuminance standards');
+        lightingStandards = saved.map(standard => ({
+          id: standard.id,
+          name: standard.name.trim(),
+          lux: standard.lux,
+          length: standard.length,
+          width: standard.width
+        }));
+      } catch (error) {
+        console.error('Unable to parse room illuminance standards:', error);
+        lightingStandards = DEFAULT_LIGHTING_STANDARDS.map(standard => ({ ...standard }));
+        showToast(t('lighting_standards_load_error'), 'warning');
+      }
+    }
+
+    function persistLightingStandards() {
+      try {
+        localStorage.setItem(LIGHTING_STANDARD_STORAGE_KEY, JSON.stringify(lightingStandards));
+        return true;
+      } catch (error) {
+        console.error('Unable to save room illuminance standards:', error);
+        showToast(t('lighting_standards_storage_error'), 'error');
+        return false;
+      }
+    }
+
+    function renderLightingStandards() {
+      const select = document.getElementById('ld-standard-area');
+      const selectedId = lightingStandards.some(standard => standard.id === select.value)
+        ? select.value
+        : 'office';
+      select.replaceChildren();
+
+      lightingStandards.forEach(standard => {
+        const option = document.createElement('option');
+        option.value = standard.id;
+        option.textContent = `${standard.name} — ${standard.lux} lux`;
+        select.appendChild(option);
+      });
+      select.value = selectedId;
+
+      const tbody = document.getElementById('ld-standard-table-body');
+      tbody.replaceChildren();
+      lightingStandards.forEach(standard => {
+        const row = document.createElement('tr');
+        row.dataset.standardId = standard.id;
+
+        const nameCell = document.createElement('td');
+        nameCell.className = 'py-2 pr-2';
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.maxLength = 60;
+        nameInput.value = standard.name;
+        nameInput.setAttribute('aria-label', t('lighting_room_type'));
+        nameInput.className = 'w-full min-w-36 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none';
+        nameCell.appendChild(nameInput);
+
+        const luxCell = document.createElement('td');
+        luxCell.className = 'py-2 px-2';
+        const luxInput = document.createElement('input');
+        luxInput.type = 'number';
+        luxInput.min = '1';
+        luxInput.max = '100000';
+        luxInput.step = '1';
+        luxInput.value = standard.lux;
+        luxInput.setAttribute('aria-label', t('lighting_target_lux_short'));
+        luxInput.className = 'w-24 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none';
+        luxCell.appendChild(luxInput);
+
+        const actionsCell = document.createElement('td');
+        actionsCell.className = 'py-2 pl-2';
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1.5';
+
+        const saveButton = document.createElement('button');
+        saveButton.type = 'button';
+        saveButton.className = 'px-2 py-1.5 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white whitespace-nowrap';
+        saveButton.textContent = t('lighting_save_standard');
+        saveButton.addEventListener('click', () => saveLightingStandard(standard.id, row));
+        actions.appendChild(saveButton);
+
+        if (DEFAULT_LIGHTING_STANDARDS.some(defaultStandard => defaultStandard.id === standard.id)) {
+          const resetButton = document.createElement('button');
+          resetButton.type = 'button';
+          resetButton.className = 'px-2 py-1.5 rounded-lg text-[11px] font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 whitespace-nowrap';
+          resetButton.textContent = t('lighting_reset_standard');
+          resetButton.addEventListener('click', () => resetLightingStandard(standard.id));
+          actions.appendChild(resetButton);
+        } else {
+          const deleteButton = document.createElement('button');
+          deleteButton.type = 'button';
+          deleteButton.className = 'px-2 py-1.5 rounded-lg text-[11px] font-bold bg-rose-100 hover:bg-rose-200 text-rose-700 whitespace-nowrap';
+          deleteButton.textContent = t('lighting_delete_standard');
+          deleteButton.addEventListener('click', () => deleteLightingStandard(standard.id));
+          actions.appendChild(deleteButton);
+        }
+
+        actionsCell.appendChild(actions);
+        row.append(nameCell, luxCell, actionsCell);
+        tbody.appendChild(row);
+      });
+    }
+
+    function saveLightingStandard(id, row) {
+      const name = row.querySelector('td:first-child input').value.trim();
+      const lux = Number(row.querySelector('td:nth-child(2) input').value);
+      if (!name) {
+        showToast(t('lighting_standard_name_required'), 'warning');
+        return;
+      }
+      if (!Number.isInteger(lux) || lux < 1 || lux > 100000) {
+        showToast(t('lighting_standard_lux_invalid'), 'warning');
+        return;
+      }
+
+      const index = lightingStandards.findIndex(standard => standard.id === id);
+      if (index < 0) return;
+      const previous = lightingStandards[index];
+      lightingStandards[index] = { ...previous, name, lux };
+      if (!persistLightingStandards()) {
+        lightingStandards[index] = previous;
+        renderLightingStandards();
+        return;
+      }
+
+      renderLightingStandards();
+      if (document.getElementById('ld-standard-area').value === id) {
+        document.getElementById('ld-target-lux').value = lux;
+        calculateLightingDesign();
+      }
+    }
+
+    function resetLightingStandard(id) {
+      const original = DEFAULT_LIGHTING_STANDARDS.find(standard => standard.id === id);
+      const index = lightingStandards.findIndex(standard => standard.id === id);
+      if (!original || index < 0) return;
+      const previous = lightingStandards[index];
+      lightingStandards[index] = { ...original };
+      if (!persistLightingStandards()) {
+        lightingStandards[index] = previous;
+        renderLightingStandards();
+        return;
+      }
+      renderLightingStandards();
+      if (document.getElementById('ld-standard-area').value === id) {
+        applyLightingStandardArea(id);
+      }
+    }
+
+    function addLightingStandard() {
+      const name = document.getElementById('ld-standard-name').value.trim();
+      const lux = Number(document.getElementById('ld-standard-lux').value);
+      if (!name) {
+        showToast(t('lighting_standard_name_required'), 'warning');
+        return;
+      }
+      if (!Number.isInteger(lux) || lux < 1 || lux > 100000) {
+        showToast(t('lighting_standard_lux_invalid'), 'warning');
+        return;
+      }
+
+      let id;
+      do {
+        lightingStandardIdCounter += 1;
+        id = `custom-${Date.now().toString(36)}-${lightingStandardIdCounter.toString(36)}`;
+      } while (lightingStandards.some(standard => standard.id === id));
+      const standard = { id, name, lux, length: 8, width: 6 };
+      lightingStandards.push(standard);
+      if (!persistLightingStandards()) {
+        lightingStandards.pop();
+        return;
+      }
+
+      document.getElementById('ld-standard-name').value = '';
+      document.getElementById('ld-standard-lux').value = '300';
+      renderLightingStandards();
+      document.getElementById('ld-standard-area').value = id;
+      applyLightingStandardArea(id);
+    }
+
+    function deleteLightingStandard(id) {
+      if (DEFAULT_LIGHTING_STANDARDS.some(standard => standard.id === id)) return;
+      const index = lightingStandards.findIndex(standard => standard.id === id);
+      if (index < 0) return;
+      const [removed] = lightingStandards.splice(index, 1);
+      if (!persistLightingStandards()) {
+        lightingStandards.splice(index, 0, removed);
+        renderLightingStandards();
+        return;
+      }
+
+      const select = document.getElementById('ld-standard-area');
+      const wasSelected = select.value === id;
+      renderLightingStandards();
+      if (wasSelected) {
+        select.value = 'office';
+        applyLightingStandardArea('office');
+      }
+    }
+
     function applyLightingStandardArea(areaType) {
-      const preset = LIGHTING_STANDARDS[areaType];
+      const preset = lightingStandards.find(standard => standard.id === areaType);
       if (!preset) return;
       document.getElementById('ld-target-lux').value = preset.lux;
       document.getElementById('ld-length').value = preset.length;
@@ -2288,12 +2702,23 @@
       calculateLightingDesign();
     }
 
+    function updateLightingQuantityFromLumens() {
+      calculateLightingDesign();
+      const recommendedCount = Number(document.getElementById('ld-recommended-result').textContent);
+      const selectedCount = document.getElementById('ld-selected-count');
+      if (!Number.isInteger(recommendedCount) || recommendedCount < 1 ||
+          recommendedCount > Number(selectedCount.max)) return;
+
+      selectedCount.value = recommendedCount;
+      calculateLightingDesign();
+    }
+
     function applyLightingLuminaire(luminaireType) {
       const preset = LIGHTING_LUMINAIRES[luminaireType];
       const custom = luminaireType === 'custom';
       document.getElementById('ld-custom-luminaire-wrap').classList.toggle('hidden', !custom);
       if (!preset) {
-        if (custom) calculateLightingDesign();
+        if (custom) updateLightingQuantityFromLumens();
         return;
       }
       document.getElementById('ld-lumens').value = preset.lumens;
@@ -2334,6 +2759,7 @@
         error.classList.remove('hidden');
         results.forEach(([id, value]) => { document.getElementById(id).textContent = value; });
         document.getElementById('ld-steps').replaceChildren();
+        renderLightingInlinePreview(null);
         return;
       }
 
@@ -2366,6 +2792,178 @@
       document.getElementById('ld-steps').innerHTML = steps.map(([label, formula]) =>
         `<div class="rounded-lg bg-slate-50 border border-slate-100 p-2.5"><strong>${label}</strong> <span class="font-mono text-blue-700">${formula}</span></div>`
       ).join('');
+
+      const design = {
+        length,
+        width,
+        area,
+        targetLux,
+        luminaireLumens,
+        uf,
+        mf,
+        selectedCount,
+        requiredLumens,
+        recommendedCount,
+        achievedLux,
+        layoutColumns,
+        layoutRows
+      };
+      renderLightingInlinePreview(design);
+      if (document.getElementById('lighting-3d-dialog').open) {
+        renderLighting3DPreview(design);
+      }
+      return design;
+    }
+
+    function openLighting3DPreview() {
+      const design = calculateLightingDesign();
+      if (!design) return;
+      renderLighting3DPreview(design);
+      document.getElementById('lighting-3d-dialog').showModal();
+    }
+
+    function closeLighting3DPreview() {
+      const dialog = document.getElementById('lighting-3d-dialog');
+      if (dialog.open) dialog.close();
+    }
+
+    function buildLightingPreviewSvg(design, idPrefix) {
+      const displayColumns = Math.min(design.layoutColumns, 8);
+      const displayRows = Math.min(design.layoutRows, 8);
+      const visibleCount = Math.min(design.selectedCount, displayColumns * displayRows, 64);
+      const fixtures = [];
+      for (let index = 0; index < visibleCount; index += 1) {
+        const row = Math.floor(index / displayColumns);
+        const column = index % displayColumns;
+        const columnPosition = (column + 0.5) / displayColumns;
+        const rowPosition = (row + 0.5) / displayRows;
+        const floorX = 120 + columnPosition * 380 + rowPosition * 90;
+        const floorY = 245 - rowPosition * 65;
+        const lightY = floorY - 58;
+        fixtures.push(`
+          <path d="M ${floorX} ${lightY + 5} L ${floorX - 18} ${floorY} L ${floorX + 18} ${floorY} Z" fill="#67e8f9" opacity=".12"/>
+          <ellipse cx="${floorX}" cy="${floorY}" rx="16" ry="7" fill="#22d3ee" opacity=".2"/>
+          <line x1="${floorX}" y1="${lightY + 7}" x2="${floorX}" y2="${floorY - 2}" stroke="#a5f3fc" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>
+          <rect x="${floorX - 7}" y="${lightY}" width="14" height="6" rx="2" fill="#fef08a" stroke="#f8fafc" stroke-width="1"/>
+        `);
+      }
+
+      const floorGrid = [];
+      for (let index = 1; index < 5; index += 1) {
+        const position = index / 5;
+        const frontX = 120 + position * 380;
+        const backX = 210 + position * 380;
+        const lineY = 245 - position * 65;
+        floorGrid.push(`<path d="M ${frontX} 245 L ${backX} 180" />`);
+        floorGrid.push(`<path d="M ${120 + position * 90} ${lineY} L ${500 + position * 90} ${lineY}" />`);
+      }
+
+      const svg = `
+        <svg viewBox="0 0 700 320" class="block h-auto w-full" role="img">
+          <title>${t('lighting_preview_visual_title')}</title>
+          <desc>${t('lighting_preview_note')}</desc>
+          <defs>
+            <linearGradient id="${idPrefix}-back-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#172554"/>
+            </linearGradient>
+            <linearGradient id="${idPrefix}-floor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <polygon points="210,180 590,180 590,95 210,95" fill="url(#${idPrefix}-back-wall)" stroke="#64748b" stroke-width="2"/>
+          <polygon points="500,245 590,180 590,95 500,160" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <polygon points="120,245 500,245 590,180 210,180" fill="url(#${idPrefix}-floor)" stroke="#94a3b8" stroke-width="2"/>
+          <g fill="none" stroke="#64748b" stroke-width="1" opacity=".55">${floorGrid.join('')}</g>
+          <path d="M 210 95 L 590 95 L 500 160" fill="none" stroke="#94a3b8" stroke-width="2" opacity=".7"/>
+          <g>${fixtures.join('')}</g>
+          <text x="132" y="286" fill="#cbd5e1" font-size="13" font-family="sans-serif">FLOOR / WORKPLANE</text>
+        </svg>`;
+
+      return { svg, visibleCount };
+    }
+
+    function formatLightingPreviewCaption(design, visibleCount) {
+      return t('lighting_preview_layout_caption')
+        .replace('{shown}', visibleCount.toLocaleString())
+        .replace('{total}', design.selectedCount.toLocaleString())
+        .replace('{columns}', design.layoutColumns.toLocaleString())
+        .replace('{rows}', design.layoutRows.toLocaleString());
+    }
+
+    function setLightingPreviewStatus(element, design, inline = false) {
+      const meetsTarget = design.achievedLux >= design.targetLux;
+      element.textContent = t(meetsTarget ? 'lighting_preview_meets_target' : 'lighting_preview_below_target');
+      element.className = inline
+        ? `rounded-full border px-2.5 py-1 text-[11px] font-bold ${
+            meetsTarget ? 'border-emerald-300/20 bg-emerald-400/15 text-emerald-200' : 'border-amber-300/20 bg-amber-400/15 text-amber-200'
+          }`
+        : `rounded-full px-2.5 py-1 text-[11px] font-bold ${
+            meetsTarget ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+          }`;
+    }
+
+    function renderLightingInlinePreview(design) {
+      const visual = document.getElementById('lighting-inline-3d-visual');
+      const valueIds = [
+        'lighting-inline-target',
+        'lighting-inline-achieved',
+        'lighting-inline-required-flux',
+        'lighting-inline-installed-flux'
+      ];
+      const status = document.getElementById('lighting-inline-status');
+      if (!design) {
+        visual.innerHTML = `<div class="flex min-h-48 flex-col items-center justify-center gap-2 text-slate-400"><i class="fa-solid fa-triangle-exclamation text-xl text-amber-400"></i><span class="text-xs">${t('lighting_error_invalid')}</span></div>`;
+        document.getElementById('lighting-inline-room-label').textContent = '';
+        document.getElementById('lighting-inline-layout-caption').textContent = '';
+        valueIds.forEach(id => { document.getElementById(id).textContent = '—'; });
+        status.textContent = '';
+        status.className = 'hidden';
+        return;
+      }
+
+      const { svg, visibleCount } = buildLightingPreviewSvg(design, 'lighting-inline');
+      visual.innerHTML = svg;
+      const selectedArea = document.getElementById('ld-standard-area');
+      const selectedRoom = selectedArea.options[selectedArea.selectedIndex]?.textContent || '';
+      document.getElementById('lighting-inline-room-label').textContent =
+        `${selectedRoom} · ${design.length} × ${design.width} m`;
+      document.getElementById('lighting-inline-target').textContent =
+        `${design.targetLux.toLocaleString()} lux`;
+      document.getElementById('lighting-inline-achieved').textContent =
+        `${design.achievedLux.toFixed(1)} lux`;
+      document.getElementById('lighting-inline-required-flux').textContent =
+        `${Math.round(design.requiredLumens).toLocaleString()} lm`;
+      document.getElementById('lighting-inline-installed-flux').textContent =
+        `${Math.round(design.selectedCount * design.luminaireLumens).toLocaleString()} lm`;
+      document.getElementById('lighting-inline-layout-caption').textContent =
+        formatLightingPreviewCaption(design, visibleCount);
+      setLightingPreviewStatus(status, design, true);
+    }
+
+    function renderLighting3DPreview(design = calculateLightingDesign()) {
+      if (!design) return;
+
+      const { svg, visibleCount } = buildLightingPreviewSvg(design, 'lighting-modal');
+      document.getElementById('lighting-preview-visual').innerHTML = svg;
+      const selectedArea = document.getElementById('ld-standard-area');
+      const selectedRoom = selectedArea.options[selectedArea.selectedIndex]?.textContent || '';
+      document.getElementById('lighting-preview-room-label').textContent =
+        `${selectedRoom} · ${design.length} × ${design.width} m`;
+      document.getElementById('lighting-preview-fixtures').textContent =
+        design.selectedCount.toLocaleString();
+      document.getElementById('lighting-preview-luminaire-lumens').textContent =
+        `${Math.round(design.luminaireLumens).toLocaleString()} lm`;
+      document.getElementById('lighting-preview-target').textContent =
+        `${design.targetLux.toLocaleString()} lux`;
+      document.getElementById('lighting-preview-achieved').textContent =
+        `${design.achievedLux.toFixed(1)} lux`;
+      document.getElementById('lighting-preview-required-flux').textContent =
+        `${Math.round(design.requiredLumens).toLocaleString()} lm`;
+      document.getElementById('lighting-preview-installed-flux').textContent =
+        `${Math.round(design.selectedCount * design.luminaireLumens).toLocaleString()} lm`;
+      document.getElementById('lighting-preview-layout-caption').textContent =
+        formatLightingPreviewCaption(design, visibleCount);
+      setLightingPreviewStatus(document.getElementById('lighting-preview-status'), design);
     }
 
     // -------------------------------------------------------------------------
@@ -4398,6 +4996,12 @@
       calculateMVHV();
 
       // Lighting Design Init
+      loadLightingStandards();
+      renderLightingStandards();
+      document.getElementById('ld-add-standard').addEventListener('click', addLightingStandard);
+      document.getElementById('lighting-3d-dialog').addEventListener('click', event => {
+        if (event.target === event.currentTarget) closeLighting3DPreview();
+      });
       applyLightingStandardArea('office');
       setLanguage(currentLang);
     });
